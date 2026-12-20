@@ -4128,6 +4128,10 @@ const DT={
   shareT:'Viens m\'affronter sur Ndao ! Qui connaît le mieux Madagascar ?',copied:'Lien copié : envoie-le à tes amis !',quitDuel:'Quitter la partie ?',board:'Voir le score',expNew:'<b>Nouvelle partie</b> : tu m\'affrontes, ou tu défies tes amis !',expTrain:'<b class="tr">Entraînement</b> : révise thème par thème, sans adversaire.'}};
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
+/* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
+const NDAO_BUILD='20261220205005';
+try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
+ if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
 let D=null;
 const meAv=()=>`<b>${esc((pname||'?').trim().charAt(0).toUpperCase()||'?')}</b>`;
