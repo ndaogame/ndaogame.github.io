@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><style>html{background:#1650b4}body:has(#intro:not(.hidden)){background:#1650b4}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" sizes="32x32" href="ndao-icone-32.png"><link rel="icon" type="image/png" sizes="192x192" href="ndao-icone-192.png"><link rel="apple-touch-icon" href="ndao-icone-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ndao"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFC93C">
+<link rel="icon" type="image/png" sizes="32x32" href="ndao-icone-32.png"><link rel="icon" type="image/png" sizes="192x192" href="ndao-icone-192.png"><link rel="apple-touch-icon" href="ndao-icone-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ndao"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1650b4">
 <title>Ndao</title>
 <meta name="claude:search" content="Ndao est une plateforme de jeux sur la culture malgache, avec un aye-aye pour mascotte. On choisit un jeu puis un thème, et on répond à un quiz chronométré à quatre réponses. Style illustré et coloré, façon jeu mobile, en malgache et en français. Proche d'un quiz de culture générale ou d'une appli de jeux éducatifs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1892,7 +1892,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const N=10,SEC=15;
 let S=null,timer=null;
 
-const show=id=>{document.body.classList.toggle('hubbg',id==='fhub');document.body.classList.toggle('duskbg',['board','pick','quiz','result'].includes(id));if(['board','pick','quiz','result'].includes(id)&&!$('duskscene').children.length)$('duskscene').innerHTML=decTsingy();document.body.classList.toggle('inquiz',['fhub','board','pick','themes','quiz','result'].includes(id));if(id==='themes')setTimeout(drawThemes,0);if(id==='fhub')setTimeout(()=>{drawHub();hubIntro()},0);else if(window.__hubStop)window.__hubStop();if(id==='pick')setTimeout(drawPick,0);if(id!=='quiz')clearInterval(timer);if(id==='home')setTimeout(()=>{const s=$('scene');if(s.scrollWidth>s.clientWidth)s.scrollLeft=s.scrollWidth-s.clientWidth},60);['intro','home','fhub','board','pick','themes','quiz','result','domy','teboka','famille','carte','iza','cuisine'].forEach(s=>$(s).classList.toggle('hidden',s!==id));document.querySelector('header').classList.toggle('hidden',id==='intro');document.querySelector('footer').classList.toggle('hidden',id==='intro');window.scrollTo(0,0);if(id==='home')requestAnimationFrame(()=>{const sc=$('scene');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2})};
+const show=id=>{document.documentElement.style.background='var(--bg)';{const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#FFC93C'}document.body.classList.toggle('hubbg',id==='fhub');document.body.classList.toggle('duskbg',['board','pick','quiz','result'].includes(id));if(['board','pick','quiz','result'].includes(id)&&!$('duskscene').children.length)$('duskscene').innerHTML=decTsingy();document.body.classList.toggle('inquiz',['fhub','board','pick','themes','quiz','result'].includes(id));if(id==='themes')setTimeout(drawThemes,0);if(id==='fhub')setTimeout(()=>{drawHub();hubIntro()},0);else if(window.__hubStop)window.__hubStop();if(id==='pick')setTimeout(drawPick,0);if(id!=='quiz')clearInterval(timer);if(id==='home')setTimeout(()=>{const s=$('scene');if(s.scrollWidth>s.clientWidth)s.scrollLeft=s.scrollWidth-s.clientWidth},60);['intro','home','fhub','board','pick','themes','quiz','result','domy','teboka','famille','carte','iza','cuisine'].forEach(s=>$(s).classList.toggle('hidden',s!==id));document.querySelector('header').classList.toggle('hidden',id==='intro');document.querySelector('footer').classList.toggle('hidden',id==='intro');window.scrollTo(0,0);if(id==='home')requestAnimationFrame(()=>{const sc=$('scene');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2})};
 
 /* ---------- Décors dessinés de Madagascar ---------- */
 const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
@@ -2108,7 +2108,7 @@ const endIntro=()=>{
  clearInterval(typer);clearTimeout(greeting);greeting=null;$('hi').classList.add('hidden');
  const I=$('intro');
  const A=$('intro-aye');
- const go=()=>{show('home');document.documentElement.style.background='';document.body.style.background='';renderText();I.classList.remove('greet');A.style.transition='';A.style.willChange='';A.style.transform='';A.style.transformOrigin='';A.style.opacity=''};
+ const go=()=>{show('home');document.documentElement.style.background='var(--bg)';document.body.style.background='';renderText();I.classList.remove('greet');A.style.transition='';A.style.willChange='';A.style.transform='';A.style.transformOrigin='';A.style.opacity=''};
  if(reduce){go();tourStart();return}
  I.classList.add('greet');
  /* 1. Aye-aye s'approche de la caméra jusqu'à remplir l'écran */
@@ -4094,7 +4094,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261220210731';
+const NDAO_BUILD='20261220211000';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
