@@ -903,6 +903,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 .ckt-under{filter:brightness(.97)}
 </style>
 <style id="dmnet">
+.dmn-lv{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.dmn-lv small{width:100%;font:500 12px/1 Rubik,sans-serif;color:#9a7a5a}.dmn-lv button{border:0;border-radius:99px;padding:8px 12px;background:#f3e6d4;color:#5a3b22;font:600 14px/1 Rubik,sans-serif}.dmn-lv button.on{background:#2f7fd0;color:#fff}
 .dmn-st{display:block;margin-top:8px;font:500 11px/1.3 Rubik,sans-serif;color:#a08a74;word-break:break-word}
 .dmnet{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,15,5,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .dmnet.hidden{display:none}
@@ -3275,11 +3276,12 @@ const dmNetDraw=()=>{const T=DMNT[lang],D=DMT[lang],n=DM.opp||T.friend;
  const av=document.querySelector('#dm-aye .dmav');if(av)av.innerHTML=`<div class="dmn-opp"><b>${esc(n.charAt(0).toUpperCase())}</b><small>${esc(n)}</small></div>`;const lv=$('dm-lv');if(lv)lv.style.display='none';
  const st=document.querySelector('#dm-status .dmturn');if(st&&DM.turn==='ay'&&!DM.over)st.textContent=T.think(n);
  if(DM.over&&DM.result&&DM.result.r==='lose'){const e=$('dm-end');if(e)e.innerHTML=e.innerHTML.replace(esc(D.lose),esc(T.lose(n)))}
- if(DM.online==='gone'){const b=$('dm-again');if(b)b.style.display='none'}
+ if(DM.online==='gone'){const b=$('dm-again');if(b)b.style.display='none'}else{const b=$('dm-again');if(b)b.textContent=lang==='mg'?'Hamaly faty':'Revanche'}
  if(DM.wait){$('dm-hand').innerHTML='';$('dm-status').innerHTML='';$('dm-board').innerHTML=''}};
 document.addEventListener('click',e=>{const T=DMNT[lang];
  if(e.target.closest('#dmn-share')){const url=dmLink();(async()=>{try{if(navigator.share){await navigator.share({title:'Ndao',text:T.shareT,url});return}}catch(er){if(er&&er.name==='AbortError')return}try{await navigator.clipboard.writeText(url);toast(T.copied)}catch(er){prompt('',url)}})()}
  if(e.target.closest('#dmn-copy')){const url=dmLink();(async()=>{try{await navigator.clipboard.writeText(url);toast(T.copied)}catch(er){prompt('',url)}})()}
+ {const lb=e.target.closest('[data-tbl]');if(lb){TBLV=+lb.dataset.tbl;try{localStorage.setItem('ndao-tblv',TBLV)}catch(x){}document.querySelectorAll('[data-tbl]').forEach(b=>b.classList.toggle('on',b===lb));sfx('tick');return}}
  if(e.target.closest('#dmn-cancel')){DMN.leave();dmOv('');DM=null;TB=null;show('home')}});
 addEventListener('pagehide',()=>{if((DM&&DM.online&&DM.online!=='gone')||(TB&&TB.online&&TB.online!=='gone'))DMN.leave()});
 {const q=new URLSearchParams(location.search),c=q.get('domy'),c2=q.get('teboka'),ok=v=>v&&/^[a-z0-9]{4,10}$/.test(v);if(ok(c)||ok(c2))setTimeout(()=>{if(!DMN.ok()){toast(DMNT[lang].off);return}ok(c)?dmGuest(c,q.get('n')):tbGuest(c2,q.get('n'))},400)}
@@ -3343,9 +3345,9 @@ const tbPick=()=>{const E=tbEmpties(),N=TB.N,rnd=a=>a[Math.random()*a.length|0];
    if(TB.g[y][x]===2&&TBLV===2){const m=near(y,x,1);v+=[0,6,22,0][m]||0}});
   const d=Math.abs(r-(N-1)/2)+Math.abs(c-(N-1)/2);v-=d*.6;if(r===0||c===0||r===N-1||c===N-1)v-=4;
   if(v>bv){bv=v;best=[r,c]}});return best};
-const tbEnd=()=>{const a=TB.sc[1],b=TB.sc[2];if(a<TBGOAL&&b<TBGOAL&&tbEmpties().length)return false;TB.over=true;const r=a>b?'win':a<b?'lose':'draw';TB.res=r;
+const tbEnd=()=>{const a=TB.sc[1],b=TB.sc[2];if(a<TBGOAL&&b<TBGOAL&&tbEmpties().length)return false;TB.over=true;TB.endShow=false;const r=a>b?'win':a<b?'lose':'draw';TB.res=r;
  try{const st=stLoad();stDay(st);st.points=st.points||{games:0,wins:0};st.points.games++;if(r==='win')st.points.wins++;st.played.points=(st.played.points||0)+1;stSave(st)}catch(e){}
- sfx(r);if(r==='win')winParty();tbDraw();if(TB.online==='host')tbSend();return true};
+ sfx(r==='win'?'good':r==='lose'?'bad':'tick');tbDraw();const me=TB;setTimeout(()=>{if(TB!==me||!TB.over)return;TB.endShow=true;sfx(r);if(r==='win')winParty();tbDraw()},2800);if(TB.online==='host')tbSend();return true};
 const tbMe=(r,c)=>{if(!TB||TB.over||TB.intro||TB.turn!=='me'||!tbFree(r,c))return;if(TB.online==='guest'){TBN.send({a:'play',r,c});TB.g[r][c]=1;TB.last=r+','+c;TB.lastAt=Date.now();TB.turn='ay';sfx('tick');return tbDraw()}const got=tbPlay(r,c,1);TB.last=r+','+c;TB.lastAt=Date.now();TB.flash=got?1:0;sfx(got?'good':'tick');
  if(tbEnd())return;TB.turn='ay';tbDraw();if(TB.online)return tbSend();setTimeout(tbAye,650)};
 const tbAye=()=>{if(TB.over||TB.turn!=='ay'||TB.online)return;const T=TBT[lang],e=tbPick();if(!e)return tbEnd();const got=tbPlay(e[0],e[1],2);TB.last=e.join();TB.lastAt=Date.now();TB.flash=got?2:0;sfx(got?'bad':'tick');
@@ -3370,8 +3372,8 @@ const tbDraw0=()=>{const T=TBT[lang],D=DMT[lang],N=TB.N,G=40,M=16,W=(N-1)*G+2*M,
  if(TB.intro){
   $('tb-end').innerHTML=TB.rstep>=0?`<div class="dmres dmrule"><div class="dmrav">${aye(['point','joy'][TB.rstep])}</div><div class="dmrb"><p>${esc(T.rules[TB.rstep])}</p><button class="dmb go" id="tb-rnext">${esc(TB.rstep<T.rules.length-1?D.next:'Ndao ary !')}</button></div></div>`
    :lvPick(D.lv,TBLV,D.lvq,D.reread,'data-tlv','tb-rules')}
- else $('tb-end').innerHTML=TB.over?endCard(TB.res==='lose'?'laugh':TB.res==='win'?'wow':'happy',T[TB.res],T.pts(TB.sc[1],TB.sc[2]),D.again,D.home,['tb-again','tb-home2']):'';
- $('tb-end').classList.toggle('hidden',!TB.over&&!TB.intro)};
+ else $('tb-end').innerHTML=TB.over&&TB.endShow!==false?endCard(TB.res==='lose'?'laugh':TB.res==='win'?'wow':'happy',T[TB.res],T.pts(TB.sc[1],TB.sc[2]),D.again,D.home,['tb-again','tb-home2']):'';
+ $('tb-end').classList.toggle('hidden',!(TB.over&&TB.endShow!==false)&&!TB.intro);if(TB.over&&TB.endShow===false){const st=$('tb-status');if(st)st.innerHTML=`<span class="dmturn ${TB.res==='win'?'me':''}">${esc(TBT[lang].got)}</span>`}};
 (()=>{const at=(x,y)=>{const sv=$('tb-svg');if(!sv)return null;const p=sv.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(sv.getScreenCTM().inverse()),G=40,M=16;
   const c=Math.round((q.x-M)/G),r=Math.round((q.y-M)/G);if(r<0||c<0||r>=TB.N||c>=TB.N)return null;if(Math.hypot(q.x-(M+c*G),q.y-(M+r*G))>G*.6)return null;return [r,c]};
  document.addEventListener('click',e=>{if(!TB||$('teboka').classList.contains('hidden'))return;
@@ -3388,7 +3390,7 @@ const tbSw=v=>v===1?2:v===2?1:v;
 const tbBlank=(role,opp)=>{TB={N:10,intro:0,over:false,sc:[0,0,0],ayeMsg:'',last:null,turn:'',online:role,opp,wait:1};tbGrid(10);TB.online=role;TB.opp=opp;TB.wait=1};
 const tbHost=()=>{DMN.game='teboka';const T=DMNT[lang];const code=Math.random().toString(36).slice(2,8);show('teboka');$('tb-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}
  tbBlank('host',T.friend);tbDraw();DMN.code=code;
- dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('point')}</div><h3>${esc(T.inv)}</h3><p>${esc(T.invS)}</p><button class="dmn-b go" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);
+ dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('point')}</div><h3>${esc(T.inv)}</h3><p>${esc(T.invS)}</p><div class="dmn-lv"><small>${lang==='mg'?'Habeny':'Taille du quadrillage'}</small>${['10×10','13×13','15×15'].map((t,i)=>`<button data-tbl="${i}" class="${i===TBLV?'on':''}">${t}</button>`).join('')}</div><button class="dmn-b go" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);
  DMN.open(code,'host',tbHostMsg).catch(()=>toast(T.err))};
 const tbHostMsg=p=>{if(!TB||TB.online!=='host')return;
  if(p.a==='hello'){TB.opp=(p.n||DMNT[lang].friend).slice(0,20);dmOv('');sfx('tick');return tbNetNew()}
@@ -3416,14 +3418,14 @@ const tbGuestMsg=p=>{if(!TB||TB.online!=='guest')return;if(p.a==='bye')return tb
  TB.turn=p.turn;TB.flash=p.flash;TB.ayeMsg='';TB.intro=0;
  if(p.over){if(!TB.over)tbEnd();else tbDraw();return}
  TB.over=false;TB.res=null;if(first)sfx('tick');else if(p.turn==='me'&&p.flash===2)sfx('bad');tbDraw()};
-const tbNetLeft=()=>{if(!TB||!TB.online||TB.online==='gone')return;const n=TB.opp;DMN.leave(1);TB.online='gone';dmOv('');toast(DMNT[lang].left(n));if(!TB.over){TB.over=true;TB.res='draw'}tbDraw()};
+const tbNetLeft=()=>{if(!TB||!TB.online||TB.online==='gone')return;const n=TB.opp;DMN.leave(1);TB.online='gone';dmOv('');toast(DMNT[lang].left(n));if(!TB.over){TB.over=true;TB.res='draw'}TB.endShow=true;tbDraw()};
 const tbNetDraw=()=>{const T=DMNT[lang],D=TBT[lang],n=TB.opp||T.friend;
  const av=document.querySelector('#tb-aye .dmav');if(av)av.innerHTML=`<div class="dmn-opp"><b>${esc(n.charAt(0).toUpperCase())}</b><small>${esc(n)}</small></div>`;
  const lv=$('tb-lv');if(lv)lv.style.display='none';
  const ay=document.querySelector('#tb-aye .tbp.ay');if(ay)ay.innerHTML=`${esc(n)} <b>${TB.sc[2]}</b>/${TBGOAL}`;
  const st=document.querySelector('#tb-status .dmturn');if(st&&TB.turn==='ay'&&!TB.over)st.textContent=T.think(n);
  if(TB.over&&TB.res==='lose'){const e=$('tb-end');if(e)e.innerHTML=e.innerHTML.replace(esc(D.lose),esc(T.lose(n)))}
- if(TB.online==='gone'){const b=$('tb-again');if(b)b.style.display='none'}
+ if(TB.online==='gone'){const b=$('tb-again');if(b)b.style.display='none'}else{const b=$('tb-again');if(b)b.textContent=lang==='mg'?'Hamaly faty':'Revanche'}
  if(TB.wait){$('tb-board').innerHTML='';$('tb-status').innerHTML=''}};
 const tbDraw=()=>{tbDraw0();if(TB&&TB.online)tbNetDraw()};
 window.__tbn={tbHost,tbGuest,tbMe,tbFree,get TB(){return TB}};
