@@ -3390,7 +3390,7 @@ const tbSw=v=>v===1?2:v===2?1:v;
 const tbBlank=(role,opp)=>{TB={N:10,intro:0,over:false,sc:[0,0,0],ayeMsg:'',last:null,turn:'',online:role,opp,wait:1};tbGrid(10);TB.online=role;TB.opp=opp;TB.wait=1};
 const tbHost=()=>{DMN.game='teboka';const T=DMNT[lang];const code=Math.random().toString(36).slice(2,8);show('teboka');$('tb-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}
  tbBlank('host',T.friend);tbDraw();DMN.code=code;
- dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('point')}</div><h3>${esc(T.inv)}</h3><p>${esc(T.invS)}</p><div class="dmn-lv"><small>${lang==='mg'?'Habeny':'Taille du quadrillage'}</small>${['10×10','13×13','15×15'].map((t,i)=>`<button data-tbl="${i}" class="${i===TBLV?'on':''}">${t}</button>`).join('')}</div><button class="dmn-b go" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);
+ dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('point')}</div><h3>${esc(T.inv)}</h3><p>${esc(T.invS)}</p><button class="dmn-b go" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);
  DMN.open(code,'host',tbHostMsg).catch(()=>toast(T.err))};
 const tbHostMsg=p=>{if(!TB||TB.online!=='host')return;
  if(p.a==='hello'){TB.opp=(p.n||DMNT[lang].friend).slice(0,20);dmOv('');sfx('tick');return tbNetNew()}
@@ -3400,7 +3400,7 @@ const tbHostMsg=p=>{if(!TB||TB.online!=='host')return;
  if(TB.over||TB.turn!=='ay'||p.a!=='play')return tbSend();
  const r=+p.r,c=+p.c;if(!(r>=0&&c>=0&&r<TB.N&&c<TB.N)||!tbFree(r,c))return tbSend();
  const got=tbPlay(r,c,2);TB.last=r+','+c;TB.lastAt=Date.now();TB.flash=got?2:0;sfx(got?'bad':'tick');TB.ayeMsg='';if(tbEnd())return;TB.turn='me';tbDraw();tbSend()};
-const tbNetNew=()=>{const opp=TB.opp;TB.intro=0;tbNew();TB.online='host';TB.opp=opp;TB.wait=0;tbDraw();tbSend()};
+const tbNetNew=()=>{const opp=TB.opp,lv=TBLV;TB.intro=0;TBLV=1;tbNew();TBLV=lv;TB.online='host';TB.opp=opp;TB.wait=0;tbDraw();tbSend()};
 const tbSend=()=>{if(!TB||TB.online!=='host')return;const M=a=>a.map(r=>r.map(tbSw));
  TBN.send({a:'st',N:TB.N,g:M(TB.g),cap:TB.cap,ter:M(TB.ter),regs:TB.regs.map(R=>({p:tbSw(R.p),cells:R.cells})),sc:[0,TB.sc[2],TB.sc[1]],turn:TB.turn==='me'?'ay':'me',last:TB.last,flash:tbSw(TB.flash||0),over:TB.over,hname:pname||''})};
 const tbGuest=(code,host)=>{DMN.game='teboka';const T=DMNT[lang];host=(host||T.friend).slice(0,20);
