@@ -1046,6 +1046,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 .ckg .dmi-bg svg>svg .arm,.ckg svg .arm{animation:ggwave .45s ease-in-out 1.5s 6 alternate;transform-box:fill-box;transform-origin:15% 90%}
 @keyframes ggwave{from{transform:rotate(-6deg)}to{transform:rotate(16deg)}}
 </style>
+<style id="fmnet">.fmlob{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 12px}.fmlob span{display:inline-flex;align-items:center;gap:6px;background:#f3e6d4;color:#5a3b22;border-radius:99px;padding:4px 10px 4px 4px;font:500 14px/1 Rubik,sans-serif}.fmlob i{width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 15px/1 Caveat,cursive;font-style:normal}.fmlobt{display:block;margin:12px 0 2px;color:#9a7a5a;font:500 12px/1 Rubik,sans-serif}</style>
 </head>
 <body>
 
@@ -3139,7 +3140,7 @@ const VSI='<svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="7" fill="currentC
 const vsFlow=(d,th,delay,cb)=>{let shown=false;const pick=()=>{if(shown)return;shown=true;clearTimeout(t);const T=VST[lang],fam=th==='fm';
  sheetAye(fam?T.ayeF:T.aye,fam?T.ayeFS:T.ayeS);$('sh-title').textContent=dt('sheet');
  SHEET_CB={aye:()=>{sfx('tick');versus(()=>{d.remove();cb()},'Aye-aye',fam)},
-  friend:(th==='dm'||th==='tb')&&DMN.ok()?()=>{sfx('tick');d.remove();DM_INTRO_BUSY=0;TB_INTRO_BUSY=0;th==='dm'?dmHost():tbHost()}:null,
+  friend:(th==='dm'||th==='tb'||th==='fm')&&DMN.ok()?()=>{sfx('tick');d.remove();DM_INTRO_BUSY=0;TB_INTRO_BUSY=0;FM_INTRO_BUSY=0;th==='dm'?dmHost():th==='tb'?tbHost():fmHost()}:null,
   close:()=>{d.remove();DM_INTRO_BUSY=0;TB_INTRO_BUSY=0;FM_INTRO_BUSY=0;show('home')}};
  $('sheet').classList.remove('hidden')};
  const t=setTimeout(pick,delay);d.addEventListener('click',pick)};
@@ -3248,13 +3249,13 @@ const DMNT={fr:{wait:'En attente de ton amie…',inv:'Invite une amie',invS:'Env
 const DMN={ch:null,role:null,code:null,sb:null,
  ok:()=>!!(SB_URL&&SB_KEY),
  lib:()=>window.supabase?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)}),
- async open(code,role,onMsg,onReady){try{await DMN.lib()}catch(e){DMN.st('LIB_ERROR');throw e}DMN.st('CONNECTING');if(!DMN.sb)DMN.sb=window.supabase.createClient(SB_URL,SB_KEY);DMN.leave(1);DMN.role=role;DMN.code=code;
-  const ch=DMN.sb.channel('ndao-'+(DMN.game||'domy')+'-'+code,{config:{broadcast:{self:false},presence:{key:role}}});DMN.ch=ch;
-  ch.on('broadcast',{event:'m'},({payload})=>onMsg(payload)).on('presence',{event:'leave'},({key})=>{if(key===role)return;if(DMN.game==='teboka'){if(TB&&TB.online&&TB.online!=='gone'&&!TB.wait)tbNetLeft()}else if(DM&&DM.online&&DM.online!=='gone'&&!DM.wait)dmNetLeft()})
+ async open(code,role,onMsg,onReady){try{await DMN.lib()}catch(e){DMN.st('LIB_ERROR');throw e}DMN.st('CONNECTING');if(!DMN.sb)DMN.sb=window.supabase.createClient(SB_URL,SB_KEY);DMN.leave(1);DMN.role=role;DMN.code=code;if(DMN.game!=='familles')DMN.pk=null;
+  const ch=DMN.sb.channel('ndao-'+(DMN.game||'domy')+'-'+code,{config:{broadcast:{self:false},presence:{key:DMN.pk||role}}});DMN.ch=ch;
+  ch.on('broadcast',{event:'m'},({payload})=>onMsg(payload)).on('presence',{event:'leave'},({key})=>{if(key===(DMN.pk||role))return;if(DMN.game==='familles'){fmNetLeft(key);return}if(DMN.game==='teboka'){if(TB&&TB.online&&TB.online!=='gone'&&!TB.wait)tbNetLeft()}else if(DM&&DM.online&&DM.online!=='gone'&&!DM.wait)dmNetLeft()})
    .subscribe((st,err)=>{DMN.st(st,err);if(st==='SUBSCRIBED'){try{ch.track({n:pname})}catch(e){}onReady&&onReady()}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){toast(DMNT[lang].err)}})},
  st(st,err){const o=document.querySelector('#dm-net .dmn-card');if(!o)return;if(st==='SUBSCRIBED'||st==='CONNECTING'){const x=o.querySelector('.dmn-st');if(x)x.remove();return}let e=o.querySelector('.dmn-st');if(!e){e=document.createElement('small');e.className='dmn-st';o.appendChild(e)}e.textContent=(st==='SUBSCRIBED'?'● ':'○ ')+st+(err?' · '+(err.message||err):'')},
  send(p){try{DMN.ch&&DMN.ch.send({type:'broadcast',event:'m',payload:p})}catch(e){}},
- leave(quiet){if(DMN.ch){if(!quiet)DMN.send({a:'bye'});const c=DMN.ch;DMN.ch=null;try{DMN.sb.removeChannel(c)}catch(e){}}}};
+ leave(quiet){if(DMN.ch){if(!quiet)DMN.send({a:'bye',id:DMN.pk||DMN.role});const c=DMN.ch;DMN.ch=null;try{DMN.sb.removeChannel(c)}catch(e){}}}};
 const dmLink=()=>{const base=/(netlify\.app|github\.io)$/.test(location.hostname)?location.origin+location.pathname:NDAO_URL;return `${base}?${DMN.game||'domy'}=${DMN.code}&n=${encodeURIComponent(pname||'')}`};
 const dmOv=html=>{let o=$('dm-net');if(!o){o=document.createElement('div');o.id='dm-net';o.className='dmnet';document.body.appendChild(o)}o.innerHTML=html||'';o.classList.toggle('hidden',!html)};
 const dmBlank=(role,opp)=>({me:[],ay:[],chain:[],turn:'',passes:0,over:false,pick:null,msg:'',ayeMsg:'',lacks:{},online:role,opp,wait:1});
@@ -3303,8 +3304,8 @@ document.addEventListener('click',e=>{const T=DMNT[lang];
  if(e.target.closest('#dmn-copy')){const url=dmLink();(async()=>{try{await navigator.clipboard.writeText(url);toast(T.copied)}catch(er){prompt('',url)}})()}
  {const lb=e.target.closest('[data-tbl]');if(lb){TBLV=+lb.dataset.tbl;try{localStorage.setItem('ndao-tblv',TBLV)}catch(x){}document.querySelectorAll('[data-tbl]').forEach(b=>b.classList.toggle('on',b===lb));sfx('tick');return}}
  if(e.target.closest('#dmn-cancel')){DMN.leave();dmOv('');DM=null;TB=null;show('home')}});
-addEventListener('pagehide',()=>{if((DM&&DM.online&&DM.online!=='gone')||(TB&&TB.online&&TB.online!=='gone'))DMN.leave()});
-{const q=new URLSearchParams(location.search),c=q.get('domy'),c2=q.get('teboka'),ok=v=>v&&/^[a-z0-9]{4,10}$/.test(v);if(ok(c)||ok(c2))setTimeout(()=>{if(!DMN.ok()){toast(DMNT[lang].off);return}ok(c)?dmGuest(c,q.get('n')):tbGuest(c2,q.get('n'))},400)}
+addEventListener('pagehide',()=>{if((DM&&DM.online&&DM.online!=='gone')||(TB&&TB.online&&TB.online!=='gone')||(typeof FM!=='undefined'&&FM&&FM.online&&FM.online!=='gone'))DMN.leave()});
+{const q=new URLSearchParams(location.search),c=q.get('domy'),c2=q.get('teboka'),c3=q.get('familles'),ok=v=>v&&/^[a-z0-9]{4,10}$/.test(v);if(ok(c)||ok(c2)||ok(c3))setTimeout(()=>{if(!DMN.ok()){toast(DMNT[lang].off);return}ok(c)?dmGuest(c,q.get('n')):ok(c2)?tbGuest(c2,q.get('n')):fmGuest(c3,q.get('n'))},400)}
 const dmDraw=()=>{dmDraw0();if(DM&&DM.online)dmNetDraw()};
 window.__dmn={DMN,dmHost,dmGuest,dmPlayMe,dmMeDraw,dmSides,get DM(){return DM}};
 /* ---------- Teboka : jeu de points (emprisonner les points de l'autre) ---------- */
@@ -3592,11 +3593,21 @@ const FPL=['me','Maky','Aye-aye','Sokatra'];
 const makyAv=()=>`<svg viewBox="0 0 100 100"><path d="M20 34 L26 10 L42 26Z M80 34 L74 10 L58 26Z" fill="#55555b"/><ellipse cx="50" cy="54" rx="33" ry="31" fill="#8e8e95"/><path d="M50 28 C66 28 73 42 71 60 C69 77 58 88 50 88 C42 88 31 77 29 60 C27 42 34 28 50 28Z" fill="#f3f0ea"/><path d="M30 46 C37 38 47 44 46 54 C43 62 33 61 30 53Z M70 46 C63 38 53 44 54 54 C57 62 67 61 70 53Z" fill="#2a2a2e"/><circle cx="39" cy="51" r="5" fill="#f4a020"/><circle cx="61" cy="51" r="5" fill="#f4a020"/><circle cx="39" cy="51" r="2.2" fill="#111"/><circle cx="61" cy="51" r="2.2" fill="#111"/><path d="M43 68 Q50 63 57 68 L50 76Z" fill="#2a2a2e"/><path d="M45 80 Q50 83 55 80" stroke="#2a2a2e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const sokaAv=()=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="44" ry="24" fill="#3d2c14"/><g stroke="#e8c14a" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M50 64 L50 96 M36 66 L44 80 M64 66 L56 80 M20 76 L44 80 M80 76 L56 80 M28 92 L44 80 M72 92 L56 80"/></g><ellipse cx="50" cy="44" rx="20" ry="21" fill="#a39260"/><circle cx="42" cy="42" r="3" fill="#1d1a12"/><circle cx="58" cy="42" r="3" fill="#1d1a12"/><circle cx="43" cy="41" r="1" fill="#fff"/><circle cx="59" cy="41" r="1" fill="#fff"/><path d="M42 53 Q50 58 58 53" stroke="#4a3d22" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const fmMeAv=()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#d9412b"/><text x="50" y="66" text-anchor="middle" font-family="Caveat,cursive" font-size="50" font-weight="700" fill="#fff">${esc((pname||'?').trim().charAt(0).toUpperCase())}</text></svg>`;
-const fmAv=(p,mood)=>p===0?fmMeAv():p===2?aye(mood||'happy'):p===1?makyAv():sokaAv();
+const fmHumAv=n=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2f7fd0"/><text x="50" y="66" text-anchor="middle" font-family="Caveat,cursive" font-size="50" font-weight="700" fill="#fff">${esc((n||'?').trim().charAt(0).toUpperCase())}</text></svg>`;
+const fmWho=p=>FM&&FM.who?FM.who[p]:null;
+const fmName=p=>{if(p===0)return pname||FMT[lang].me;const w=fmWho(p);return w?(w.h?w.n:FPL[w.b]):FPL[p]};
+const fmAv=(p,mood)=>{if(p===0)return fmMeAv();const w=fmWho(p);if(w&&w.h)return fmHumAv(w.n);const k=w?w.b:p;return k===2?aye(mood||'happy'):k===1?makyAv():sokaAv()};
+const fmIsBot=p=>p!==0&&!(FM&&FM.hum&&FM.hum[p]);
+const FMK={ask:[1,2],yes:[1,2],no:[1,2],good:[1],full:[1],turnOf:[1],youIf:[1]};
+const fmMsg=()=>{const T=FMT[lang];if(!FM||!FM.mk)return FM&&FM.msg||'';return FM.mk.map(m=>{const k=m[0];
+ if(k==='turnOf')return m[1]===0?T.you:T.turn(fmN(m[1]));if(k==='youIf')return m[1]===0?T.you:'';
+ if(k==='full')return T.full(fmN(m[1]),esc(FAM[m[2]].n));
+ if(k==='ask'){const f=m[3]/6|0,r=m[3]%6;return T.ask(fmN(m[1]),fmN(m[2]),esc(FAM[f].n),fRole(f,r),esc(FAM[f].names[r]),r)}
+ if(k==='yes')return T.yes(fmN(m[1]),fmN(m[2]));if(k==='no')return T.no(fmN(m[1]),fmN(m[2]));if(k==='good')return T.good(fmN(m[1]));return ''}).filter(Boolean).join(' ')};
 const fmCard=(id,cls='')=>{const f=id/6|0,m=id%6,F=FAM[f];return `<div class="fc ${cls}" style="--fc:${F.c}" data-id="${id}"><div class="fch${F.n.length>10?' lg':''}">${esc(F.n)}</div><div class="fcp"><svg viewBox="6 2 88 106" preserveAspectRatio="xMidYMax meet">${famFace(f,m)}</svg></div><div class="fcn"><b>${esc(fRole(f,m))}</b><span>${esc(F.names[m])}</span></div></div>`};
 window.__fmCard=fmCard;window.__fm=()=>({FM,FMD});
 let FM=null;
-const fmN=p=>{const n=p===0?(pname||FMT[lang].me):FPL[p];return `<b>${esc(n)}</b>`};
+const fmN=p=>`<b>${esc(fmName(p))}</b>`;
 const fmOpen=()=>{const o=document.querySelector('.obj[data-g=familles]');if(o&&!FM_INTRO_BUSY){FM_INTRO_BUSY=1;const r=o.getBoundingClientRect(),h=$('home');h.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;h.classList.add('fmzoom');setTimeout(()=>{h.classList.remove('fmzoom');h.style.transformOrigin='';show('famille');fmDeal()},520);return}fmOpen2()};
 /* Décor de la transition des 7 familles : repas en famille sur la tsihy */
 const decFamily=()=>{const bowl=(x,y,s,fl)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="14" rx="30" ry="7" fill="#000" opacity=".18"/><path d="M-30 0 Q-28 20 0 22 Q28 20 30 0Z" fill="#fbf6ea"/><ellipse cx="0" cy="0" rx="30" ry="8" fill="#f3ead8"/><ellipse cx="0" cy="0" rx="30" ry="8" fill="none" stroke="${fl}" stroke-width="2.4"/>${[-18,0,18].map(dx=>`<circle cx="${dx}" cy="12" r="3.6" fill="${fl}"/><circle cx="${dx}" cy="12" r="1.4" fill="#f2c230"/>`).join('')}<ellipse cx="0" cy="1" rx="24" ry="5.5" fill="#e9e2cf"/><g fill="#4f8a3a">${[-12,-4,5,13].map((dx,i)=>`<ellipse cx="${dx}" cy="${-1+i%2}" rx="5" ry="2.4"/>`).join('')}</g></g>`;
@@ -3621,12 +3632,12 @@ let FM_INTRO_BUSY=0;
 const fmDeal=()=>{const d=document.createElement('div');d.className='fmintro';const ids=[0,1,2,3,4,5,6].map(f=>f*6+[3,2,5,0,1,4,3][f]);
  d.innerHTML=`<div class="fmi-bg">${decFamily().replace(/<\/svg>\s*$/,AYE_MIAM()+'</svg>')}</div><div class="fmi-t">${esc(FMT[lang].title)}</div><div class="fmi-fan">${ids.map((c,i)=>`<div class="fmi-c" style="--r:${(i-3)*13}deg;--d:${i*.07}s">${fmCard(c)}</div>`).join('')}</div>${[[0,-1],[-1,0],[1,0],[0,1]].map(([x,y],i)=>`<div class="fmi-b" style="--x:${x};--y:${y};--d:${1.75+i*.12}s"><div class="fcb"></div></div>`).join('')}`;
  $('famille').appendChild(d);vsFlow(d,'fm',2600,()=>{fmOpen2();FM_INTRO_BUSY=0})};
-const fmOpen2=()=>{FM={intro:1,hands:[[],[],[],[]],pile:[],laid:[[],[],[],[]],turn:-1,msg:'',log:[],known:[{},{},{},{}]};let seen=0;try{seen=localStorage.getItem('ndao-fmrules')}catch(e){}FM.rstep=0;
+const fmOpen2=()=>{FM={intro:1,hands:[[],[],[],[]],pile:[],laid:[[],[],[],[]],turn:-1,mk:[],log:[],known:[{},{},{},{}]};let seen=0;try{seen=localStorage.getItem('ndao-fmrules')}catch(e){}FM.rstep=0;
  show('famille');$('fm-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}if(seen)return fmNew();fmDraw()};
-const fmNew=()=>{const d=shuffle([...Array(42).keys()]);FM={intro:0,over:false,hands:[0,1,2,3].map(i=>d.slice(i*7,i*7+7)),pile:d.slice(28),laid:[[],[],[],[]],turn:0,busy:false,pick:null,open:null,mine:false,known:[{},{},{},{}],cardAt:{},first:-1,newc:null,ask:null,res:null,log:[],msg:FMT[lang].you};
+const fmNew=()=>{const d=shuffle([...Array(42).keys()]);FM={intro:0,over:false,hands:[0,1,2,3].map(i=>d.slice(i*7,i*7+7)),pile:d.slice(28),laid:[[],[],[],[]],turn:0,busy:false,pick:null,open:null,mine:false,known:[{},{},{},{}],cardAt:{},first:-1,newc:null,ask:null,res:null,log:[],mk:[['turnOf',0]]};
  [0,1,2,3].forEach(p=>fmCheck(p,true));fmDraw()};
 const fmCheck=(p,quiet)=>{for(let f=0;f<7;f++){if(FM.hands[p].filter(c=>(c/6|0)===f).length===6){FM.hands[p]=FM.hands[p].filter(c=>(c/6|0)!==f);FM.laid[p].push(f);if(FM.first<0)FM.first=p;
-  if(!quiet){FM.msg=FMT[lang].full(fmN(p),esc(FAM[f].n));sfx('streak');if(p===0)winParty()}}}
+  if(!quiet){FM.mk=[['full',p,f]];sfx('streak');if(p===0)winParty()}}}
  if(!FM.hands[p].length&&FM.pile.length&&FM.laid.flat().length<7){const c=FM.pile.pop();FM.hands[p].push(c);if(p===0)FM.newc=c;fmCheck(p,quiet)}};
 const fmDone=()=>FM.laid.flat().length>=7;
 const fmEnd=()=>{FM.over=true;FM.ask=null;FM.res=null;const sc=FM.laid.map(l=>l.length),mx=Math.max(...sc);let w=sc.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);if(w.length>1&&w.includes(FM.first))w=[FM.first];FM.win=w[0];
@@ -3634,8 +3645,8 @@ const fmEnd=()=>{FM.over=true;FM.ask=null;FM.res=null;const sc=FM.laid.map(l=>l.
  sfx(FM.win===0?'win':'lose');if(FM.win===0)winParty();fmDraw()};
 const FMD={ask:3000,ans:2400,next:1800,bot:1900,show:2600,showBot:1500};
 const fmNext=()=>{if(fmDone())return fmEnd();FM.busy=false;FM.ask=null;FM.res=null;let k=0;do{FM.turn=(FM.turn+1)%4;k++}while(!FM.hands[FM.turn].length&&!FM.pile.length&&k<5);
- if(k>=5)return fmEnd();FM.msg=FM.turn===0?FMT[lang].you:FMT[lang].turn(fmN(FM.turn));fmDraw();if(FM.turn!==0)setTimeout(()=>fmBot(FM.turn),FMD.bot)};
-const fmAgain=p=>{if(fmDone())return fmEnd();FM.busy=false;FM.ask=null;FM.res=null;if(!FM.hands[p].length)return fmNext();if(p===0)FM.msg=FM.msg+' '+FMT[lang].you;fmDraw();if(p!==0)setTimeout(()=>fmBot(p),FMD.bot)};
+ if(k>=5)return fmEnd();FM.mk=[['turnOf',FM.turn]];fmDraw();if(fmIsBot(FM.turn))setTimeout(()=>fmBot(FM.turn),FMD.bot)};
+const fmAgain=p=>{if(fmDone())return fmEnd();FM.busy=false;FM.ask=null;FM.res=null;if(!FM.hands[p].length)return fmNext();FM.mk=(FM.mk||[]).filter(m=>m[0]!=='youIf').concat([['youIf',p]]);fmDraw();if(fmIsBot(p))setTimeout(()=>fmBot(p),FMD.bot)};
 const fmFlyBack=(from,to,cb)=>{const src=from==='pile'?document.querySelector('#fm-table .fmpile'):from===0?document.querySelector('#fm-hand'):document.querySelector(`#fm-table .fmseat[data-p="${from}"] .fmav`);
  const dst=to===0?document.querySelector('#fm-hand'):document.querySelector(`#fm-table .fmseat[data-p="${to}"] .fmfan`)||document.querySelector(`#fm-table .fmseat[data-p="${to}"] .fmav`);
  if(!src||!dst){cb();return}const a=src.getBoundingClientRect(),b=dst.getBoundingClientRect(),w=34,hh=48;
@@ -3645,6 +3656,8 @@ const fmFlyBack=(from,to,cb)=>{const src=from==='pile'?document.querySelector('#
  try{const an=fl.animate([{transform:`translate(${x0}px,${y0}px) rotate(0)`},{transform:`translate(${x1}px,${y1}px) rotate(${to===2?0:to===1?-14:14}deg) scale(.6)`,opacity:.4}],{duration:520,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});an.onfinish=end}catch(e){}
  setTimeout(end,700)};
 const fmShow=(c,to,face,cb,good,from)=>{
+ if(FM.online==='host')fmFx(c,to,good,from);
+ if(!face&&FM.online==='host'&&FM.hum&&FM.hum[to]){fmDraw();fmFlyBack(from,to,()=>{});setTimeout(cb,FMD.show+700);return}
  if(!face){/* cartes des autres : on ne voit jamais leur face, juste un dos qui voyage */fmDraw();fmFlyBack(from,to,cb);return}
  FM.reveal={c,to,face,good};fmDraw();setTimeout(()=>{const el=document.querySelector('#fm-table .fmflip');FM.reveal=null;
  if(!el){if(!FM.hands[0].includes(c))FM.hands[0].push(c);cb();return}const r=el.getBoundingClientRect();
@@ -3657,16 +3670,16 @@ const fmShow=(c,to,face,cb,good,from)=>{
  try{const an=fl.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'},{left:t.left+'px',top:t.top+'px',width:t.width+'px',height:t.height+'px'}],{duration:560,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});an.onfinish=end}catch(e){}
  setTimeout(end,760)},FMD.show)};
 const fmAsk=(p,t,card)=>{const T=FMT[lang],f=card/6|0,m=card%6;FM.busy=true;FM.known[p][f]=1;FM.ask={p,t,card};FM.res=null;
- FM.msg=T.ask(fmN(p),fmN(t),esc(FAM[f].n),fRole(f,m),esc(FAM[f].names[m]),m);fmDraw();
+ FM.mk=[['ask',p,t,card]];fmDraw();
  setTimeout(()=>{if(FM.over)return;const i=FM.hands[t].indexOf(card);
-  FM.log.unshift({p,t,card,ok:i>=0});if(i>=0){FM.res='yes';FM.msg=T.yes(fmN(t),fmN(p));if(t===0)FM.giving=card;sfx('good');fmDraw();
+  FM.log.unshift({p,t,card,ok:i>=0});if(i>=0){FM.res='yes';FM.mk=[['yes',t,p]];if(t===0)FM.giving=card;sfx('good');fmDraw();
    setTimeout(()=>{FM.giving=null;FM.hands[t].splice(FM.hands[t].indexOf(card),1);FM.ask=null;FM.res=null;
     fmShow(card,p,p===0,()=>{if(!FM.hands[p].includes(card))FM.hands[p].push(card);FM.cardAt[card]=p;if(p===0)FM.newc=card;fmCheck(t);fmCheck(p);fmAgain(p)},false,t)},FMD.ans)}
-  else{FM.res='no';FM.msg=T.no(fmN(t),fmN(p));sfx('bad');fmDraw();
+  else{FM.res='no';FM.mk=[['no',t,p]];sfx('bad');fmDraw();
    setTimeout(()=>{if(!FM.pile.length)return fmNext();const c=FM.pile.pop();FM.ask=null;FM.res=null;const good=c===card;
-    if(good){FM.msg=T.good(fmN(p));FM.log[0].good=1}
+    if(good){FM.mk=[['good',p]];FM.log[0].good=1}
     fmShow(c,p,p===0,()=>{if(!FM.hands[p].includes(c))FM.hands[p].push(c);if(p===0)FM.newc=c;sfx(good?'good':'tick');fmCheck(p);fmDraw();setTimeout(()=>good?fmAgain(p):fmNext(),good?400:FMD.next)},good,'pile')},FMD.ans)}},FMD.ask)};
-const fmBot=p=>{if(!FM||FM.over||FM.turn!==p||FM.busy)return;const H=FM.hands[p];if(!H.length)return fmNext();
+const fmBot=p=>{if(!FM||FM.over||FM.turn!==p||FM.busy||!fmIsBot(p))return;const H=FM.hands[p];if(!H.length)return fmNext();
  const cnt={};H.forEach(c=>{const f=c/6|0;cnt[f]=(cnt[f]||0)+1});const fams=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]+Math.random()*.6-.3);
  const others=[0,1,2,3].filter(q=>q!==p&&FM.hands[q].length);if(!others.length){if(FM.pile.length){FM.hands[p].push(FM.pile.pop());fmCheck(p)}return fmNext()}
  let pick=null;for(const f of fams){const miss=[0,1,2,3,4,5].map(m=>f*6+m).filter(c=>!H.includes(c));
@@ -3678,14 +3691,14 @@ const fmSeat=(p,pos)=>{const T=FMT[lang],a=FM.ask,my=FM.turn===0&&!FM.busy&&!FM.
  const bub=a&&a.p===p?`<div class="fmask"><span class="fma">${fmAv(a.t)}</span><span class="fmtag" style="background:${FAM[a.card/6|0].c}">${esc(FAM[a.card/6|0].n)}</span><b>${esc(T.q(lang==='fr'?FART[a.card%6]:fRole(a.card/6|0,a.card%6)))}</b></div>`:'';
  const res=a&&a.t===p&&FM.res?`<div class="fmres ${FM.res}">${FM.res==='yes'?'✓':'✕'}</div>`:'';
  const n=FM.hands[p].length;
- return `<div class="fmseat ${pos}${FM.turn===p&&!FM.over?' on':''}${my&&n?' pick':''}" data-p="${p}" style="--pc:${PC[p]}"><div class="fmname">${esc(FPL[p])}</div><div class="fmav">${fmAv(p,FM.turn===p?'think':a&&a.t===p&&FM.res==='yes'?'scared':'happy')}${FM.turn===p&&!FM.over?'<i class="fmdots"></i>':''}</div><div class="fmfan">${[...Array(n)].map(()=>'<i></i>').join('')}</div>${FM.laid[p].length?`<div class="fmfams" title="${FM.laid[p].map(f=>esc(FAM[f].n)).join(', ')}">${FM.laid[p].length}</div>`:''}${bub}${res}</div>`};
+ return `<div class="fmseat ${pos}${FM.turn===p&&!FM.over?' on':''}${my&&n?' pick':''}" data-p="${p}" style="--pc:${PC[p]}"><div class="fmname">${esc(fmName(p))}</div><div class="fmav">${fmAv(p,FM.turn===p?'think':a&&a.t===p&&FM.res==='yes'?'scared':'happy')}${FM.turn===p&&!FM.over?'<i class="fmdots"></i>':''}</div><div class="fmfan">${[...Array(n)].map(()=>'<i></i>').join('')}</div>${FM.laid[p].length?`<div class="fmfams" title="${FM.laid[p].map(f=>esc(FAM[f].n)).join(', ')}">${FM.laid[p].length}</div>`:''}${bub}${res}</div>`};
 const fmRank=()=>{const T=FMT[lang],D=DMT[lang],ord=[0,1,2,3].sort((a,b)=>FM.laid[b].length-FM.laid[a].length||(b===FM.first)-(a===FM.first));
  let rk=0,prev=null;const rows=ord.map((p,i)=>{const s=FM.laid[p].length;if(prev===null||s!==prev||(i===1&&ord[0]===FM.first&&FM.laid[ord[0]].length===s))rk=i+1;prev=s;
-  return `<div class="fmrk r${rk}${p===0?' me':''}" style="--d:${.15+i*.18}s"><span class="fmrkn">${rk===1?(lang==='fr'?'1er':'1')+'':rk+(lang==='fr'?'e':'')}</span><span class="fmrka">${fmAv(p,rk===1?'joy':'happy')}</span><b>${esc(p===0?(pname||T.me):FPL[p])}</b><span class="fmrks">${s}<small>${esc(T.fams)}</small></span></div>`}).join('');
- return `<div class="dmres dmrule fmend"><div class="dmrb"><h3>${esc(FM.win===0?T.win:T.lose(FPL[FM.win]))}</h3><div class="fmrank">${rows}</div><div class="dmbtns"><button class="dmb go" id="fm-again">${esc(D.again)}</button><button class="dmb" id="fm-home2">${esc(D.home)}</button></div></div></div>`};
+  return `<div class="fmrk r${rk}${p===0?' me':''}" style="--d:${.15+i*.18}s"><span class="fmrkn">${rk===1?(lang==='fr'?'1er':'1')+'':rk+(lang==='fr'?'e':'')}</span><span class="fmrka">${fmAv(p,rk===1?'joy':'happy')}</span><b>${esc(fmName(p))}</b><span class="fmrks">${s}<small>${esc(T.fams)}</small></span></div>`}).join('');
+ return `<div class="dmres dmrule fmend"><div class="dmrb"><h3>${esc(FM.win===0?T.win:T.lose(fmName(FM.win)))}</h3><div class="fmrank">${rows}</div><div class="dmbtns"><button class="dmb go" id="fm-again">${esc(D.again)}</button><button class="dmb" id="fm-home2">${esc(D.home)}</button></div></div></div>`};
 const fmDraw=()=>{const T=FMT[lang],my=FM.turn===0&&!FM.busy&&!FM.over&&!FM.intro;
  $('fm-title').textContent=T.title;
- $('fm-table').innerHTML=`${fmSeat(2,'top')}${fmSeat(1,'left')}${fmSeat(3,'right')}<button class="fmlogb" id="fm-logb" aria-label="${esc(T.log)}"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>${FM.log.length?`<b>${FM.log.length}</b>`:''}</button><div class="fmpile${FM.pile.length?'':' empty'}">${[...Array(FM.pile.length)].map((_,i)=>`<div class="fcb" style="transform:translate(${(-i*.6).toFixed(1)}px,${(-i*1.4).toFixed(1)}px) rotate(${((i*37%9)-4)*.6}deg)"></div>`).join('')}</div><div class="fmmsg"><span>${FM.msg||''}</span></div>${FM.reveal&&FM.reveal.face?`<div class="fmrev to${FM.reveal.to}"><div class="fmflip${FM.reveal.face?' face':''}"><div class="fcb"></div>${FM.reveal.face?fmCard(FM.reveal.c):''}</div><span style="background:${PC[FM.reveal.to]}">${FM.reveal.to===0?esc(pname||FMT[lang].me):FPL[FM.reveal.to]}</span></div>`:''}`;
+ $('fm-table').innerHTML=`${fmSeat(2,'top')}${fmSeat(1,'left')}${fmSeat(3,'right')}<button class="fmlogb" id="fm-logb" aria-label="${esc(T.log)}"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>${FM.log.length?`<b>${FM.log.length}</b>`:''}</button><div class="fmpile${FM.pile.length?'':' empty'}">${[...Array(FM.pile.length)].map((_,i)=>`<div class="fcb" style="transform:translate(${(-i*.6).toFixed(1)}px,${(-i*1.4).toFixed(1)}px) rotate(${((i*37%9)-4)*.6}deg)"></div>`).join('')}</div><div class="fmmsg"><span>${fmMsg()}</span></div>${FM.reveal&&FM.reveal.face?`<div class="fmrev to${FM.reveal.to}"><div class="fmflip${FM.reveal.face?' face':''}"><div class="fcb"></div>${FM.reveal.face?fmCard(FM.reveal.c):''}</div><span style="background:${PC[FM.reveal.to]}">${esc(fmName(FM.reveal.to))}</span></div>`:''}`;
  const H=FM.hands[0].slice().sort((a,b)=>a-b);let lf=-1;const a=FM.ask;
  $('fm-me').innerHTML='';$('fm-table').insertAdjacentHTML('beforeend',`<div class="fmmerow"><div class="fmseat me${FM.turn===0&&!FM.over?' on':''}" style="--pc:${PC[0]}"><div class="fmav">${fmMeAv()}${FM.turn===0&&!FM.over&&FM.busy?'<i class="fmdots"></i>':''}</div>${a&&a.p===0?`<div class="fmask up"><span class="fma">${fmAv(a.t)}</span><span class="fmtag" style="background:${FAM[a.card/6|0].c}">${esc(FAM[a.card/6|0].n)}</span><b>${esc(T.q(lang==='fr'?FART[a.card%6]:fRole(a.card/6|0,a.card%6)))}</b></div>`:''}${a&&a.t===0&&FM.res?`<div class="fmres ${FM.res}">${FM.res==='yes'?'✓':'✕'}</div>`:''}${FM.laid[0].length?`<div class="fmfams" title="${FM.laid[0].map(f=>esc(FAM[f].n)).join(', ')}">${FM.laid[0].length}</div>`:''}</div>
   <button class="fmhand" id="fm-hand" aria-label="${esc(T.mine)}"><div class="fmrow">${H.map(c=>{const f=c/6|0,g=f!==lf;lf=f;return fmCard(c,(g?'g ':'')+(FM.newc===c&&FM.flown!==c?'in ':'')+(FM.hideC===c?'ghost ':'')+(FM.giving===c?'give ':''))}).join('')}</div><span class="fmmine" title="${esc(T.mine)}"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="6" width="10" height="14" rx="2" transform="rotate(-12 8 13)" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="10" y="4" width="10" height="14" rx="2" fill="#fff"/><path d="M13 9h4M13 12h4" stroke="#2a1a12" stroke-width="1.4"/></svg><b>${H.length}</b></span></button></div>`);FM.newc=null;
@@ -3693,12 +3706,12 @@ const fmDraw=()=>{const T=FMT[lang],my=FM.turn===0&&!FM.busy&&!FM.over&&!FM.intr
  if(FM.showLog){sh.classList.remove('dk');sh.innerHTML=`<div class="fmsh"><div class="fmshh"><b>${esc(T.log)}</b><button class="fmx" id="fm-close">✕ ${esc(T.close)}</button></div><div class="fmscroll">${FM.log.length?FM.log.map(L=>{const f=L.card/6|0,m=L.card%6;return `<div class="fmlog"><span class="fma">${fmAv(L.p)}</span><span class="fmlar" style="color:${PC[L.p]}">➜</span><span class="fma">${fmAv(L.t)}</span><span class="fmtag" style="background:${FAM[f].c}">${esc(FAM[f].n)}</span><span class="fmlr">${esc(fRole(f,m))}</span><i class="${L.ok?'yes':'no'}">${L.ok?'✓':(L.good?'✕ ★':'✕')}</i></div>`}).join(''):`<p class="fmempty">${esc(T.nolog)}</p>`}</div></div>`;sh.classList.remove('hidden')}
  else if(FM.mine){sh.classList.add('dk');sh.innerHTML=`<div class="fmdark"><button class="fmx" id="fm-close">✕ ${esc(T.close)}</button><h3>${esc(T.mine)}</h3><div class="fmbig">${H.map(c=>{const f=c/6|0,m=c%6;return `<div class="fbg" style="--fc:${FAM[f].c}"><div class="fbc"><div class="fbh${FAM[f].n.length>10?' lg':''}">${esc(FAM[f].n)}</div><svg viewBox="6 2 88 106" preserveAspectRatio="xMidYMax meet">${famFace(f,m)}</svg><div class="fbr">${esc(fRole(f,m))}<small>${esc(FAM[f].names[m])}</small></div></div></div>`}).join('')}</div></div>`;sh.classList.remove('hidden')}
  else if(FM.pick!=null&&my){sh.classList.remove('dk');const t=FM.pick,fams=[...new Set(H.map(c=>c/6|0))];
-  sh.innerHTML=`<div class="fmsh"><div class="fmshh"><span class="fmto"><span class="fma">${fmAv(t)}</span>${esc(T.ask2)} ${fmN(t)}</span><button class="fmx" id="fm-close">✕ ${esc(T.cancel)}</button></div>${Object.keys(FM.known[t]).length?`<p class="fmsought">${esc(T.sought(FPL[t]))} ${Object.keys(FM.known[t]).map(f=>`<span class="fmtag" style="background:${FAM[f].c}">${esc(FAM[f].n)}</span>`).join(' ')}</p>`:''}<div class="fmscroll">${fams.map(f=>{const n=H.filter(c=>(c/6|0)===f).length,o=FM.open===f;return `<div class="fmacc${o?' o':''}"><button class="fmrowf" data-f="${f}"><i style="background:${FAM[f].c}"></i>${esc(T.fam(FAM[f].n))} <small>(${n}/6)</small><span>${o?'−':'+'}</span></button>${o?`<div class="fmgrid">${[0,1,2,3,4,5].map(m=>f*6+m).filter(c=>!H.includes(c)).map(c=>fmCard(c,'want')).join('')}</div>`:''}</div>`}).join('')}</div></div>`;sh.classList.remove('hidden')}
+  sh.innerHTML=`<div class="fmsh"><div class="fmshh"><span class="fmto"><span class="fma">${fmAv(t)}</span>${esc(T.ask2)} ${fmN(t)}</span><button class="fmx" id="fm-close">✕ ${esc(T.cancel)}</button></div>${Object.keys(FM.known[t]).length?`<p class="fmsought">${esc(T.sought(fmName(t)))} ${Object.keys(FM.known[t]).map(f=>`<span class="fmtag" style="background:${FAM[f].c}">${esc(FAM[f].n)}</span>`).join(' ')}</p>`:''}<div class="fmscroll">${fams.map(f=>{const n=H.filter(c=>(c/6|0)===f).length,o=FM.open===f;return `<div class="fmacc${o?' o':''}"><button class="fmrowf" data-f="${f}"><i style="background:${FAM[f].c}"></i>${esc(T.fam(FAM[f].n))} <small>(${n}/6)</small><span>${o?'−':'+'}</span></button>${o?`<div class="fmgrid">${[0,1,2,3,4,5].map(m=>f*6+m).filter(c=>!H.includes(c)).map(c=>fmCard(c,'want')).join('')}</div>`:''}</div>`}).join('')}</div></div>`;sh.classList.remove('hidden')}
  else sh.classList.add('hidden');
  const D=DMT[lang];
  if(FM.intro)$('fm-end').innerHTML=`<div class="dmres dmrule"><div class="dmrav">${aye(['cards','joy'][FM.rstep])}</div><div class="dmrb"><p>${esc(T.rules[FM.rstep])}</p><button class="dmb go" id="fm-rnext">${esc(FM.rstep<T.rules.length-1?D.next:'Ndao ary !')}</button></div></div>`;
  else $('fm-end').innerHTML=FM.over?fmRank():'';
- $('fm-end').classList.toggle('hidden',!FM.over&&!FM.intro);fmFit()};
+ $('fm-end').classList.toggle('hidden',!FM.over&&!FM.intro);fmFit();if(FM.online)fmNetDraw()};
 const fmFit=()=>{const h=$('fm-hand'),cs=[...document.querySelectorAll('#fm-hand .fc')];if(!cs.length)return;const W=h.clientWidth-4,n=cs.length,w=66,hh=99;
  const step=n>1?Math.min(w*.5,(W-w)/(n-1)):0;cs.forEach((c,i)=>{c.style.width=w+'px';c.style.height=hh+'px';c.style.fontSize='10px';c.style.marginLeft=i?(step-w)+'px':'0'})};
 const fmArrow=()=>{let sv=$('fm-arrow');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='fm-arrow';$('famille').appendChild(sv)}
@@ -3711,13 +3724,77 @@ const fmArrow=()=>{let sv=$('fm-arrow');if(!sv){sv=document.createElementNS('htt
 addEventListener('resize',()=>{if(FM&&!$('famille').classList.contains('hidden'))fmFit()});
 document.addEventListener('click',e=>{if(!FM||$('famille').classList.contains('hidden'))return;
  if(e.target.closest('#fm-rnext')){FM.rstep++;if(FM.rstep>=FMT[lang].rules.length){try{localStorage.setItem('ndao-fmrules','1')}catch(x){}return fmNew()}return fmDraw()}
- if(e.target.closest('#fm-again'))return fmNew();if(e.target.closest('#fm-home,#fm-home2'))return show('home');
+ if(e.target.closest('#fm-again')){if(FM.online==='guest'){DMN.send({a:'fagain'});toast(DMNT[lang].againAsk);return}if(FM.online==='host')return fmNetNew();return fmNew()}if(e.target.closest('#fm-home,#fm-home2')){if(FM.online&&FM.online!=='gone'){DMN.leave();FM.online='gone'}return show('home')}
  if(e.target.closest('#fm-logb')){FM.showLog=true;return fmDraw()}if(e.target.closest('#fm-close')||e.target.id==='fm-sheet'){FM.showLog=false;FM.mine=false;FM.pick=null;FM.open=null;return fmDraw()}
  if(e.target.closest('#fm-hand')){FM.mine=true;return fmDraw()}
  const my=FM.turn===0&&!FM.busy&&!FM.over&&!FM.intro;if(!my)return;
  const s=e.target.closest('#fm-table .fmseat.pick');if(s){FM.pick=+s.dataset.p;const fs=[...new Set(FM.hands[0].map(c=>c/6|0))];FM.open=fs.length===1?fs[0]:null;sfx('tick');return fmDraw()}
  const r=e.target.closest('.fmrowf');if(r){const f=+r.dataset.f;FM.open=FM.open===f?null:f;return fmDraw()}
- const g=e.target.closest('#fm-sheet .fc.want');if(g&&FM.pick!=null){const t=FM.pick;FM.pick=null;FM.open=null;return fmAsk(0,t,+g.dataset.id)}});
+ const g=e.target.closest('#fm-sheet .fc.want');if(g&&FM.pick!=null){const t=FM.pick;FM.pick=null;FM.open=null;if(FM.online==='guest'){FM.busy=true;fmDraw();DMN.send({a:'fask',id:DMN.pk,t:(t+FM.seat)%4,card:+g.dataset.id});return}return fmAsk(0,t,+g.dataset.id)}});
+/* ---------- 7 familles en ligne : jusqu'à 4 joueurs, les places libres sont prises par les bots ---------- */
+const FMNT={fr:{inv:'Invite tes amis',invS:'Jusqu\'à 3 amis peuvent rejoindre la table. Les places libres sont prises par Aye-aye, Maky et Sokatra.',table:'À table',start:'Lancer la partie',need:'Attends qu\'au moins une amie arrive.',waitHost:n=>`${n} va lancer la partie…`,busy:'La partie a déjà commencé.',full:'La table est complète.',game:'jeu des 7 familles'},
+ mg:{inv:'Asao ny namanao',invS:'Namana 3 no afaka miditra. Ny toerana banga dia hipetrahan\'i Aye-aye, Maky ary Sokatra.',table:'Eo amin\'ny latabatra',start:'Atombohy ny lalao',need:'Andraso hisy namana iray tonga aloha.',waitHost:n=>`Hanomboka ny lalao i ${n}…`,busy:'Efa nanomboka ny lalao.',full:'Feno ny latabatra.',game:'Mpiray tampo'}};
+let FMH={list:[],started:0},FMS=0,FMG={rev:null,host:''};
+const fmWhoAbs=()=>[{h:1,n:pname||'?'}].concat([1,2,3].map(i=>FM.hum&&FM.hum[i]?{h:1,n:FM.hum[i].n}:{b:i}));
+const fmBlankNet=role=>({intro:0,over:false,hands:[[],[],[],[]],pile:[],laid:[[],[],[],[]],turn:-1,mk:[],log:[],known:[{},{},{},{}],online:role,hum:[null,null,null,null],wait:1,seat:-1,first:-1});
+const fmChips=list=>`<div class="fmlob">${list.map(x=>`<span><i style="background:${x.host?'#d9412b':'#2f7fd0'}">${esc((x.n||'?').charAt(0).toUpperCase())}</i>${esc(x.n)}</span>`).join('')}</div>`;
+const fmLobby=()=>{const T=DMNT[lang],F=FMNT[lang],L=[{n:pname||T.friend,host:1}].concat(FMH.list);
+ dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('cards')}</div><h3>${esc(F.inv)}</h3><p>${esc(F.invS)}</p><button class="dmn-b" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><small class="fmlobt">${esc(F.table)} · ${L.length}/4</small>${fmChips(L)}${FMH.list.length?`<button class="dmn-b go" id="fmn-start">${esc(F.start)}</button>`:`<p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p>`}<button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`)};
+const fmSendLobby=()=>DMN.send({a:'flobby',host:pname||'',list:FMH.list.map(x=>({id:x.id,n:x.n,seat:x.seat}))});
+const fmHost=()=>{DMN.game='familles';DMN.pk='host';const T=DMNT[lang];const code=Math.random().toString(36).slice(2,8);show('famille');$('fm-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}
+ FM=fmBlankNet('host');FM.who=fmWhoAbs();FMH={list:[],started:0};fmDraw();DMN.code=code;fmLobby();
+ DMN.open(code,'host',fmHostMsg).catch(()=>toast(T.err))};
+const fmHostMsg=p=>{if(!FM||FM.online!=='host')return;
+ if(p.a==='hello'&&p.id){const ex=FMH.list.find(x=>x.id===p.id);if(ex){fmSendLobby();if(FMH.started)fmSend();return}
+  if(FMH.started){DMN.send({a:'fbusy',id:p.id,full:0});return}if(FMH.list.length>=3){DMN.send({a:'fbusy',id:p.id,full:1});return}
+  const seat=[2,1,3].find(i=>!FM.hum[i]);const n=(p.n||DMNT[lang].friend).slice(0,20);FMH.list.push({id:p.id,n,seat});FM.hum[seat]={id:p.id,n};FM.who=fmWhoAbs();sfx('tick');fmLobby();fmSendLobby();return}
+ if(p.a==='bye')return fmNetLeft(p.id);
+ if(p.a==='fsync')return fmSend();
+ if(p.a==='fagain'){if(FM.over)fmNetNew();return}
+ if(p.a==='fask'){const me=FMH.list.find(x=>x.id===p.id);if(!me)return;const s=me.seat,t=+p.t,c=+p.card;
+  if(FM.turn!==s||FM.busy||FM.over||t===s||!(t>=0&&t<4)||!FM.hands[t].length||FM.hands[s].includes(c)||!FM.hands[s].some(x=>(x/6|0)===(c/6|0)))return fmSend();
+  fmAsk(s,t,c)}};
+const fmNetNew=()=>{const hum=FM.hum;FMH.started=1;fmNew();FM.online='host';FM.hum=hum;FM.who=fmWhoAbs();FM.wait=0;fmDraw()};
+const fmSend=()=>{if(FMS||!FM||FM.online!=='host'||!FMH.started)return;FMS=setTimeout(()=>{FMS=0;if(!FM||FM.online!=='host')return;
+ DMN.send({a:'fst',ids:[0,1,2,3].map(i=>i&&FM.hum[i]?FM.hum[i].id:null),who:fmWhoAbs(),hands:FM.hands,pile:FM.pile.length,laid:FM.laid,turn:FM.turn,busy:!!FM.busy,over:!!FM.over,win:FM.win,first:FM.first,ask:FM.ask,res:FM.res,mk:FM.mk,log:FM.log.slice(0,40),known:FM.known,hname:pname||''})},40)};
+const fmFx=(c,to,good,from)=>DMN.send({a:'ffx',to,from,c:FM.hum&&FM.hum[to]?c:-1,good:!!good});
+const fmGuest=(code,host)=>{DMN.game='familles';DMN.pk='g'+Math.random().toString(36).slice(2,8);const T=DMNT[lang];host=(host||T.friend).slice(0,20);FMG={rev:null,host};
+ dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('wave')}</div><h3>${esc(T.join(host,FMNT[lang].game))}</h3><p>${esc(T.joinS)}</p><input id="dmn-name" maxlength="20" placeholder="Pseudo" value="${esc(pname||'')}"><button class="dmn-b go" id="dmn-join">${esc(T.go)}</button></div>`);
+ $('dmn-join').onclick=()=>{const v=($('dmn-name').value||'').trim().slice(0,20);if(v){pname=v;try{localStorage.setItem('ndao-name',v)}catch(e){}}
+  try{$('intro').classList.add('hidden')}catch(e){}show('famille');$('fm-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}
+  FM=fmBlankNet('guest');fmDraw();
+  dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('think')}</div><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.conn)}</p></div>`);
+  DMN.open(code,'guest',fmGuestMsg,()=>DMN.send({a:'hello',id:DMN.pk,n:pname||T.friend})).catch(()=>toast(T.err));
+  try{history.replaceState(null,'',location.pathname)}catch(e){}}};
+const fmGuestMsg=p=>{if(!FM||FM.online!=='guest')return;const T=DMNT[lang],F=FMNT[lang];
+ if(p.a==='bye'){if(p.id==='host')fmNetLeft('host');return}
+ if(p.a==='fbusy'){if(p.id!==DMN.pk)return;toast(p.full?F.full:F.busy);DMN.leave(1);FM.online='gone';dmOv('');return show('home')}
+ if(p.a==='flobby'){if(p.host)FMG.host=p.host.slice(0,20);const me=p.list.find(x=>x.id===DMN.pk);if(me)FM.seat=me.seat;if(!FM.wait)return;
+  const L=[{n:FMG.host,host:1}].concat(p.list);dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('cards')}</div><h3>${esc(F.table)} · ${L.length}/4</h3>${fmChips(L)}<p class="dmn-w"><i></i><i></i><i></i> ${esc(F.waitHost(FMG.host))}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);return}
+ if(p.a==='ffx'){const s=FM.seat;if(s<0||FM.wait)return;const vt=(p.to-s+4)%4,vf=p.from==='pile'?'pile':(p.from-s+4)%4;
+  if(vt===0&&p.c>=0){FMG.rev={c:p.c,good:p.good};FM.reveal={c:p.c,to:0,face:true,good:p.good};fmDraw();setTimeout(()=>{FMG.rev=null;FM.reveal=null;FM.newc=p.c;FM.flown=null;fmDraw()},FMD.show)}
+  else if(vt!==0||p.c<0)fmFlyBack(vf,vt,()=>{});return}
+ if(p.a!=='fst')return;const s=p.ids.indexOf(DMN.pk);if(s<0)return;FM.seat=s;dmOv('');
+ const rot=a=>[0,1,2,3].map(v=>a[(v+s)%4]),mv=a=>a==null||a<0?a:(a-s+4)%4,prev=FM.hands[0]||[],first=FM.wait;
+ if(p.hname)FMG.host=p.hname.slice(0,20);
+ FM.who=rot(p.who);FM.hands=rot(p.hands);FM.pile=Array(p.pile).fill(0);FM.laid=rot(p.laid);FM.turn=mv(p.turn);FM.busy=p.busy;
+ FM.ask=p.ask?{p:mv(p.ask.p),t:mv(p.ask.t),card:p.ask.card}:null;FM.res=p.res;
+ FM.mk=(p.mk||[]).map(m=>{const ix=FMK[m[0]]||[];return m.map((v,i)=>ix.includes(i)?mv(v):v)});
+ FM.log=(p.log||[]).map(L=>Object.assign({},L,{p:mv(L.p),t:mv(L.t)}));FM.known=rot(p.known);FM.first=mv(p.first);FM.win=mv(p.win);FM.intro=0;
+ if(FMG.rev)FM.reveal={c:FMG.rev.c,to:0,face:true,good:FMG.rev.good};
+ else if(!first){const nw=FM.hands[0].filter(c=>!prev.includes(c));if(nw.length===1)FM.newc=nw[0]}
+ if(FM.turn!==0||FM.busy)FM.pick=null;
+ if(p.over&&!FM.over){try{const st=stLoad();stDay(st);st.familles=st.familles||{games:0,wins:0};st.familles.games++;if(FM.win===0)st.familles.wins++;st.played.familles=(st.played.familles||0)+1;stSave(st)}catch(e){}sfx(FM.win===0?'win':'lose');if(FM.win===0)winParty()}
+ FM.over=!!p.over;FM.wait=0;if(first)sfx('tick');fmDraw()};
+const fmNetLeft=key=>{if(!FM||!FM.online||FM.online==='gone')return;const T=DMNT[lang];
+ if(FM.online==='host'){const i=FMH.list.findIndex(x=>x.id===key);if(i<0)return;const x=FMH.list.splice(i,1)[0];FM.hum[x.seat]=null;FM.who=fmWhoAbs();
+  if(!FMH.started){fmLobby();fmSendLobby();return}toast(T.left(x.n));fmDraw();if(FM.turn===x.seat&&!FM.busy&&!FM.over)setTimeout(()=>fmBot(x.seat),FMD.bot);return}
+ if(key!=='host')return;toast(T.left(FMG.host||T.friend));DMN.leave(1);FM.online='gone';dmOv('');setTimeout(()=>{if($('famille')&&!$('famille').classList.contains('hidden'))show('home')},2200)};
+const fmNetDraw=()=>{if(FM.online==='host')fmSend();const b=$('fm-again');if(b){if(FM.online==='gone')b.style.display='none';else b.textContent=lang==='mg'?'Hamaly faty':'Revanche'}};
+document.addEventListener('click',e=>{if(e.target.closest('#fmn-start')&&FM&&FM.online==='host'&&FMH.list.length){sfx('tick');dmOv('');fmNetNew()}
+ if(e.target.closest('#dmn-cancel')&&DMN.game==='familles'){FM=null;FMH={list:[],started:0}}});
+window.__fmn={DMN,fmHost,fmGuest,fmAsk,fmOpen2,get FM(){return FM},get FMH(){return FMH}};
+
 const confetti=(x,y,n=26)=>{if(reduce)return;const c=document.createElement('div');c.className='confetti';const col=['#d9412b','#ffc93c','#2f8f5b','#1f7aa8','#ff7a2e','#ec3f78'];
  c.innerHTML=Array.from({length:n},()=>{const a=Math.random()*Math.PI*2,d=80+Math.random()*180;return `<i style="left:${x}px;top:${y}px;background:${col[Math.random()*6|0]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d+160).toFixed(0)}px;--rot:${(Math.random()*720-360)|0}deg"></i>`}).join('');
  document.body.appendChild(c);setTimeout(()=>c.remove(),1500)};
