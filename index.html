@@ -2036,7 +2036,7 @@ const decRova2=()=>{
   ${tower(456,276,34,154)}${tower(650,276,34,154)}`;
  const church=`<rect x="720" y="330" width="70" height="100" fill="#d9b77c"/><rect x="760" y="330" width="30" height="100" fill="#c29d60"/><path d="M714 330L755 300L796 330Z" fill="#6f5f50"/><rect x="734" y="262" width="34" height="80" fill="#d9b77c"/><rect x="752" y="262" width="16" height="80" fill="#c29d60"/><path d="M730 262L751 168L772 262Z" fill="#d1ab6a"/><path d="M751 168L772 262H751Z" fill="#b38b4c"/><path d="M751 168V150M744 158h14" stroke="#6f5f50" stroke-width="3"/><path d="M744 290v16a7 7 0 0 1 14 0v-16z" fill="#4f4032"/><circle cx="751" cy="245" r="5" fill="#f4ead4" stroke="#6f5f50" stroke-width="1.5"/>`;
  const H=[[0,560],[200,500],[380,450],[480,432],[700,432],[860,450],[1000,480],[1200,520]],hy=x=>interp(H,x);
- const hs=[];for(let i=0;i<120;i++){const x=r()*1200,top=hy(x),y=top+6+r()*(800-top);if(x>400&&x<840&&y<top+60||x>380&&x<620&&y>600&&y<760)continue;const s=Math.min(1.35,.6+(y-430)/260);hs.push([x,y,(22+r()*18)*s,(16+r()*12)*s,['#f3e0c4','#ead2ae','#fff4e4','#e9c79a','#f6dcc0','#f0c9a6'][r()*6|0],['#c0472e','#d4663a','#a83a26','#b8542e','#c25a34'][r()*5|0]])}
+ const hs=[];for(let i=0;i<210;i++){const x=r()*1200,top=hy(x),y=top+6+r()*(800-top);if(x>440&&x<760&&y<top+40||x>380&&x<620&&y>610&&y<750)continue;const s=Math.min(1.35,.6+(y-430)/260);hs.push([x,y,(22+r()*18)*s,(16+r()*12)*s,['#f3e0c4','#ead2ae','#fff4e4','#e9c79a','#f6dcc0','#f0c9a6'][r()*6|0],['#c0472e','#d4663a','#a83a26','#b8542e','#c25a34'][r()*5|0]])}
  hs.sort((a,b)=>a[1]-b[1]);
  const houses=hs.map(([x,y,w,h,c,rf])=>`<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h|0}" fill="${c}"/><rect x="${x+w*.7|0}" y="${y|0}" width="${w*.3|0}" height="${h|0}" fill="#000" opacity=".1"/><path d="M${x-3|0} ${y+1|0}l${w*.25|0}-${h*.5|0}h${w*.5+6|0}l${w*.25|0} ${h*.5|0}z" fill="${rf}"/><rect x="${x+w*.18|0}" y="${y+h*.35|0}" width="${Math.max(2,w*.16)|0}" height="${h*.32|0}" fill="#5a4636"/><rect x="${x+w*.55|0}" y="${y+h*.35|0}" width="${Math.max(2,w*.16)|0}" height="${h*.32|0}" fill="#5a4636"/>`).join('');
  const trees=Array.from({length:46},()=>{const x=r()*1200,y=hy(x)+10+r()*150;return `<g class="sway" style="animation-delay:-${(r()*4).toFixed(1)}s"><circle cx="${x|0}" cy="${y|0}" r="${10+r()*14|0}" fill="${['#3f7a36','#4f8a3a','#5d9a45','#2f6a2e'][r()*4|0]}"/><circle cx="${x-4|0}" cy="${y-5|0}" r="${5+r()*5|0}" fill="#6aa84f" opacity=".7"/></g>`}).join('');
@@ -2045,9 +2045,9 @@ const decRova2=()=>{
  const bigJac=`<g class="sway" style="animation-duration:7s"><path d="M400 800C410 760 420 730 428 700C440 640 446 560 440 500" stroke="#3a2618" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M426 716C470 710 520 710 600 700" stroke="#3a2618" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M440 560C470 520 500 500 540 486M440 520C410 480 380 470 350 462" stroke="#3a2618" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M430 719C470 714 520 714 598 704" stroke="#6a4a30" stroke-width="3" fill="none" opacity=".6"/>${Array.from({length:26},()=>`<circle cx="${330+r()*280|0}" cy="${420+r()*110|0}" r="${16+r()*18|0}" fill="${['#9b6fd6','#b48be6','#8460c8','#c3a0ee'][r()*4|0]}"/>`).join('')}${Array.from({length:9},()=>`<circle cx="${560+r()*80|0}" cy="${674+r()*30|0}" r="${9+r()*8|0}" fill="${['#9b6fd6','#b48be6','#c3a0ee'][r()*3|0]}"/>`).join('')}</g>`;
  const wall0=`<path d="M-20 712H660V800H-20Z" fill="#8a7860"/><path d="M-20 700H666V716H-20Z" fill="#b8a688"/><path d="M-20 716H660" stroke="#6a5a46" stroke-width="3"/>${Array.from({length:20},(_,i)=>`<path d="M${(i%10)*68+(i/10|0)*30-20} ${732+(i/10|0)*28}h40" stroke="#6f5e48" stroke-width="2" opacity=".6"/>`).join('')}`;
  return SV('rova2',`<defs><linearGradient id="gV1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1268c8"/><stop offset="1" stop-color="#86c4f0"/></linearGradient></defs>
- <rect width="1200" height="800" fill="url(#gV1)"/>${cloud(200,140,1.6)}${cloud(330,200,1.1,'#fff','cl2')}${cloud(1000,110,1.2,'#fff','cl2')}${birds(190)}
+ <rect width="1200" height="800" fill="url(#gV1)"/>${sun("sV",780,150,190,"#ffe7a6")}${cloud(200,140,1.6)}${cloud(330,200,1.1,'#fff','cl2')}${cloud(1000,110,1.2,'#fff','cl2')}${birds(190)}
  <path d="M0 800L${H.map(p=>p.join(' ')).join('L')}L1200 800Z" fill="#6f8f4a"/>
- <g transform="translate(-44 0)">${church}${palace}<rect x="440" y="428" width="380" height="10" fill="#8a7a5a"/></g>
+ <g transform="translate(30 0)">${palace}<rect x="440" y="428" width="270" height="10" fill="#8a7a5a"/></g>
  <path d="M0 800L0 470Q300 520 600 470T1200 500V800Z" fill="#5f8040" opacity=".35"/>${trees}${houses}
  ${petals}${bigJac}`);
 };
@@ -4094,7 +4094,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261220210056';
+const NDAO_BUILD='20261220210322';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
