@@ -988,6 +988,9 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 .ckp-arc i:nth-child(1){transform:translateY(9px) rotate(-18deg)}.ckp-arc i:nth-child(2){transform:translateY(0)}.ckp-arc i:nth-child(3){transform:translateY(9px) rotate(18deg)}
 </style>
 <style id="ckspread">
+#cuisine .ckt-hide{visibility:hidden!important}
+.ckt-b.ckt-endp{background:#f4ead6!important}
+.ckt-b>.ckleft{border-radius:10px 3px 3px 10px}
 #cuisine .ckp-in>*{flex-shrink:0}
 /* livre ouvert : on voit la page d'à côté */
 #cuisine .ckintro2 .ckpaper:not(.ckcov)::after{display:none!important}
@@ -1001,7 +1004,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 #cuisine .ckl-cov{background:linear-gradient(90deg,rgba(0,0,0,0) 70%,rgba(90,50,20,.12) 88%,rgba(90,50,20,.32)),#f4ead6}
 #cuisine .ckl-cov::before{display:none}
 #cuisine .ckl-cov .ckp-in{justify-content:center;align-items:flex-end}
-.ckl-own{margin:0 6px 0 0;text-align:right;font:600 20px/1.1 Caveat,cursive;color:#8a6a4a}.ckl-own b{display:block;font-size:30px;color:#5a3b22}
+.ckl-own{margin:0 2px 0 0;text-align:right;font:600 17px/1.05 Caveat,cursive;color:#8a6a4a;max-width:52px}.ckl-own b{display:block;font-size:22px;color:#5a3b22;margin-top:2px;word-break:break-word}
 #cuisine .ckintro2 .ckpaper:not(.ckcov){box-shadow:inset 18px 0 22px -14px rgba(90,50,20,.45),2px 2px 0 #f4ecdc,4px 4px 0 #e8dcc6,6px 6px 0 #f4ecdc,9px 0 0 9px #9a3222,9px 12px 0 9px #6e2216,18px 26px 34px rgba(30,12,2,.5)!important;border-radius:3px 10px 10px 3px!important}
 /* fiche : pas trop de blanc, pas serré */
 #cuisine .ckintro2 .ckpaper:not(.ckb-page) .ckp-in{justify-content:center!important;gap:12px}
@@ -4232,7 +4235,7 @@ const ckBestSt=()=>{const b=ckBest();return b>=860?3:b>=680?2:b>=450?1:0};
 const ckTop=()=>{const b=document.querySelector('#cuisine .qtopbar');if(b)$('cuisine').style.setProperty('--ckt',Math.round(b.getBoundingClientRect().bottom)+'px')};addEventListener('resize',()=>{if(!$('cuisine').classList.contains('hidden'))ckTop()});
 const CKLOCK=['Romazava','Ravitoto','Akoho sy voanio','Tsaramaso','Lasopy'];
 const ckPg=()=>$('ck-end').querySelector('.ckpaper');
-const ckSnap=()=>{const o=ckPg();return o?{el:o.cloneNode(true),z:parseFloat(o.parentElement.style.zoom)||1,r:{left:o.offsetLeft,top:o.offsetTop,width:o.offsetWidth,height:o.offsetHeight}}:null};
+const ckSnap=()=>{const o=ckPg();if(!o)return null;const l=o.parentElement.querySelector(':scope>.ckleft');return {el:o.cloneNode(true),z:parseFloat(o.parentElement.style.zoom)||1,r:{left:o.offsetLeft,top:o.offsetTop,width:o.offsetWidth,height:o.offsetHeight},left:l?{el:l.cloneNode(true),css:l.style.cssText}:null}};
 /* page qui se tourne : dir 1 = on avance (la page actuelle part vers la gauche), -1 = on revient (la page d'avant revient de la gauche) */
 const ckTurn=(old,dir)=>{const nw=ckPg();if(!old||!nw)return;const fit=nw.parentElement;const r={left:nw.offsetLeft,top:nw.offsetTop,width:nw.offsetWidth,height:nw.offsetHeight};
  const W=document.createElement('div');W.className='ckturn';W.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
@@ -4240,8 +4243,11 @@ const ckTurn=(old,dir)=>{const nw=ckPg();if(!old||!nw)return;const fit=nw.parent
  const rigid=old.back==='ckt-endp';
  if(dir<0){const u=face(old.el,old.z);u.classList.add('ckt-under');W.appendChild(u)}
  const L=document.createElement('div');L.className='ckt-leaf';const F=document.createElement('div');F.className='ckt-f';F.appendChild(dir>0?face(old.el,old.z):face(nw.cloneNode(true)));const B=document.createElement('div');B.className='ckt-b '+(old.back||'');const Sh=document.createElement('i');Sh.className='ckt-sh';F.appendChild(Sh);
+ const nl=fit.querySelector(':scope>.ckleft');let oldL=null;
+ if(dir>0){if(nl){B.appendChild(face(nl.cloneNode(true)));nl.classList.add('ckt-hide')}if(old.left){oldL=old.left.el;oldL.style.cssText=old.left.css;oldL.classList.add('ckt-oldleft');fit.insertBefore(oldL,fit.firstChild)}}
+ else if(old.left)B.appendChild(face(old.left.el));
  L.append(F,B);W.appendChild(L);fit.appendChild(W);if(dir<0)nw.style.visibility='hidden';
- const end=()=>{W.remove();nw.style.visibility=''};
+ const end=()=>{W.remove();nw.style.visibility='';if(nl)nl.classList.remove('ckt-hide');if(oldL)oldL.remove()};
  try{sfx('tick')}catch(e){}
  const flip=(delay)=>{const a0=dir>0?0:-180,a1=dir>0?-180:0,D=rigid?1700:1400;
   const kf=dir>0?[{transform:'rotate3d(0,1,0,0deg)'},{transform:'rotate3d(-.22,1,0,-35deg)',offset:.25},{transform:'rotate3d(-.12,1,0,-95deg) translateZ(20px)',offset:.55},{transform:'rotate3d(0,1,0,-180deg)'}]
@@ -4251,7 +4257,7 @@ const ckTurn=(old,dir)=>{const nw=ckPg();if(!old||!nw)return;const fit=nw.parent
   an.onfinish=end};
  try{if(dir>0&&!rigid){/* le coin en bas à droite se soulève d'abord */
    const S=Math.round(Math.min(r.width,r.height)*.3);const fold=document.createElement('i');fold.className='ckt-fold';F.appendChild(fold);
-   F.animate([{clipPath:'polygon(0 0,100% 0,100% 100%,100% 100%,0 100%)'},{clipPath:`polygon(0 0,100% 0,100% calc(100% - ${S}px),calc(100% - ${S}px) 100%,0 100%)`}],{duration:650,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});
+   const Wd=r.width,Hd=r.height;F.animate([{clipPath:`polygon(0px 0px,${Wd}px 0px,${Wd}px ${Hd}px,${Wd}px ${Hd}px,0px ${Hd}px)`},{clipPath:`polygon(0px 0px,${Wd}px 0px,${Wd}px ${Hd-S}px,${Wd-S}px ${Hd}px,0px ${Hd}px)`}],{duration:650,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});
    fold.animate([{width:'0px',height:'0px'},{width:S+'px',height:S+'px'}],{duration:650,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});
    flip(620)}else flip(0)}catch(e){end()}};
 let CKV='';
