@@ -1156,7 +1156,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <style>
 #home{background:linear-gradient(#8fcbea,#d8eef6 45%,#f3e3c2);position:relative;overflow:hidden;color:#2a1a12}
 .land{position:absolute;inset:0;pointer-events:none}.land svg{width:100%;height:100%;display:block}
-.flagsdeco{position:absolute;z-index:3;top:14px;right:max(12px,calc((100% - 1240px)/2 + 12px))}.flagsdeco .lang{background:#33221a;box-shadow:0 3px 10px rgba(0,0,0,.25)}.flagsdeco svg{width:100%;height:auto;display:block;overflow:visible}.flagsdeco .fl{cursor:pointer}.flagsdeco .fl:focus-visible{outline:none}.flagsdeco .fl:focus-visible rect.cloth{stroke:#ffc93c;stroke-width:3}
+.flagsdeco{position:absolute;z-index:3;top:14px;right:max(12px,calc((100% - 1240px)/2 + 12px))}.flagsdeco .lang{background:rgba(0,0,0,.28)}.flagsdeco svg{width:100%;height:auto;display:block;overflow:visible}.flagsdeco .fl{cursor:pointer}.flagsdeco .fl:focus-visible{outline:none}.flagsdeco .fl:focus-visible rect.cloth{stroke:#ffc93c;stroke-width:3}
 .wave{transform-box:fill-box;transform-origin:0 50%;animation:wave2 2.2s ease-in-out infinite}@keyframes wave2{50%{transform:skewY(4deg) scaleX(.94)}}
 header{display:none!important}
 .smoke{animation:smoke 4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:.6}100%{transform:translateY(-110px) scale(1.8);opacity:0}}
@@ -1189,7 +1189,7 @@ header{display:none!important}
 .tour{transition:opacity .22s ease,transform .22s ease}.tour.fade{opacity:0;transform:translateX(-50%) translateY(8px)!important}
 #home .land{transition:filter .5s}@media(max-width:899px){#home.touring .land{filter:brightness(.22)}#home.touring{background:#1d2226}}
 
-#home .vtop{padding-top:14px!important}#home #replay{transform:translateY(10px)}#home .flagsdeco{top:24px}#home #replay{background:#33221a;box-shadow:0 3px 10px rgba(0,0,0,.25);color:#fff;box-sizing:border-box;height:var(--lph,42px);min-height:0;padding:0 16px;display:inline-flex;align-items:center;gap:6px;line-height:1;margin:0}
+#home .vtop{padding-top:30px!important}#home .flagsdeco{top:30px}#home #replay{background:rgba(0,0,0,.28);color:#fff;box-sizing:border-box;height:var(--lph,42px);min-height:0;padding:0 16px;display:inline-flex;align-items:center;gap:6px;line-height:1;margin:0}
 #home.touring .vtop,#home.touring .flagsdeco{opacity:.25;pointer-events:none;transition:opacity .4s}
 #home.touring .obj{pointer-events:none}
 .obj.lit .tag{opacity:1}.obj.lit .tag g{animation:tagbounce .9s ease-in-out infinite}
@@ -2504,7 +2504,7 @@ const drawHouseM=()=>{
  const broom=`${shadow(702,1048,16,4,.35)}<path d="M700 1036L712 850" stroke="#a5743e" stroke-width="5" stroke-linecap="round"/><path d="M690 1048q3-28 8-40h10q4 16 4 40z" fill="#d6b45e"/>`;
  const lamp=`<path d="M380 660v22" stroke="#1a0c06" stroke-width="2.5"/><circle class="lamp" cx="380" cy="700" r="44" fill="#ffd66e" opacity=".25" filter="url(#blur20)"/><path d="M370 682h20l-3 28h-14z" fill="#ffd66e" stroke="#3b2414" stroke-width="2.5"/>`;
  const cushion=`${shadow(390,930,60,9)}<ellipse cx="390" cy="918" rx="54" ry="16" fill="url(#cushG)"/><ellipse cx="390" cy="912" rx="46" ry="9" fill="#e8584a" opacity=".6"/>`;
- return `<svg class="hm" viewBox="14 350 832 ${1036+UG+40}" role="group" aria-label="Tranon'i Aye-aye" style="overflow:visible">${defs}<defs><clipPath id="cGF"><rect x="${X0}" y="${660+U}" width="${X1-X0}" height="${400+G}"/></clipPath></defs>
+ return `<svg class="hm" viewBox="14 350 832 ${1036+UG+14}" role="group" aria-label="Tranon'i Aye-aye" style="overflow:visible">${defs}<defs><clipPath id="cGF"><rect x="${X0}" y="${660+U}" width="${X1-X0}" height="${400+G}"/></clipPath></defs>
  <g transform="translate(50 150)">
   <g transform="translate(0 ${UG})"><path d="M-200 1066H960V1300H-200Z" fill="#7fae4a"/><path d="M-30 1250C-10 1140 40 1082 120 1078H640C720 1082 770 1140 790 1250Z" fill="#c4683e"/><path d="M-30 1250C-10 1140 40 1082 120 1078H640C720 1082 770 1140 790 1250Z" fill="url(#yardG)" opacity=".6"/>
   ${[[40,1232,60,14],[720,1226,70,16],[430,1240,90,10]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#8fbf56" opacity=".8"/>`).join('')}</g>
@@ -4105,7 +4105,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261221001458';
+const NDAO_BUILD='20261221001743';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
