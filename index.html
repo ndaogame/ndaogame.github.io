@@ -1062,6 +1062,12 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 .dl-list{display:flex;flex-direction:column;gap:10px;width:100%}.dl-m{display:flex;align-items:center;gap:10px;background:#fffaf0;border-radius:20px;padding:12px 12px 12px 16px;box-shadow:0 5px 0 rgba(0,0,0,.1);border-left:7px solid var(--mc)}.dl-mt{flex:1;min-width:0}.dl-mt b{display:block;font:500 15px/1.3 Rubik,sans-serif;margin-bottom:7px}.dl-pb{height:8px;border-radius:99px;background:#eadfcd;overflow:hidden}.dl-pb i{display:block;height:100%;background:var(--mc);border-radius:99px}.dl-mt small{display:block;margin-top:4px;font:500 12px/1 Rubik,sans-serif;color:#8a7060}
 .dl-play{background:var(--mc);color:#fff;border-radius:99px;padding:9px 14px;font:600 14px/1 Rubik,sans-serif;min-height:0;box-shadow:0 3px 0 rgba(0,0,0,.25)}.dl-ok{display:inline-flex;align-items:center;gap:4px;background:#2fa35a;color:#fff;border-radius:99px;padding:7px 11px;font:600 13px/1 Rubik,sans-serif}.dl-ok svg{width:16px;height:16px}.dl-m.ok{opacity:.92}.dl-m.ok .dl-pb i{background:#2fa35a}
 .dl-go{display:inline-block;background:#e25b3c;color:#fff;border-radius:99px;padding:11px 26px;font:600 16px/1 Rubik,sans-serif;min-height:0;box-shadow:0 4px 0 #a8391f}.dl-cd{margin:4px 0 0;color:#2a1a12;opacity:.75;font:500 13px/1.3 Rubik,sans-serif}</style>
+<style id="dlshop">.obj[data-g=defis] .coqbadge{display:none}.obj[data-g=defis].todo .coqbadge{display:inline;animation:coqb 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes coqb{50%{transform:scale(1.2)}}.obj[data-g=defis] .coqb{transform-box:fill-box;transform-origin:50% 100%;animation:coqh 3.2s ease-in-out infinite}@keyframes coqh{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-6deg)}86%{transform:rotate(3deg)}}
+.dl-wal{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.28);color:#fff;border-radius:99px;padding:6px 10px;font:600 14px/1 Rubik,sans-serif;white-space:nowrap}.dl-wal svg,.dl-ib svg,.dl-mt small svg,.dl-bonus svg{width:16px;height:16px;vertical-align:-3px}
+.dl-tabs{display:flex;gap:6px;justify-content:center;margin:4px 0 2px}.dl-tab{background:rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 18px;font:600 14px/1 Rubik,sans-serif;min-height:0}.dl-tab.on{background:#fffaf0;color:#2a1a12}
+.dl-bonus{margin:0;color:#fff;font:500 13px/1.3 Rubik,sans-serif;text-align:center;opacity:.9}.dl-bonus.ok{opacity:1;font-weight:600}
+.dl-shopaye{width:130px}.dl-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;width:100%}.dl-it{background:#fffaf0;border-radius:18px;padding:10px 8px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.1)}.dl-it.on{box-shadow:0 0 0 3px #2fa35a,0 5px 0 rgba(0,0,0,.1)}.dl-itp{width:78px;margin:0 auto}.dl-it b{display:block;font:500 13px/1.25 Rubik,sans-serif;margin:4px 0 8px;min-height:32px}
+.dl-ib{border-radius:99px;padding:7px 12px;font:600 13px/1 Rubik,sans-serif;min-height:0;display:inline-flex;align-items:center;gap:4px}.dl-ib.buy{background:#ffd76a;color:#2a1a12;box-shadow:0 3px 0 #c8962a}.dl-ib.buy.poor{opacity:.55}.dl-ib.wear{background:#2fa35a;color:#fff}.dl-ib.off{background:#eadfcd;color:#5a4032}.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}#dl-btn{display:none!important}</style>
 </head>
 <body>
 
@@ -2210,7 +2216,7 @@ addEventListener('resize',()=>{if(!$('intro').classList.contains('hidden')){$('t
 let lastPort=null,rzT=null;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(lastPort!==null&&PORT()!==lastPort&&tstep<0)renderText()},250)});
 
 /* ---------- Accueil : l'intérieur de la trano gasy d'Aye-aye, en perspective ; chaque objet est un jeu ---------- */
-const LBL={cuisine:{mg:'Lakozia',fr:'En cuisine !'},carnet:{mg:'Kahie fandrosoako',fr:'Mon carnet'},quiz:{mg:'Fantaro !',fr:'Quizz'},familles:{mg:'Mpiray tampo',fr:'Jeu des 7 familles'},farakely:{mg:'Ohabolana',fr:'Citation'},voalavo:{mg:'Saka sy totozy',fr:'Le chat et la souris'},domy:{mg:'Domy',fr:'Domy'},carte:{mg:'Aiza ho aiza ?',fr:'Situe sur la carte !'},mots:{mg:'Teny mifanapaka',fr:'Mots croisés'},points:{mg:'Teboka',fr:'Les points'},iza:{mg:'Iza ary o ?',fr:'Qui suis-je ?'},faramalemy:{mg:'Ifaramalemy sy Ikotobekibo',fr:'Ifaramalemy & Ikotobekibo'},tsobato:{mg:'Tsobato',fr:'Tsobato'}};
+const LBL={defis:{mg:'Fanamby androany',fr:'Défis du jour'},cuisine:{mg:'Lakozia',fr:'En cuisine !'},carnet:{mg:'Kahie fandrosoako',fr:'Mon carnet'},quiz:{mg:'Fantaro !',fr:'Quizz'},familles:{mg:'Mpiray tampo',fr:'Jeu des 7 familles'},farakely:{mg:'Ohabolana',fr:'Citation'},voalavo:{mg:'Saka sy totozy',fr:'Le chat et la souris'},domy:{mg:'Domy',fr:'Domy'},carte:{mg:'Aiza ho aiza ?',fr:'Situe sur la carte !'},mots:{mg:'Teny mifanapaka',fr:'Mots croisés'},points:{mg:'Teboka',fr:'Les points'},iza:{mg:'Iza ary o ?',fr:'Qui suis-je ?'},faramalemy:{mg:'Ifaramalemy sy Ikotobekibo',fr:'Ifaramalemy & Ikotobekibo'},tsobato:{mg:'Tsobato',fr:'Tsobato'}};
 const ISLE='M84 6c9 6 13 22 11 38s5 32 2 52c-4 26-13 52-22 72-8 19-20 36-35 36-13 0-18-16-15-32s-3-26-1-42 11-26 13-42 11-26 20-40S76 1 84 6z';
 /* Contour de Madagascar (longitude, latitude), lissé */
 const COAST=[[49.26,-11.95],[49.55,-12.45],[49.85,-12.95],[50,-13.4],[50.17,-14.27],[50.3,-15],[50.48,-15.27],[50.2,-15.6],[50,-15.95],[49.72,-15.55],[49.65,-15.75],[49.85,-16.3],[49.7,-16.9],[49.45,-17.4],[49.4,-18.15],[49.05,-19.2],[48.75,-20],[48.35,-21.25],[48.05,-22.1],[47.83,-22.8],[47.45,-23.7],[47.1,-24.6],[47,-25.03],[46.6,-25.15],[45.9,-25.45],[45.15,-25.6],[44.5,-25.3],[44.05,-24.8],[43.67,-23.35],[43.62,-22.6],[43.8,-21.7],[44.28,-20.28],[44.45,-19.5],[44.25,-18.7],[44,-18.06],[44.05,-17.2],[44.45,-16.2],[45.2,-15.95],[46,-15.75],[46.3,-15.7],[46.95,-15.25],[47.6,-14.85],[47.9,-14.1],[48.25,-13.6],[48.6,-13.35],[48.9,-12.7],[49.1,-12.2]];
@@ -2272,6 +2278,15 @@ const fCynork=(x,y,k)=>{const fl=(cx,cy,r,s)=>`<g transform="translate(${cx} ${c
  <g class="sway" style="animation-duration:6s;animation-delay:-2s"><path d="M0 -32C-2 -60 4 -84 0 -110" stroke="#c9d870" stroke-width="3" fill="none"/>${fl(0,-112,10,1)}${fl(-14,-86,-30,.85)}${fl(14,-66,35,.8)}</g></g>`};
 const fComme=(x,y,k)=>{const f=(cx,cy,s,r)=>`<g transform="translate(${cx} ${cy}) rotate(${r}) scale(${s})"><path d="M0 0C-16 -2 -20 -16 -10 -20C-4 -20 0 -12 0 0Z" fill="#2f5fd8"/><path d="M0 0C16 -2 20 -16 10 -20C4 -20 0 -12 0 0Z" fill="#3a6ce4"/><path d="M-2 -2C-8 -10 -6 -16 -2 -14M2 -2C8 -10 6 -16 2 -14" stroke="#1d43a8" stroke-width=".8" fill="none"/><circle cx="-3" cy="-4" r="1.6" fill="#ffd34a"/><circle cx="0" cy="-5" r="1.6" fill="#ffd34a"/><circle cx="3" cy="-4" r="1.6" fill="#ffd34a"/><path d="M-2 0q-3 5 -1 8M2 0q3 5 1 8" stroke="#fff" stroke-width="1" fill="none"/></g>`;
  return `<g transform="translate(${x} ${y}) scale(${k})"><g class="sway" style="animation-duration:4.5s"><path d="M-22 0C-18 -14 -10 -22 -4 -26M20 0C16 -12 10 -20 2 -22M-6 0C-6 -10 -2 -16 6 -20" stroke="#4a8a3a" stroke-width="2.5" fill="none"/><path d="M-30 -2C-22 -14 -12 -14 -6 -8C-14 -4 -22 -2 -30 -2Z" fill="#5f9e46"/><path d="M28 -2C22 -12 12 -12 6 -8C12 -4 20 -2 28 -2Z" fill="#5f9e46"/><path d="M-10 -14C-4 -24 4 -26 10 -24C4 -18 -2 -14 -10 -14Z" fill="#6aa84f"/>${f(-6,-26,1,-10)}${f(6,-22,.85,14)}</g></g>`};
+/* Coq perché sur le panneau : il annonce les défis du jour */
+const coq=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="coqb">
+ <path d="M22 -30C34 -58 52 -66 58 -54C50 -52 44 -44 44 -36C54 -52 66 -50 68 -40C58 -38 50 -30 46 -22Z" fill="#1d4a3a"/><path d="M30 -28C44 -50 58 -52 62 -44C52 -42 46 -34 42 -26Z" fill="#2c6a50"/>
+ <ellipse cx="6" cy="-22" rx="30" ry="22" fill="#b8481f"/><path d="M-14 -30C-6 -40 16 -40 26 -30C14 -24 -4 -22 -14 -30Z" fill="#d9772c"/><path d="M-4 -16C6 -8 20 -10 28 -20" stroke="#8a2e14" stroke-width="3" fill="none"/>
+ <path d="M-14 -34C-22 -46 -26 -58 -20 -66C-12 -64 -8 -56 -6 -44Z" fill="#d9772c"/><circle cx="-20" cy="-66" r="12" fill="#c25a24"/>
+ <path d="M-30 -76c2 -6 6 -6 7 0c2 -7 7 -7 8 0c2 -6 6 -5 6 1c-6 4 -16 4 -21 -1z" fill="#e0262e"/><path d="M-30 -66l-10 3 10 3z" fill="#f2b42b"/><path d="M-26 -60c-2 6 0 10 4 10c2 -4 0 -8 -4 -10z" fill="#e0262e"/>
+ <circle cx="-23" cy="-68" r="2.2" fill="#2a1a12"/><circle cx="-23.6" cy="-68.6" r=".8" fill="#fff"/>
+ <path d="M0 0v12M-3 12h7M12 0v12M9 12h7" stroke="#e8a33a" stroke-width="3.5" stroke-linecap="round"/></g>
+ <g class="coqbadge"><circle cx="-34" cy="-92" r="11" fill="#ff5a3c" stroke="#fff" stroke-width="3"/><text x="-34" y="-87.5" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="14" fill="#fff">!</text></g></g>`;
 const pervenche=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${shadow(0,4,34,6)}<path d="M-26 -40h52l-7 44h-38z" fill="url(#potG)"/><path d="M-29 -44h58v8h-58z" fill="#a85a32"/>
  ${[[-30,-70,-30],[-12,-92,-10],[10,-88,15],[28,-66,35],[0,-64,0],[-20,-52,-50],[22,-50,50]].map(([lx,ly,a])=>`<ellipse cx="${lx}" cy="${ly}" rx="7" ry="15" transform="rotate(${a} ${lx} ${ly})" fill="#2f6a3a"/><path d="M${lx} ${ly-10}v20" stroke="#cfe3c8" stroke-width="1" transform="rotate(${a} ${lx} ${ly})"/>`).join('')}
  ${[[-18,-86,'#fff5f8'],[12,-100,'#f06aa8'],[30,-80,'#fff5f8'],[-34,-62,'#f06aa8'],[4,-74,'#fff5f8']].map(([fx,fy,c])=>`<g transform="translate(${fx} ${fy})">${[0,72,144,216,288].map(r=>`<ellipse cx="0" cy="-6" rx="4.5" ry="7" transform="rotate(${r})" fill="${c}"/>`).join('')}<circle r="2.6" fill="#d61f5a"/></g>`).join('')}</g>`;
@@ -2485,7 +2500,7 @@ const drawHouse=()=>{
   <g>${shadow(1168,704,22,5,.35)}<path d="M1166 690L1190 420" stroke="#a5743e" stroke-width="7" stroke-linecap="round"/><path d="M1190 420L1192 404" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/><path d="M1150 708q4-40 12-58h14q6 22 6 58z" fill="#d6b45e"/>${Array.from({length:9},(_,k)=>`<path d="M${1162+k*1.6} 652L${1151+k*3.8} 708" stroke="#b8923e" stroke-width="1.5"/>`).join('')}<path d="M1161 656h16" stroke="#8a5a24" stroke-width="4"/><path d="M1160 666h18" stroke="#8a5a24" stroke-width="3"/></g>
   ${shadow(600,626,80,12)}<ellipse cx="600" cy="612" rx="66" ry="20" fill="url(#cushG)"/><ellipse cx="600" cy="604" rx="58" ry="12" fill="#e8584a" opacity=".6"/>
   
-  ${objs}<g id="roomAye" transform="translate(${AP[0]} ${AP[1]})">${shadow(60,128,44,7,.3)}${aye('wave').replace('<svg class=','<svg x="0" y="0" width="120" height="132" class=')}</g><rect width="1200" height="760" fill="url(#vig)" pointer-events="none"/></g>${eave()}${roadSign(-110,1000)}${marelle()}<g class="obj" data-g="cuisine" role="button" tabindex="0" aria-label="${esc(LBL.cuisine[lang])}"><g><g class="body">${fatapera(1262,1080)}</g></g>${tagSvg(1262,1010,LBL.cuisine[lang],false)}</g>${[[960,1010,0,140,11,1],[1130,1062,2,-160,9,-1],[1070,975,5,-90,13,-1],[470,1090,3,120,8,1],[820,1100,6,-130,12,-1]].map(([x,y,d,di,du,s])=>hen(x,y,d,di,du,s)).join('')}${fComme(857,1036,1.5)}${fComme(380,1110,1.4)}${fComme(954,1098,1.4)}${fComme(560,1100,1.3)}<rect class="tshade" x="-3000" y="-3000" width="8000" height="8000" fill="#120804"/><g id="litLayer" transform="translate(50 150)"></g></svg>`;
+  ${objs}<g id="roomAye" transform="translate(${AP[0]} ${AP[1]})">${shadow(60,128,44,7,.3)}${ayeWorn('wave').replace('<svg class=','<svg x="0" y="0" width="120" height="132" class=')}</g><rect width="1200" height="760" fill="url(#vig)" pointer-events="none"/></g>${eave()}${roadSign(-110,1000)}<g class="obj" data-g="defis" role="button" tabindex="0" aria-label="${esc(LBL.defis[lang])}"><g><g class="body">${coq(-36,730,1.1)}</g></g>${tagSvg(-50,606,LBL.defis[lang],false)}</g>${marelle()}<g class="obj" data-g="cuisine" role="button" tabindex="0" aria-label="${esc(LBL.cuisine[lang])}"><g><g class="body">${fatapera(1262,1080)}</g></g>${tagSvg(1262,1010,LBL.cuisine[lang],false)}</g>${[[960,1010,0,140,11,1],[1130,1062,2,-160,9,-1],[1070,975,5,-90,13,-1],[470,1090,3,120,8,1],[820,1100,6,-130,12,-1]].map(([x,y,d,di,du,s])=>hen(x,y,d,di,du,s)).join('')}${fComme(857,1036,1.5)}${fComme(380,1110,1.4)}${fComme(954,1098,1.4)}${fComme(560,1100,1.3)}<rect class="tshade" x="-3000" y="-3000" width="8000" height="8000" fill="#120804"/><g id="litLayer" transform="translate(50 150)"></g></svg>`;
 };
 /* Maison sur téléphone (portrait) : une trano gasy à étage, pensée en hauteur.
    Étage : photos de famille, carte, portrait. Rez-de-chaussée : fenêtre, lambahoany, commode, porte, table et cahier rouge,
@@ -2535,7 +2550,7 @@ const drawHouseM=()=>{
   ${at('iza',735,93,550,368+DU,1.18)}<g transform="translate(450 ${428+DU})"><rect x="-6" y="-6" width="90" height="150" rx="4" fill="#4a2c18"/><rect x="0" y="0" width="78" height="138" fill="#9fd3f0"/><rect x="0" y="0" width="78" height="60" fill="#bfe3f7"/><path d="M0 92Q30 78 78 88V138H0Z" fill="#7cbf5a"/><path d="M0 112Q40 100 78 108V138H0Z" fill="#5fa448"/><g class="cl"><ellipse cx="26" cy="34" rx="14" ry="6" fill="#fff"/></g><path d="M39 0V138M0 66H78" stroke="#4a2c18" stroke-width="6"/><rect x="-12" y="140" width="102" height="10" rx="2" fill="#6e4020"/></g>
   ${at('faramalemy',896,208,606,900+UG-296*1.04,1.04)}
   <g transform="translate(24 ${U-411})">${sc(table,136,1015,.95)}</g><g transform="translate(${342-494} ${598+U-902})">${sc(chest,494,902,.95)}</g><g transform="translate(0 ${UG})">${sc(cushion,390,925,1.22)}</g>
-  <g id="roomAye" transform="translate(${AP[0]} ${AP[1]})">${shadow(60,128,44,7,.3)}${aye('wave').replace('<svg class=','<svg x="0" y="0" width="150" height="165" class=')}</g>
+  <g id="roomAye" transform="translate(${AP[0]} ${AP[1]})">${shadow(60,128,44,7,.3)}${ayeWorn('wave').replace('<svg class=','<svg x="0" y="0" width="150" height="165" class=')}</g>
   <g transform="translate(-109 ${UG})">${sc(mat,489,1052,1.1)}</g>
   ${at('quiz',116,578,96,491+U+26,.7)}
   ${at('points',378,630,161,949+UG,.99)}${at('mots',378,630,161,949+UG,.99)}
@@ -2550,7 +2565,7 @@ const drawHouseM=()=>{
   ${at('tsobato',662,850,470,1170,.74)}
   <g transform="translate(206 612) scale(.54)">${marelle()}</g>
   <g class="pl"><g class="obj" data-g="cuisine" role="button" tabindex="0" aria-label="${esc(LBL.cuisine[lang])}"><g><g class="body"><g transform="translate(672 1196) scale(.92)">${fatapera(0,0)}</g></g></g>${tagSvg(672,1098,LBL.cuisine[lang],false)}</g></g>
-  <g transform="translate(94 1292) scale(.86)">${roadSign(0,0)}</g>${fComme(196,1300,1.3)}${fComme(560,1300,1.2)}${fComme(748,1244,1.2)}${fComme(380,1262,1)}
+  <g transform="translate(94 1292) scale(.86)">${roadSign(0,0)}<g class="obj" data-g="defis" role="button" tabindex="0" aria-label="${esc(LBL.defis[lang])}"><g><g class="body">${coq(84,-272,1.45)}</g></g>${tagSvg(60,-392,LBL.defis[lang],false)}</g></g>${fComme(196,1300,1.3)}${fComme(560,1300,1.2)}${fComme(748,1244,1.2)}${fComme(380,1262,1)}
   ${sc([[520,1212,0,40,11,1],[420,1160,3,-80,9,-1],[468,1232,5,-70,13,-1]].map(([x,y,d,di,du,k])=>hen(x,y,d,di,du,k)).join(''),540,1200,1.25)}
  </g><rect class="tshade" x="-3000" y="-3000" width="8000" height="8000" fill="#120804"/><g id="litLayer" transform="translate(50 150)"></g></svg>`;
 };
@@ -2576,7 +2591,7 @@ const travel=(x,y)=>{const tv=$('travel');if(tv.dataset.on)return;tv.dataset.on=
  const T=setTimeout(end,2600);tv.onclick=end};
 /* Aye-aye réagit dans la pièce : effrayé quand la porte s'ouvre, mort de rire devant le chat et la souris */
 let rmT=null;const roomMood=(m,ms)=>{const g=$('roomAye');if(!g)return;const sv=g.querySelector('svg.aye');if(!sv)return;clearTimeout(rmT);
- sv.outerHTML=aye(m).replace('<svg class=','<svg x="0" y="0" width="120" height="132" class=');if(ms)rmT=setTimeout(()=>roomMood('wave'),ms)};
+ {const w=sv.getAttribute('width')||120,h=sv.getAttribute('height')||132;sv.outerHTML=ayeWorn(m).replace('<svg class=',`<svg x="0" y="0" width="${w}" height="${h}" class=`)}if(ms)rmT=setTimeout(()=>roomMood('wave'),ms)};
 const roomTap=el=>{
  const g=el.dataset.g,G=GAMES.find(x=>x.id===g),sc=$('scene');
  if(touch){const was=el.classList.contains('show');document.querySelectorAll('.obj.show').forEach(o=>o.classList.remove('show'));el.classList.add('show');clearTimeout(showT);showT=setTimeout(()=>el.classList.remove('show'),3200);
@@ -2586,7 +2601,7 @@ const roomTap=el=>{
   if(!was&&!el.classList.contains('door')){sfx('tick');return}}
  if(el.classList.contains('door')){const o=el.classList.toggle('open');if(o)soonToast(g);roomMood(o?'scared':'wave');return}
  if(g==='voalavo'){roomMood('laugh',2600);}
- if(g==='carnet'){openCarnet();return}
+ if(g==='carnet'){openCarnet();return}if(g==='defis'){sfx('tick');dlOpen();return}
  if(g==='domy'){sfx('tick');dmOpen();return}
  if(g==='points'){sfx('tick');tbOpen();return}
  if(g==='familles'){sfx('tick');fmOpen();return}
@@ -3892,6 +3907,25 @@ window.__fmn={DMN,fmHost,fmGuest,fmAsk,fmOpen2,get FM(){return FM},get FMH(){ret
 const confetti=(x,y,n=26)=>{if(reduce)return;const c=document.createElement('div');c.className='confetti';const col=['#d9412b','#ffc93c','#2f8f5b','#1f7aa8','#ff7a2e','#ec3f78'];
  c.innerHTML=Array.from({length:n},()=>{const a=Math.random()*Math.PI*2,d=80+Math.random()*180;return `<i style="left:${x}px;top:${y}px;background:${col[Math.random()*6|0]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d+160).toFixed(0)}px;--rot:${(Math.random()*720-360)|0}deg"></i>`}).join('');
  document.body.appendChild(c);setTimeout(()=>c.remove(),1500)};
+/* Ariary gagnés avec les défis et boutique d'Aye-aye */
+const DLW={get(){try{return Object.assign({ar:0,own:[],wear:[]},JSON.parse(localStorage.getItem('ndao-wallet'))||{})}catch(e){return {ar:0,own:[],wear:[]}}},set(w){try{localStorage.setItem('ndao-wallet',JSON.stringify(w))}catch(e){}}};
+const DL_AR=100,DL_BONUS=200;
+const WEAR={
+ fleur:{p:300,fr:'Fleur à l\'oreille',mg:'Voninkazo',z:1,svg:`<g><circle cx="30" cy="40" r="9" fill="#f7a8c4"/><circle cx="22" cy="34" r="9" fill="#ec4f8a"/><circle cx="38" cy="32" r="9" fill="#f7a8c4"/><circle cx="30" cy="26" r="9" fill="#ec4f8a"/><circle cx="22" cy="46" r="8" fill="#ec4f8a"/><circle cx="30" cy="36" r="6" fill="#ffd34a"/></g>`},
+ lunettes:{p:400,fr:'Lunettes rondes',mg:'Solomaso',z:2,svg:`<g fill="none" stroke="#2a1a12" stroke-width="4.5"><circle cx="74" cy="100" r="26"/><circle cx="126" cy="100" r="26"/><path d="M100 98q0 -6 0 0M48 96l-10 -6M152 96l10 -6"/></g><path d="M96 96q4 -6 8 0" stroke="#2a1a12" stroke-width="4.5" fill="none"/>`},
+ collier:{p:500,fr:'Collier de perles',mg:'Rojo vakana',z:1,svg:`<g>${Array.from({length:11},(_,i)=>{const a=Math.PI*(.15+.7*i/10),x=100-Math.cos(a)*44,y=150+Math.sin(a)*18;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${i%2?'#fff4e0':'#d9412b'}" stroke="#8a2e14" stroke-width="1"/>`}).join('')}</g>`},
+ satroka:{p:600,fr:'Satroka tressé',mg:'Satroka',z:3,svg:null},
+ lamba:{p:800,fr:'Lamba blanc',mg:'Lamba fotsy',z:0,svg:`<g><path d="M48 168C70 150 130 150 152 168L156 212C130 224 70 224 44 212Z" fill="#fbf8f0"/><path d="M60 162C90 180 120 200 150 214" stroke="#e8e0cc" stroke-width="10" fill="none"/><path d="M48 200h108" stroke="#c94a3a" stroke-width="5"/><path d="M48 206h108" stroke="#2f7a4a" stroke-width="3"/></g>`}};
+const wearSvg=(m,list)=>{let s=aye(m);const L=(list||DLW.get().wear).filter(k=>WEAR[k]);if(!L.length)return s;
+ const acc=L.sort((a,b)=>WEAR[a].z-WEAR[b].z).map(k=>k==='satroka'?HAT:WEAR[k].svg).join('');return s.replace('\n <g class="arm">',acc+'\n <g class="arm">')};
+const ayeWorn=m=>wearSvg(m);
+const dlCoin=`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#f2b42b"/><circle cx="10" cy="10" r="6.5" fill="none" stroke="#c88a12" stroke-width="1.5"/><text x="10" y="13.4" text-anchor="middle" font-family="Rubik,sans-serif" font-size="8" font-weight="700" fill="#8a5a08">Ar</text></svg>`;
+const dlAr=n=>`${String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')} Ar`;
+/* Paie les défis réussis (une seule fois chacun) */
+const dlPay=(d,P)=>{const day=today();d.paid=d.paid||{};const got=d.paid[day]||[];let add=0;P.forEach(p=>{if(p.ok&&!got.includes(p.M.id)){got.push(p.M.id);add+=DL_AR}});if(P.every(p=>p.ok)&&!got.includes('bonus')){got.push('bonus');add+=DL_BONUS}
+ if(add){d.paid[day]=got;const ks=Object.keys(d.paid).sort();while(ks.length>10)delete d.paid[ks.shift()];dlSave(d);const w=DLW.get();w.ar+=add;DLW.set(w)}return add};
+const refreshRoomAye=()=>{const g=$('roomAye');if(!g)return;const sv=g.querySelector('svg.aye');if(!sv)return;const w=sv.getAttribute('width'),h=sv.getAttribute('height'),m=(sv.getAttribute('class')||'').replace('aye','').trim().split(' ')[0]||'wave';sv.outerHTML=ayeWorn(m).replace('<svg class=',`<svg x="0" y="0" width="${w}" height="${h}" class=`)};
+
 /* ---------- Défis du jour : 3 missions dans les jeux, les mêmes pour tout le monde, série de jours, sauvegarde sur le téléphone ---------- */
 const DLT={fr:{t:'Défis du jour',btn:'Défis du jour',sub:'Réussis les 3 défis avant minuit pour garder ta série !',play:'Jouer',ok:'Réussi',streak:n=>n>1?`${n} jours d'affilée`:n===1?'1 jour':'Pas encore de série',best:n=>`Record : ${n} jour${n>1?'s':''}`,all:'Bravo, les 3 défis sont réussis !',share:'Partager',copied:'Copié !',again:n=>`Nouveaux défis dans ${n}`,home:'Maison',shareT:(k)=>`J'ai réussi mes 3 défis Ndao du jour ! Série : ${k} jour${k>1?'s':''}\nhttps://ndaogame.github.io`},
  mg:{t:'Fanamby androany',btn:'Fanamby androany',sub:'Tanteraho ny fanamby 3 alohan\'ny misasakalina!',play:'Hilalao',ok:'Vita',streak:n=>n>1?`${n} andro nisesy`:n===1?'1 andro':'Mbola tsy misy',best:n=>`Isa ambony : ${n} andro`,all:'Bravo, vita daholo ny fanamby 3!',share:'Zarao',copied:'Voadika!',again:n=>`Fanamby vaovao afaka ${n}`,home:'Trano',shareT:(k)=>`Vitako ny fanamby Ndao 3 androany! Andro nisesy : ${k}\nhttps://ndaogame.github.io`}};
@@ -3920,26 +3954,34 @@ const dlDay=()=>{const d=dlLoad(),day=today();if(d.day!==day){const st=stLoad();
 const dlProg=d=>{const st=stLoad();return d.m.map(x=>{const M=DLM.find(m=>m.id===x.id);const v=Math.max(0,M.c(st)-(d.base[x.id]||0));return {M,n:x.n,v:Math.min(v,x.n),ok:v>=x.n}})};
 const dlCheck=()=>{const d=dlDay(),P=dlProg(d),day=today();if(P.every(p=>p.ok)&&!d.done[day]){d.streak=d.last===dlYesterday()?d.streak+1:(d.last===day?d.streak:1);d.last=day;d.best=Math.max(d.best,d.streak);d.done[day]=1;const ks=Object.keys(d.done).sort();while(ks.length>60)delete d.done[ks.shift()];dlSave(d);
   setTimeout(()=>{try{sfx('win');winParty();toast(DLT[lang].all)}catch(e){}},500)}return {d,P}};
-const dlBtn=()=>{if(!$('home')||$('home').classList.contains('hidden'))return;const {d,P}=dlCheck(),k=dlStreakNow(d),n=P.filter(p=>p.ok).length;let b=$('dl-btn');if(!b){b=document.createElement('button');b.id='dl-btn';b.type='button';$('home').appendChild(b);b.onclick=()=>{sfx('tick');dlOpen()}}
- b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="#fff"/><rect x="3.5" y="5" width="17" height="5" rx="2" fill="#e25b3c"/><path d="M8 3v4M16 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="12" y="18" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Rubik,sans-serif" fill="#2a1a12">${new Date().getDate()}</text></svg><span>${esc(DLT[lang].btn)}</span><b class="dl-n">${n}/3</b>${k?`<b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2 1 2 0-3 0-4 1-6z" fill="#ffb02e"/></svg>${k}</b>`:''}${n<3?'<i></i>':''}`;
- b.classList.toggle('done',n>=3)};
+const dlBtn=()=>{if(!$('home')||$('home').classList.contains('hidden'))return;const {d,P}=dlCheck();const add=dlPay(d,P);if(add)setTimeout(()=>{try{sfx('good');toast('+'+dlAr(add))}catch(e){}},900);
+ const n=P.filter(p=>p.ok).length;document.querySelectorAll('.obj[data-g=defis]').forEach(o=>o.classList.toggle('todo',n<3))};
 const DLI={quiz:'#0d5c45',domy:'#8a5a2b',points:'#2f7fd0',familles:'#c2561c',iza:'#7a2a3a',carte:'#13858a',cuisine:'#d9412b',friend:'#5b4ab0'};
 const dlOpen=()=>{let ov=$('dl');if(!ov){ov=document.createElement('div');ov.id='dl';document.body.appendChild(ov)}ov.classList.remove('hidden');dlDraw()};
-const dlClose=()=>{const ov=$('dl');if(ov)ov.classList.add('hidden');clearInterval(window.__dlcd);dlBtn()};
+const dlClose=()=>{const ov=$('dl');if(ov)ov.classList.add('hidden');clearInterval(window.__dlcd);DLTAB='m';dlBtn()};
 const dlCountdown=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,(m-n)/1000|0);return [s/3600|0,(s%3600)/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':')};
-const dlDraw=()=>{const T=DLT[lang],{d,P}=dlCheck(),k=dlStreakNow(d),all=P.every(p=>p.ok);
- $('dl').innerHTML=`<div class="dl-top"><button class="dl-x" id="dl-x" aria-label="${esc(T.home)}">${HOUSE_I}</button><div class="dl-ti">${esc(T.t)}<small>${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</small></div><span class="dl-sp"></span></div>
- <div class="dl-body"><div class="dl-head"><div class="dl-aye">${aye(all?'joy':'wave')}</div><div class="dl-streak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2 1 2 0-3 0-4 1-6z" fill="#ffb02e"/></svg><span>${esc(T.streak(k))}</span><small>${esc(T.best(d.best))}</small></div></div>
+let DLTAB='m';
+const DLS={fr:{tabM:'Défis',tabS:'Boutique',buy:'Acheter',wear:'Porter',off:'Enlever',worn:'Porté',poor:'Pas assez d\'ariary… réussis des défis !',bought:'Acheté !',earn:`Chaque défi réussi rapporte ${DL_AR} Ar, et les 3 défis réussis ${DL_BONUS} Ar en plus.`},mg:{tabM:'Fanamby',tabS:'Fivarotana',buy:'Vidiana',wear:'Anaovy',off:'Esory',worn:'Anaovana',poor:'Tsy ampy ny ariary… tanteraho ny fanamby!',bought:'Voavidy!',earn:`Mahazo ${DL_AR} Ar isaky ny fanamby vita, ary ${DL_BONUS} Ar fanampiny raha vita daholo ny 3.`}};
+const dlDraw=()=>{const T=DLT[lang],S=DLS[lang],{d,P}=dlCheck();dlPay(d,P);const k=dlStreakNow(d),all=P.every(p=>p.ok),w=DLW.get();
+ const head=`<div class="dl-top"><button class="dl-x" id="dl-x" aria-label="${esc(T.home)}">${HOUSE_I}</button><div class="dl-ti">${esc(T.t)}<small>${new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</small></div><span class="dl-wal">${dlCoin}${esc(dlAr(w.ar))}</span></div>
+ <div class="dl-tabs"><button class="dl-tab${DLTAB==='m'?' on':''}" data-t="m">${esc(S.tabM)}</button><button class="dl-tab${DLTAB==='s'?' on':''}" data-t="s">${esc(S.tabS)}</button></div>`;
+ let body;
+ if(DLTAB==='s'){body=`<div class="dl-body"><div class="dl-shopaye">${wearSvg('wave',w.wear)}</div><div class="dl-shop">${Object.entries(WEAR).map(([id,it])=>{const own=w.own.includes(id),on=w.wear.includes(id);return `<div class="dl-it${on?' on':''}"><div class="dl-itp">${wearSvg('happy',[id])}</div><b>${esc(it[lang])}</b>${own?`<button class="dl-ib ${on?'off':'wear'}" data-w="${id}">${esc(on?S.off:S.wear)}</button>`:`<button class="dl-ib buy${w.ar<it.p?' poor':''}" data-b="${id}">${dlCoin}${esc(dlAr(it.p))}</button>`}</div>`}).join('')}</div><p class="dl-cd">${esc(S.earn)}</p></div>`}
+ else body=`<div class="dl-body"><div class="dl-head"><div class="dl-aye">${wearSvg(all?'joy':'wave',w.wear)}</div><div class="dl-streak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2 1 2 0-3 0-4 1-6z" fill="#ffb02e"/></svg><span>${esc(T.streak(k))}</span><small>${esc(T.best(d.best))}</small></div></div>
  <p class="dl-sub">${esc(all?T.all:T.sub)}</p>
- <div class="dl-list">${P.map(p=>`<div class="dl-m${p.ok?' ok':''}" style="--mc:${DLI[p.M.g]}"><div class="dl-mt"><b>${esc(p.M[lang](p.n))}</b><div class="dl-pb"><i style="width:${p.v/p.n*100}%"></i></div><small>${p.v}/${p.n}</small></div>${p.ok?`<span class="dl-ok"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(T.ok)}</span>`:`<button class="dl-play" data-g="${p.M.g}">${esc(T.play)}</button>`}</div>`).join('')}</div>
+ <div class="dl-list">${P.map(p=>`<div class="dl-m${p.ok?' ok':''}" style="--mc:${DLI[p.M.g]}"><div class="dl-mt"><b>${esc(p.M[lang](p.n))}</b><div class="dl-pb"><i style="width:${p.v/p.n*100}%"></i></div><small>${p.v}/${p.n} · ${dlCoin}${DL_AR} Ar</small></div>${p.ok?`<span class="dl-ok"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(T.ok)}</span>`:`<button class="dl-play" data-g="${p.M.g}">${esc(T.play)}</button>`}</div>`).join('')}</div>
+ <p class="dl-bonus${all?' ok':''}">${dlCoin} ${esc(lang==='mg'?`+${DL_BONUS} Ar raha vita daholo`:`+${DL_BONUS} Ar si les 3 sont réussis`)}</p>
  ${all?`<button class="dl-go" id="dl-share">${esc(T.share)}</button>`:''}<p class="dl-cd" id="dl-cd">${esc(T.again(dlCountdown()))}</p></div>`;
- clearInterval(window.__dlcd);window.__dlcd=setInterval(()=>{const c=$('dl-cd');if(!c||$('dl').classList.contains('hidden'))return clearInterval(window.__dlcd);c.textContent=T.again(dlCountdown());if(dlLoad().day!==today())dlDraw()},1000)};
+ $('dl').innerHTML=head+body;
+ clearInterval(window.__dlcd);window.__dlcd=setInterval(()=>{const c=$('dl-cd');if(!c||$('dl').classList.contains('hidden'))return clearInterval(window.__dlcd);if(c.id)c.textContent=T.again(dlCountdown());if(dlLoad().day!==today())dlDraw()},1000)};
 const dlGo=g=>{dlClose();setTimeout(()=>{if(g==='domy')return dmOpen();if(g==='points')return tbOpen();if(g==='familles'||g==='friend')return fmOpen();if(g==='carte')return ctOpen();if(g==='iza')return izOpen();if(g==='cuisine')return ckOpen();
  if(g==='quiz'){const el=document.querySelector('.obj[data-g=quiz]');if(el)roomTap(el)}},120)};
 const dlShare=async()=>{const T=DLT[lang],d=dlLoad(),txt=T.shareT(dlStreakNow(d));try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){return}try{await navigator.clipboard.writeText(txt);toast(T.copied)}catch(e){toast(txt)}};
 const stFriend=()=>{try{const st=stLoad();stDay(st);st.friends=(st.friends||0)+1;stSave(st)}catch(e){}};
 document.addEventListener('click',e=>{if(!$('dl')||$('dl').classList.contains('hidden'))return;
- if(e.target.closest('#dl-x'))return dlClose();if(e.target.closest('#dl-share'))return dlShare();const p=e.target.closest('.dl-play');if(p){sfx('tick');dlGo(p.dataset.g)}});
+ if(e.target.closest('#dl-x'))return dlClose();if(e.target.closest('#dl-share'))return dlShare();const tb=e.target.closest('.dl-tab');if(tb){DLTAB=tb.dataset.t;sfx('tick');return dlDraw()}
+ const bb=e.target.closest('[data-b]');if(bb){const id=bb.dataset.b,it=WEAR[id],w=DLW.get();if(w.ar<it.p){toast(DLS[lang].poor);bb.classList.add('shake');setTimeout(()=>bb.classList.remove('shake'),400);return}w.ar-=it.p;w.own.push(id);w.wear.push(id);DLW.set(w);sfx('win');toast(DLS[lang].bought);refreshRoomAye();return dlDraw()}
+ const wb=e.target.closest('[data-w]');if(wb){const id=wb.dataset.w,w=DLW.get();w.wear=w.wear.includes(id)?w.wear.filter(x=>x!==id):w.wear.concat(id);DLW.set(w);sfx('tick');refreshRoomAye();return dlDraw()}const p=e.target.closest('.dl-play');if(p){sfx('tick');dlGo(p.dataset.g)}});
 
 const qflags=()=>['qflags11','qflags1','qflags2','qflags3','qflags4','qflags5','qflags6','qflags7','qflags8','qflags9','qflags10'].forEach(i=>{const e=$(i);if(e)e.innerHTML=drawFlags()});
 
@@ -4167,7 +4209,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261221003249';
+const NDAO_BUILD='20261221003806';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
