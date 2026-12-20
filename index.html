@@ -2433,20 +2433,20 @@ const drawHouseM=()=>{
   <rect x="${X0}" y="660" width="${X1-X0}" height="16" fill="#4a3a2c"/><path d="M${X0} 676H${X1}" stroke="#24160e" stroke-width="7"/>
   <rect x="${X0}" y="${866+G}" width="${X1-X0}" height="34" fill="#94442a"/>${Array.from({length:18},(_,k)=>`<path d="M${X0+k*41} ${866+G}v34" stroke="#6e2e1a" stroke-width="2"/>`).join('')}<path d="M${X0} ${883+G}H${X1}" stroke="#6e2e1a" stroke-width="2"/>
   <path d="M${X0} ${900+G}H${X1}L${X1+8} ${1060+G}H${X0-8}Z" fill="url(#floorG)"/>${planksG}<rect x="${X0}" y="${900+G}" width="${X1-X0}" height="18" fill="#000" opacity=".18" filter="url(#blur6)"/></g>
-  <g transform="translate(0 ${U})">${lamp}</g><g transform="translate(0 ${U+G*.42})">${sc(win,106,760,1.2)}${sc(lamba,295,756,1.2)}</g>
+  <g transform="translate(0 ${U})">${lamp}</g><g transform="translate(0 ${U+G*.42})">${sc(win,106,760,1.2)}<g transform="translate(18 0)">${sc(lamba,295,756,1.2)}</g></g>
   ${at('carnet',180,142,470,690+U+G*.42,1)}
   ${at('familles',282,106,30,352+DU,1.2)}
   ${at('carte',512,78,278,352+DU,1.16)}
   ${at('iza',735,93,530,368+DU,1.18)}
   ${at('faramalemy',896,208,606,900+UG-296*1.04,1.04)}
-  <g transform="translate(40 ${U-411})">${sc(table,136,1015,1.1)}</g><g transform="translate(${380-494} ${612+U-902})">${sc(chest,494,902,.95)}</g><g transform="translate(0 ${UG})">${sc(cushion,390,925,1.22)}</g>
+  <g transform="translate(40 ${U-411})">${sc(table,136,1015,1.1)}</g><g transform="translate(${380-494} ${598+U-902})">${sc(chest,494,902,.95)}</g><g transform="translate(0 ${UG})">${sc(cushion,390,925,1.22)}</g>
   <g id="roomAye" transform="translate(${AP[0]} ${AP[1]})">${shadow(60,128,44,7,.3)}${aye('wave').replace('<svg class=','<svg x="0" y="0" width="150" height="165" class=')}</g>
   <g transform="translate(-109 ${UG})">${sc(mat,489,1052,1.1)}</g>
-  ${at('quiz',116,578,40+50+(116-136)*0,491+U+40,1.0)}
+  ${at('quiz',116,578,104,491+U+14,.8)}
   ${at('points',378,630,161,949+UG,.99)}${at('mots',378,630,161,949+UG,.99)}
   ${at('domy',682,620,379,953+UG,.89)}
   <g transform="translate(0 ${UG})">${sc(broom,702,1048,1.18)}</g>
-  ${at('farakely',996,560,600,470+U,.88)}
+  ${at('farakely',996,560,584,470+U,.88)}
   ${at('voalavo',-50,684,10,1024+UG,.7)}
   <rect x="${X0}" y="${660+U}" width="${X1-X0}" height="${400+G}" fill="url(#vig)" pointer-events="none" opacity=".7"/>
  </g>
@@ -2454,9 +2454,9 @@ const drawHouseM=()=>{
  <g transform="translate(50 ${150+UG})">
   ${at('tsobato',662,850,470,1170,.74)}
   <g transform="translate(206 612) scale(.54)">${marelle()}</g>
-  <g class="pl"><g class="obj" data-g="cuisine" role="button" tabindex="0" aria-label="${esc(LBL.cuisine[lang])}"><g><g class="body"><g transform="translate(676 1190) scale(.7)">${fatapera(0,0)}</g></g></g>${tagSvg(676,1144,LBL.cuisine[lang],false)}</g></g>
-  <g transform="translate(96 1262) scale(.74)">${roadSign(0,0)}</g>
-  ${sc([[560,1210,0,100,11,1],[420,1160,3,-80,9,-1],[640,1222,5,-70,13,-1]].map(([x,y,d,di,du,k])=>hen(x,y,d,di,du,k)).join(''),540,1200,1.25)}
+  <g class="pl"><g class="obj" data-g="cuisine" role="button" tabindex="0" aria-label="${esc(LBL.cuisine[lang])}"><g><g class="body"><g transform="translate(672 1196) scale(.92)">${fatapera(0,0)}</g></g></g>${tagSvg(672,1098,LBL.cuisine[lang],false)}</g></g>
+  <g transform="translate(94 1292) scale(.86)">${roadSign(0,0)}</g>
+  ${sc([[520,1212,0,40,11,1],[420,1160,3,-80,9,-1],[468,1232,5,-70,13,-1]].map(([x,y,d,di,du,k])=>hen(x,y,d,di,du,k)).join(''),540,1200,1.25)}
  </g><rect class="tshade" x="-3000" y="-3000" width="8000" height="8000" fill="#120804"/><g id="litLayer" transform="translate(50 150)"></g></svg>`;
 };
 /* Drapeaux plantés dans le décor pour changer de langue */
