@@ -1156,7 +1156,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <style>
 #home{background:linear-gradient(#8fcbea,#d8eef6 45%,#f3e3c2);position:relative;overflow:hidden;color:#2a1a12}
 .land{position:absolute;inset:0;pointer-events:none}.land svg{width:100%;height:100%;display:block}
-.flagsdeco{position:absolute;z-index:3;top:14px;right:max(12px,calc((100% - 1240px)/2 + 12px))}.flagsdeco .lang{background:rgba(0,0,0,.28)}.flagsdeco svg{width:100%;height:auto;display:block;overflow:visible}.flagsdeco .fl{cursor:pointer}.flagsdeco .fl:focus-visible{outline:none}.flagsdeco .fl:focus-visible rect.cloth{stroke:#ffc93c;stroke-width:3}
+.flagsdeco{position:absolute;z-index:3;top:14px;right:max(12px,calc((100% - 1240px)/2 + 12px))}.flagsdeco .lang{background:rgba(48,30,20,.82);box-shadow:0 3px 10px rgba(0,0,0,.25)}.flagsdeco svg{width:100%;height:auto;display:block;overflow:visible}.flagsdeco .fl{cursor:pointer}.flagsdeco .fl:focus-visible{outline:none}.flagsdeco .fl:focus-visible rect.cloth{stroke:#ffc93c;stroke-width:3}
 .wave{transform-box:fill-box;transform-origin:0 50%;animation:wave2 2.2s ease-in-out infinite}@keyframes wave2{50%{transform:skewY(4deg) scaleX(.94)}}
 header{display:none!important}
 .smoke{animation:smoke 4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:.6}100%{transform:translateY(-110px) scale(1.8);opacity:0}}
@@ -1189,7 +1189,7 @@ header{display:none!important}
 .tour{transition:opacity .22s ease,transform .22s ease}.tour.fade{opacity:0;transform:translateX(-50%) translateY(8px)!important}
 #home .land{transition:filter .5s}@media(max-width:899px){#home.touring .land{filter:brightness(.22)}#home.touring{background:#1d2226}}
 
-#home .vtop{padding-top:14px!important}#home #replay{background:rgba(0,0,0,.28);color:#fff;box-sizing:border-box;height:var(--lph,42px);min-height:0;padding:0 16px;display:inline-flex;align-items:center;gap:6px;line-height:1;margin:0}
+#home .vtop{padding-top:14px!important}#home #replay{background:rgba(48,30,20,.82);box-shadow:0 3px 10px rgba(0,0,0,.25);color:#fff;box-sizing:border-box;height:var(--lph,42px);min-height:0;padding:0 16px;display:inline-flex;align-items:center;gap:6px;line-height:1;margin:0}
 #home.touring .vtop,#home.touring .flagsdeco{opacity:.25;pointer-events:none;transition:opacity .4s}
 #home.touring .obj{pointer-events:none}
 .obj.lit .tag{opacity:1}.obj.lit .tag g{animation:tagbounce .9s ease-in-out infinite}
@@ -2766,7 +2766,7 @@ const sndBtn=()=>`<button class="sndb" type="button" aria-haspopup="dialog" aria
 const sndRefresh=()=>document.querySelectorAll('.lang .sndb').forEach(b=>b.outerHTML=sndBtn());
 const applyVol=()=>{if(!AC)return;const t=AC.currentTime;MB.gain.setTargetAtTime(SND?1:0,t,.05);SB.gain.setTargetAtTime(VS*.7,t,.05);MG.gain.setTargetAtTime(VM*.32,t,.05)};
 const sndPop=document.createElement('div');sndPop.id='sndpop';sndPop.className='hidden';sndPop.setAttribute('role','dialog');document.body.appendChild(sndPop);
-const drawSndPop=()=>{const M=lang==='mg';sndPop.innerHTML=`<label><span>${M?'Mozika':'Musique'}</span><input type="range" min="0" max="100" value="${Math.round(VM*100)}" data-k="m" aria-label="${M?'Mozika':'Musique'}"></label><label><span>${M?'Feo kely':'Bruitages'}</span><input type="range" min="0" max="100" value="${Math.round(VS*100)}" data-k="s" aria-label="${M?'Feo kely':'Bruitages'}"></label><button type="button" class="sndmute" aria-label="${SND?(M?'Vonoy ny feo':'Couper le son'):(M?'Alefaso ny feo':'Remettre le son')}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${SND?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</svg></button>`};
+const drawSndPop=()=>{const M=lang==='mg';sndPop.innerHTML=`<label><span>${M?'Mozika':'Musique'}</span><input type="range" min="0" max="100" value="${Math.round(VM*100)}" data-k="m" aria-label="${M?'Mozika':'Musique'}"></label><label><span>${M?'Feo kely':'Effets sonores'}</span><input type="range" min="0" max="100" value="${Math.round(VS*100)}" data-k="s" aria-label="${M?'Feo kely':'Effets sonores'}"></label><button type="button" class="sndmute" aria-label="${SND?(M?'Vonoy ny feo':'Couper le son'):(M?'Alefaso ny feo':'Remettre le son')}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${SND?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</svg></button>`};
 document.addEventListener('click',e=>{const b=e.target.closest('.sndb');if(b){e.stopPropagation();acx();if(!sndPop.classList.contains('hidden')){sndPop.classList.add('hidden');return}drawSndPop();const r=b.getBoundingClientRect();sndPop.style.top=(r.bottom+8)+'px';sndPop.style.right=Math.max(8,innerWidth-r.right-8)+'px';sndPop.classList.remove('hidden');return}
  if(e.target.closest('.sndmute')){e.stopPropagation();SND=!SND;lss('ndao-snd',SND?'1':'0');applyVol();if(SND)musicOn();drawSndPop();sndRefresh();return}
  if(!e.target.closest('#sndpop'))sndPop.classList.add('hidden')},true);
@@ -4094,7 +4094,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261220211000';
+const NDAO_BUILD='20261220235834';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
