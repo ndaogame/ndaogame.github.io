@@ -3181,7 +3181,7 @@ document.addEventListener('click',e=>{if(!DM||$('domy').classList.contains('hidd
  if(e.target.closest('#dm-rnext')){DM.rstep++;if(DM.rstep>=DMT[lang].rules.length){DM.rstep=-1;try{localStorage.setItem('ndao-dmrules','1')}catch(e){}}return dmDraw()}if(e.target.closest('#dm-home2,#dm-home')){if(DM&&DM.online)DMN.leave();return show('home')}});
 
 /* ---------- Domy en ligne (Supabase Realtime, canaux « broadcast », sans base de données) ---------- */
-const SB_URL='https://dyfnwprbhmuernwihkro.supabase.co',SB_KEY='';
+const SB_URL='https://dyfnwprbhmuernwihkro.supabase.co',SB_KEY='sb_publishable_jJ5m09L-KshRhiOp-JZSMg_t7ZoNBKQ';
 const DMNT={fr:{wait:'En attente de ton amie…',inv:'Invite une amie',invS:'Envoie-lui ce lien : la partie commence dès qu\'elle l\'ouvre.',send:'Envoyer le lien',copy:'Copier le lien',copied:'Lien copié !',cancel:'Annuler',
   join:n=>`${n} t'invite à jouer au Domy !`,joinS:'Écris ton pseudo puis rejoins la partie.',go:'Rejoindre',conn:'Connexion…',left:n=>`${n} a quitté la partie.`,lose:n=>`${n} a gagné !`,think:n=>`Au tour de ${n}…`,againAsk:'Demande envoyée…',off:'Le jeu en ligne n\'est pas encore activé.',err:'Connexion impossible. Réessaie.',friend:'Amie',shareT:'Viens jouer au Domy avec moi sur Ndao !'},
  mg:{wait:'Miandry ny namanao…',inv:'Asao ny namanao',invS:'Alefaso aminy ity rohy ity : manomboka ny lalao raha vao sokafany.',send:'Alefaso ny rohy',copy:'Adikao ny rohy',copied:'Voadika ny rohy !',cancel:'Aoka ihany',
