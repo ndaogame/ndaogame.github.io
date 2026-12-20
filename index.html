@@ -1049,7 +1049,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 <style id="fmnet">.fmlob{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 12px}.fmlob span{display:inline-flex;align-items:center;gap:6px;background:#f3e6d4;color:#5a3b22;border-radius:99px;padding:4px 10px 4px 4px;font:500 14px/1 Rubik,sans-serif}.fmlob i{width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 15px/1 Caveat,cursive;font-style:normal}.fmlobt{display:block;margin:12px 0 2px;color:#9a7a5a;font:500 12px/1 Rubik,sans-serif}</style>
 <style id="flagw">.flagw{transform-box:fill-box;transform-origin:0 50%;animation:flagw 2.4s ease-in-out infinite}@keyframes flagw{0%,100%{transform:skewY(-3deg) scaleX(1)}50%{transform:skewY(4deg) scaleX(.93)}}@media (prefers-reduced-motion:reduce){.flagw{animation:none}}</style>
 <style id="introv9">.decor .cart{animation:cartgo 46s linear infinite}@keyframes cartgo{from{transform:translateX(-200px)}to{transform:translateX(1400px)}}.decor .dust{animation:dustf 6s ease-in-out infinite}@keyframes dustf{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(18px,-16px);opacity:.8}}.decor .bob{transform-box:view-box;transform-origin:560px 640px;animation:bob 4.5s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(3px) rotate(.5deg)}}.decor .tw{animation:tw2 2s ease-in-out infinite}@keyframes tw2{0%,100%{opacity:0}50%{opacity:.95}}.decor .petal{animation:petal 8s linear infinite}@keyframes petal{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(90px,240px) rotate(540deg);opacity:0}}@media (prefers-reduced-motion:reduce){.decor .cart,.decor .dust,.decor .bob,.decor .tw,.decor .petal{animation:none}}</style>
-<style id="perch">#intro .slide.perch .bw{position:relative}#intro .slide.perch .bcta{position:absolute;top:calc(100% + 12px);right:0}#intro .slide.perch .bubble::after{top:auto;bottom:-15px;left:var(--tx,30%);transform:translateX(-50%);border-width:16px 12px 0 12px;border-style:solid;border-color:#fff transparent transparent transparent}</style>
+<style id="perch">#intro .slide.perch{align-items:flex-start}#intro .slide.perch .bw{position:relative;width:min(330px,calc(100% - 24px));max-width:none}#intro .slide.perch .bubble{font-size:16px;padding:11px 15px;border-radius:20px}#intro .slide.perch .bubble input{font-size:22px;padding:6px 10px}#intro .slide.perch.aright .bcta{right:auto;left:0}#intro .slide.perch .bcta{position:absolute;top:calc(100% + 12px);right:0}#intro .slide.perch .bubble::after{top:auto;bottom:-15px;left:var(--tx,30%);transform:translateX(-50%);border-width:16px 12px 0 12px;border-style:solid;border-color:#fff transparent transparent transparent}</style>
 </head>
 <body>
 
@@ -2078,33 +2078,34 @@ const decRova2=()=>{
  const trees=Array.from({length:46},()=>{const x=r()*1200,y=hy(x)+10+r()*150;return `<g class="sway" style="animation-delay:-${(r()*4).toFixed(1)}s"><circle cx="${x|0}" cy="${y|0}" r="${10+r()*14|0}" fill="${['#3f7a36','#4f8a3a','#5d9a45','#2f6a2e'][r()*4|0]}"/><circle cx="${x-4|0}" cy="${y-5|0}" r="${5+r()*5|0}" fill="#6aa84f" opacity=".7"/></g>`}).join('');
  const jac=(x,y,s)=>`<g class="sway" style="animation-delay:-1.3s"><path d="M${x} ${y}q-6 -60 -4 -110M${x-3} ${y-70}q-30 -20 -46 -40M${x-2} ${y-90}q26 -24 44 -30" stroke="#3a2618" stroke-width="${7*s}" fill="none" stroke-linecap="round"/>${Array.from({length:16},()=>`<circle cx="${x-60*s+r()*120*s|0}" cy="${y-120*s-r()*70*s|0}" r="${(16+r()*14)*s|0}" fill="${['#9b6fd6','#b48be6','#8460c8','#c3a0ee'][r()*4|0]}"/>`).join('')}</g>`;
  const petals=Array.from({length:18},()=>`<ellipse class="petal" style="animation-delay:-${(r()*7).toFixed(1)}s;animation-duration:${(6+r()*4).toFixed(1)}s" cx="${300+r()*280|0}" cy="${450+r()*60|0}" rx="4" ry="2.4" fill="${['#b48be6','#9b6fd6','#c3a0ee'][r()*3|0]}"/>`).join('');
- const wall=`<path d="M-20 712H660V800H-20Z" fill="#8a7860"/><path d="M-20 700H666V716H-20Z" fill="#b8a688"/><path d="M-20 716H660" stroke="#6a5a46" stroke-width="3"/>${Array.from({length:20},(_,i)=>`<path d="M${(i%10)*68+(i/10|0)*30-20} ${732+(i/10|0)*28}h40" stroke="#6f5e48" stroke-width="2" opacity=".6"/>`).join('')}`;
+ const bigJac=`<g class="sway" style="animation-duration:7s"><path d="M400 800C410 740 420 700 430 650C440 610 446 560 440 500" stroke="#3a2618" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M432 652C470 646 520 646 600 636" stroke="#3a2618" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M440 560C470 520 500 500 540 486M440 520C410 480 380 470 350 462" stroke="#3a2618" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M436 655C470 650 520 650 598 640" stroke="#6a4a30" stroke-width="3" fill="none" opacity=".6"/>${Array.from({length:26},()=>`<circle cx="${330+r()*280|0}" cy="${420+r()*110|0}" r="${16+r()*18|0}" fill="${['#9b6fd6','#b48be6','#8460c8','#c3a0ee'][r()*4|0]}"/>`).join('')}${Array.from({length:9},()=>`<circle cx="${560+r()*80|0}" cy="${610+r()*30|0}" r="${9+r()*8|0}" fill="${['#9b6fd6','#b48be6','#c3a0ee'][r()*3|0]}"/>`).join('')}</g>`;
+ const wall0=`<path d="M-20 712H660V800H-20Z" fill="#8a7860"/><path d="M-20 700H666V716H-20Z" fill="#b8a688"/><path d="M-20 716H660" stroke="#6a5a46" stroke-width="3"/>${Array.from({length:20},(_,i)=>`<path d="M${(i%10)*68+(i/10|0)*30-20} ${732+(i/10|0)*28}h40" stroke="#6f5e48" stroke-width="2" opacity=".6"/>`).join('')}`;
  return SV('rova2',`<defs><linearGradient id="gV1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1268c8"/><stop offset="1" stop-color="#86c4f0"/></linearGradient></defs>
  <rect width="1200" height="800" fill="url(#gV1)"/>${cloud(200,140,1.6)}${cloud(330,200,1.1,'#fff','cl2')}${cloud(1000,110,1.2,'#fff','cl2')}${birds(190)}
  <path d="M0 800L${H.map(p=>p.join(' ')).join('L')}L1200 800Z" fill="#6f8f4a"/>
  <g transform="translate(-44 0)">${church}${palace}<rect x="440" y="428" width="380" height="10" fill="#8a7a5a"/></g>
  <path d="M0 800L0 470Q300 520 600 470T1200 500V800Z" fill="#5f8040" opacity=".35"/>${trees}${houses}
- ${jac(360,704,1.2)}${petals}${wall}`);
+ ${petals}${bigJac}`);
 };
 /* ---------- Intro : une journée avec Aye-aye, en 4 étapes (malgache à faire valider) ---------- */
 const INTRO=[
- {decor:decBao2,mood:'wave',at:[491,712],
+ {decor:decBao2,mood:'wave',at:[522,640],top:'#8e3412',
   mg:'Salama ô! Aye-Aye no anarako. Tonga soa eto amin’ny Ndao!',fr:'Hey, moi c’est Aye-Aye ! Bienvenue sur Ndao !',cta:'Dia aveo ?'},
- {decor:decPlage2,mood:'happy',at:[540,712],
+ {decor:decPlage2,mood:'happy',at:[668,662],top:'#1650b4',
   mg:'Eto ianao dia sady milalao no mandalina bebe kokoa momba an’i Madagasikara!',fr:'Ici, tu joues tout en apprenant à mieux connaître Madagascar !',cta:'Dia aveo ?'},
- {decor:decRova2,mood:'joy',at:[491,704],confetti:1,ask:1,cta:'Ndao ary !',
+ {decor:decRova2,mood:'joy',at:[512,640],top:'#1268c8',confetti:1,ask:1,cta:'Ndao ary !',
   mg:'Fa iza moa ny anaranao?',fr:'Au fait, tu t\'appelles comment ?'}
 ];
 let cur=0,typer=null,typing=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const paintDecor=pos=>{INTRO.forEach((_,i)=>{const el=$('decor').children[i];if(!el)return;const o=Math.max(0,1-Math.abs(pos-i));el.style.opacity=o;el.style.transform=`scale(${(1.06-o*.06).toFixed(3)}) translateX(${((i-pos)*40).toFixed(1)}px)`;el.style.visibility=o>0?'visible':'hidden'})};
+const paintDecor=pos=>{{const s=INTRO[Math.max(0,Math.min(INTRO.length-1,Math.round(pos)))];if(s&&s.top){$('intro').style.background=s.top;const m=document.querySelector('meta[name=theme-color]');if(m&&!$('intro').classList.contains('hidden'))m.content=s.top}}INTRO.forEach((_,i)=>{const el=$('decor').children[i];if(!el)return;const o=Math.max(0,1-Math.abs(pos-i));el.style.opacity=o;el.style.transform=`scale(${(1.06-o*.06).toFixed(3)}) translateX(${((i-pos)*40).toFixed(1)}px)`;el.style.visibility=o>0?'visible':'hidden'})};
 /* Place Aye-aye sur son perchoir du décor (le décor est dessiné en 1200×800, recadré au centre et calé en bas) */
 const placeAye=i=>{
  const box=$('intro'),W=box.clientWidth,Hh=box.clientHeight,k=Math.max(W/1200,Hh/800),ox=(W-1200*k)/2,oy=Hh-800*k;
  const a=$('intro-aye');
  if(!INTRO[i].at){const w=Math.min(W*.38,200,Hh*.22);a.style.width=w+'px';a.style.left=Math.max(4,W*.02)+'px';a.style.top=(Hh-70-w*1.1)+'px';return}
  const pos=j=>{let [vx,vy]=INTRO[j].at;if(INTRO[j].decor===decRiz)vy=ZEBU_Y;const w=Math.min(190,Math.max(110,150*k));return {w,x:Math.min(W-w*.45,Math.max(w*.45,ox+vx*k)),y:oy+vy*k}};
- INTRO.forEach((s,j)=>{if(!s.at)return;const p=pos(j),sl=$('bub-'+j)?.closest('.slide');if(sl){sl.style.paddingBottom=Math.max(20,Hh-(p.y-p.w*1.02)+18)+'px';const b=$('bub-'+j).parentElement,rr=b.getBoundingClientRect(),sr=sl.getBoundingClientRect();b.style.setProperty('--tx',Math.min(rr.width-30,Math.max(30,p.x-(rr.left-sr.left)))+'px')}});
+ INTRO.forEach((s,j)=>{if(!s.at)return;const p=pos(j),sl=$('bub-'+j)?.closest('.slide');if(sl){const bw=sl.querySelector('.bw'),bwW=bw.offsetWidth||330;const ml=Math.max(12,Math.min(W-bwW-12,p.x-bwW*.35));bw.style.marginLeft=ml+'px';sl.classList.toggle('aright',p.x>ml+bwW/2);sl.style.paddingBottom=Math.max(20,Hh-(p.y-p.w*1.02)+18)+'px';const b=$('bub-'+j).parentElement,rr=b.getBoundingClientRect(),sr=sl.getBoundingClientRect();b.style.setProperty('--tx',Math.min(rr.width-30,Math.max(30,p.x-(rr.left-sr.left)))+'px')}});
  const {w,x,y}=pos(i);
  a.style.width=w+'px';a.style.left=(x-w/2)+'px';a.style.top=(y-w*1.08)+'px';
 };
@@ -4129,7 +4130,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261220205005';
+const NDAO_BUILD='20261220205523';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
