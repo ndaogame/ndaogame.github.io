@@ -3410,7 +3410,7 @@ const tbSw=v=>v===1?2:v===2?1:v;
 const tbBlank=(role,opp)=>{TB={N:10,intro:0,over:false,sc:[0,0,0],ayeMsg:'',last:null,turn:'',online:role,opp,wait:1};tbGrid(10);TB.online=role;TB.opp=opp;TB.wait=1};
 const tbHost=()=>{DMN.game='teboka';const T=DMNT[lang];const code=Math.random().toString(36).slice(2,8);show('teboka');$('tb-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}
  tbBlank('host',T.friend);tbDraw();DMN.code=code;
- dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('point')}</div><h3>${esc(T.inv)}</h3><p>${esc(T.invS)}</p><button class="dmn-b go" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);
+ dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('point')}</div><h3>${esc(T.inv)}</h3><p>${esc(T.invS)}</p><div class="dmn-lv">${DMT[lang].lv.map((l,i)=>`<button data-tbl="${i}" class="${i===TBLV?'on':''}">${esc(l)}</button>`).join('')}</div><button class="dmn-b go" id="dmn-share">${esc(T.send)}</button><button class="dmn-b" id="dmn-copy">${esc(T.copy)}</button><p class="dmn-w"><i></i><i></i><i></i> ${esc(T.wait)}</p><button class="dmn-x" id="dmn-cancel">${esc(T.cancel)}</button></div>`);
  DMN.open(code,'host',tbHostMsg).catch(()=>toast(T.err))};
 const tbHostMsg=p=>{if(!TB||TB.online!=='host')return;
  if(p.a==='hello'){TB.opp=(p.n||DMNT[lang].friend).slice(0,20);dmOv('');sfx('tick');return tbNetNew()}
@@ -3945,7 +3945,7 @@ const DT={
   ayeAns:'Aye-aye',me:'Toi',win:n=>`Tu as battu Aye-aye${n?', '+n:''} !`,lose:'Aye-aye a gagné !',draw:'Égalité !',revenge:'Revanche',hub:'Quizz',
   shareT:'Viens m\'affronter sur Ndao ! Qui connaît le mieux Madagascar ?',copied:'Lien copié : envoie-le à tes amis !',quitDuel:'Quitter la partie ?',board:'Voir le score',expNew:'<b>Nouvelle partie</b> : tu m\'affrontes, ou tu défies tes amis !',expTrain:'<b class="tr">Entraînement</b> : révise thème par thème, sans adversaire.'}};
 const dt=k=>DT[lang][k];
-const NDAO_URL='https://randolalaina-lang.github.io/ndao/';
+const NDAO_URL='https://ndaogame.github.io/';
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
 let D=null;
 const meAv=()=>`<b>${esc((pname||'?').trim().charAt(0).toUpperCase()||'?')}</b>`;
