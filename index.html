@@ -948,7 +948,8 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 #cuisine .ckp-in{display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
 #cuisine .ckb-page .ckp-in{justify-content:flex-start}
 /* le livre posé sur une tsihy, vu de haut, un peu en diagonale */
-#cuisine.ckm-on .qtopbar{background:#cfc486!important}#cuisine.ckm-on #ck-title{color:#3a2414!important;text-shadow:none!important}
+#cuisine.ckm-on .qtopbar{background:transparent!important}#cuisine.ckm-on #ck-title{color:#3a2414!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important}
+#cuisine.ckm-on .ck-end{top:0!important}#cuisine.ckm-on .ck-end .ckintro2{padding-top:calc(var(--ckt,64px) + 2px)!important}
 #cuisine .ck-end .ckintro2{background:radial-gradient(ellipse 75% 55% at 50% 45%,rgba(255,240,190,.35),rgba(0,0,0,0) 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(60,40,10,.28)),repeating-linear-gradient(45deg,rgba(210,93,127,.45) 0 12px,transparent 12px 86px),repeating-linear-gradient(45deg,transparent 0 16px,rgba(224,164,58,.5) 16px 19px,transparent 19px 86px),repeating-linear-gradient(-45deg,rgba(63,138,90,.34) 0 12px,transparent 12px 86px),conic-gradient(#cdc483 25%,#dcd497 0 50%,#cdc483 0 75%,#dcd497 0) 0 0/6px 6px!important}
 #cuisine .ck-end .ckintro2::before{display:none!important}
 #cuisine .ck-end .ckintro2 .cki-fit{transform:rotate(-4deg)!important;transform-origin:50% 50%;padding:46px 22px 78px 30px!important}
@@ -4224,7 +4225,7 @@ const ckIngIco={b:()=>ckCube(0,0,1.1,0,1),g:()=>`<g transform="scale(.55)">${ckG
 const CKNM={b:{fr:'Bœuf',mg:'Hena omby'},o:{fr:'Oignon rouge',mg:'Tongolo mena'},g:{fr:'Ail',mg:'Tongolo gasy'},z:{fr:'Gingembre',mg:'Sakamalao'},t:{fr:'Tomates',mg:'Voatabia'},h:{fr:'Huile',mg:'Menaka'},c:{fr:'Cube',mg:'Cube'},p:{fr:'Voatsiperifery',mg:'Voatsiperifery'},k:{fr:'Curcuma',mg:'Tamotamo'},s:{fr:'Sel',mg:'Sira'},e:{fr:'Eau',mg:'Rano'}};
 const CKSI=[[],["b"],["h"],["b"],[],["o"],["o","g","z"],["t"],["t","p","c","s"],["e"],[],[]];
 const CKING=[['b','800 g'],['o','×1'],['g','×3'],['z','3 cm'],['t','×2'],['h',{fr:'2 c. à s.',mg:'2 sotro'}],['c','×1'],['p','½ c.'],['s',''],['e','']];
-const ckFit=()=>{const w=document.querySelector('#ck-end .ckintro2'),f=w&&w.querySelector('.cki-fit');if(!f)return;f.style.zoom=1;f.style.height=w.clientHeight+'px';
+const ckFit=()=>{const w=document.querySelector('#ck-end .ckintro2'),f=w&&w.querySelector('.cki-fit');if(!f)return;f.style.zoom=1;{const c=getComputedStyle(w);f.style.height=(w.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom))+'px'}
  const p=f.querySelector(':scope>.ckpaper');if(!p||p.classList.contains('ckcov'))return;let inn=p.querySelector(':scope>.ckp-in');
  if(!inn){inn=document.createElement('div');inn.className='ckp-in';[...p.childNodes].forEach(n=>{if(!(n.classList&&(n.classList.contains('ckribbon')||n.classList.contains('ckwashi'))))inn.appendChild(n)});p.appendChild(inn)}
  const cs=getComputedStyle(p),av=p.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);inn.style.zoom=1;inn.style.width=aw+'px';inn.style.height='auto';const h=inn.scrollHeight;
