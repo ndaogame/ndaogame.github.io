@@ -3255,7 +3255,7 @@ const DMN={ch:null,role:null,code:null,sb:null,
  st(st,err){const o=document.querySelector('#dm-net .dmn-card');if(!o)return;if(st==='SUBSCRIBED'||st==='CONNECTING'){const x=o.querySelector('.dmn-st');if(x)x.remove();return}let e=o.querySelector('.dmn-st');if(!e){e=document.createElement('small');e.className='dmn-st';o.appendChild(e)}e.textContent=(st==='SUBSCRIBED'?'● ':'○ ')+st+(err?' · '+(err.message||err):'')},
  send(p){try{DMN.ch&&DMN.ch.send({type:'broadcast',event:'m',payload:p})}catch(e){}},
  leave(quiet){if(DMN.ch){if(!quiet)DMN.send({a:'bye'});const c=DMN.ch;DMN.ch=null;try{DMN.sb.removeChannel(c)}catch(e){}}}};
-const dmLink=()=>{const base=/netlify\.app$/.test(location.hostname)?location.origin+location.pathname:'https://ndao.netlify.app/';return `${base}?${DMN.game||'domy'}=${DMN.code}&n=${encodeURIComponent(pname||'')}`};
+const dmLink=()=>{const base=/(netlify\.app|github\.io)$/.test(location.hostname)?location.origin+location.pathname:NDAO_URL;return `${base}?${DMN.game||'domy'}=${DMN.code}&n=${encodeURIComponent(pname||'')}`};
 const dmOv=html=>{let o=$('dm-net');if(!o){o=document.createElement('div');o.id='dm-net';o.className='dmnet';document.body.appendChild(o)}o.innerHTML=html||'';o.classList.toggle('hidden',!html)};
 const dmBlank=(role,opp)=>({me:[],ay:[],chain:[],turn:'',passes:0,over:false,pick:null,msg:'',ayeMsg:'',lacks:{},online:role,opp,wait:1});
 /* hôte : crée la partie et attend son amie */
@@ -3945,7 +3945,7 @@ const DT={
   ayeAns:'Aye-aye',me:'Toi',win:n=>`Tu as battu Aye-aye${n?', '+n:''} !`,lose:'Aye-aye a gagné !',draw:'Égalité !',revenge:'Revanche',hub:'Quizz',
   shareT:'Viens m\'affronter sur Ndao ! Qui connaît le mieux Madagascar ?',copied:'Lien copié : envoie-le à tes amis !',quitDuel:'Quitter la partie ?',board:'Voir le score',expNew:'<b>Nouvelle partie</b> : tu m\'affrontes, ou tu défies tes amis !',expTrain:'<b class="tr">Entraînement</b> : révise thème par thème, sans adversaire.'}};
 const dt=k=>DT[lang][k];
-const NDAO_URL='https://ndao.netlify.app/';
+const NDAO_URL='https://randolalaina-lang.github.io/ndao/';
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
 let D=null;
 const meAv=()=>`<b>${esc((pname||'?').trim().charAt(0).toUpperCase()||'?')}</b>`;
