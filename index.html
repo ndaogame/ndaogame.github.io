@@ -2284,8 +2284,8 @@ const OBJ=[
    <g><path d="M972 500l2-28h26l2 28z" fill="#3b4a6b"/><ellipse cx="986" cy="450" rx="30" ry="28" fill="url(#bellyG)"/><ellipse cx="986" cy="456" rx="4" ry="3" fill="#5a1a10"/>${face(986,398,.56,{t:'dada',cl:'#c0503a'})}<ellipse cx="986" cy="404" rx="13" ry="9" fill="#8a5c3c" opacity=".5"/></g>
    <rect x="908" y="226" width="100" height="276" fill="url(#doorDark)"/></g>
   <g class="leaf"><rect x="908" y="226" width="100" height="276" fill="url(#doorG)"/>${[0,1,2,3].map(k=>`<path d="M${928+k*20} 226v276" stroke="#5a3a22" stroke-width="2"/>`).join('')}<path d="M908 300h100M908 430h100" stroke="#5a3a22" stroke-width="5"/><circle cx="996" cy="366" r="5" fill="#ffc93c" stroke="#5a3a22" stroke-width="2"/></g>`},
- {g:'quiz',tx:208,ty:566,d:()=>`${shadow(206,626,96,7,.4)}<polygon points="120,616 296,612 300,624 116,628" fill="#f3ece0"/>${[0,1,2].map(k=>`<path d="M118 ${619+k*3}l180 -4" stroke="#d6ccb8" stroke-width="1"/>`).join('')}<polygon points="116,628 300,624 300,630 116,634" fill="#a8301e"/>
-  <polygon points="134,580 276,578 296,612 120,616" fill="url(#bookG)"/><path d="M134 580L120 616" stroke="#7a2214" stroke-width="7"/>${[0,1,2,3,4].map(k=>`<ellipse cx="${132-k*2.6}" cy="${584+k*7.4}" rx="4" ry="2.2" fill="#fff7ea" stroke="#5a2a1a" stroke-width="1"/>`).join('')}
+ {g:'quiz',tx:208,ty:566,d:()=>`${shadow(206,626,96,7,.4)}<polygon points="120,616 296,612 300,624 116,628" fill="#f3ece0"/>${[0,1,2].map(k=>`<path d="M118 ${619+k*3}l180 -4" stroke="#d6ccb8" stroke-width="1"/>`).join('')}<polygon points="116,628 300,624 300,630 116,634" fill="#4e2884"/>
+  <polygon points="134,580 276,578 296,612 120,616" fill="url(#bookG)"/><path d="M134 580L120 616" stroke="#43206e" stroke-width="7"/>${[0,1,2,3,4].map(k=>`<ellipse cx="${132-k*2.6}" cy="${584+k*7.4}" rx="4" ry="2.2" fill="#fff7ea" stroke="#5a2a1a" stroke-width="1"/>`).join('')}
   <text transform="matrix(1 0 -.42 .34 214 612)" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="600" font-size="96" fill="#fff7ea">?</text><polygon points="160,584 216,583 219,589 158,590" fill="#fff7ea" opacity=".85"/>`},
  {g:'points',off:'38 20',tx:410,ty:622,d:()=>{let d='';for(let r=0;r<4;r++)for(let c=0;c<5;c++)d+=`<circle cx="${352+c*20}" cy="${630+r*18}" r="3" fill="#2a1a12"/>`;
   return `${shadow(446,706,124,10,.3)}<path d="M340 614q50-8 106-4v92q-56-4 -118 2z" fill="url(#pageL)" stroke="#cfc3a8" stroke-width="1.5"/>${d}<path d="M372 630h20v18h-20z" fill="#1f7aa8" opacity=".35"/><path d="M372 630h20v18h-20zM412 648v18h20M352 684h20" stroke="#d9412b" stroke-width="2.5" fill="none"/>`}},
@@ -2338,7 +2338,7 @@ const drawHouse=()=>{
   <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8703e"/><stop offset="1" stop-color="#6b4024"/></linearGradient>
   <linearGradient id="doorG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a34"/><stop offset=".5" stop-color="#a06a3e"/><stop offset="1" stop-color="#7a4a2a"/></linearGradient>
   <radialGradient id="insideG" cx=".5" cy=".6"><stop offset="0" stop-color="#ffdf9a"/><stop offset="1" stop-color="#a8642e"/></radialGradient>
-  <linearGradient id="bookG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec5a40"/><stop offset="1" stop-color="#b8321f"/></linearGradient>
+  <linearGradient id="bookG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a62d6"/><stop offset="1" stop-color="#5e2f9e"/></linearGradient>
   <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a64"/><stop offset="1" stop-color="#0b1a2e"/></linearGradient>
   <pattern id="aronaP" width="20" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="16" fill="#ec3f78"/><path d="M0 4l5 4 5-4 5 4 5-4" stroke="#ff7a2e" stroke-width="3.4" fill="none"/><path d="M0 12l5 4 5-4 5 4 5-4" stroke="#ffd23a" stroke-width="2.6" fill="none"/><path d="M0 6l3.5-3" stroke="#c9305f" stroke-width="1" opacity=".6"/></pattern><linearGradient id="aronaSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1020" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#5a1020" stop-opacity=".32"/></linearGradient><linearGradient id="basketG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b08a44"/><stop offset=".5" stop-color="#d6b064"/><stop offset="1" stop-color="#a07a38"/></linearGradient>
   <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf6"/><stop offset=".85" stop-color="#f3ece0"/><stop offset="1" stop-color="#d9cfbc"/></linearGradient>
@@ -2511,7 +2511,7 @@ const roomTap=el=>{
 /* Visite de la maison par Aye-aye (après l'intro) */
 const TOUR=[
  {g:null,mood:'wave',mg:'Misy kilalao maro miafina ato an-tranoko… Ho hitanao daholo ve izy ireo?',fr:'Des jeux se cachent un peu partout dans ma maison… Arriveras-tu à tous les trouver ?'},
- {g:'quiz',mood:'point',mg:'Jereo ange ity kahie mena ity e! Tena mahafantatra tsara an’i Madagasikara ve ianao? Andao hojerentsika zany !',fr:'Regarde mon cahier rouge ! Tu penses bien connaître Madagascar ? On va voir ça !'}];
+ {g:'quiz',mood:'point',mg:'Tena mahafantatra tsara an’i Madagasikara ve ianao? Andao hojerentsika zany !',fr:'Tu penses bien connaître Madagascar ? On va voir ça !'}];
 const TOURL={mg:{next:'Manaraka',go:'Ndao ary!',skip:'Leo be ka !'},fr:{next:'Suivant',go:'Ndao ary!',skip:'Passer'}};
 let tstep=-1;
 const svgRect=(svg,r,pad)=>{const m=svg.getScreenCTM().inverse(),a=new DOMPoint(r.left,r.top).matrixTransform(m),b=new DOMPoint(r.right,r.bottom).matrixTransform(m);return{x:a.x-pad,y:a.y-pad,w:b.x-a.x+pad*2,h:b.y-a.y+pad*2}};
