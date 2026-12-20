@@ -944,7 +944,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 .ckturn .ckt-f>.ckpaper::after{display:none}
 </style>
 <style id="cktsihy">
-#cuisine .cki-fit>.ckpaper{overflow:hidden;min-height:0}
+#cuisine .cki-fit>.ckpaper{min-height:0}#cuisine .ckp-in{overflow:hidden}
 #cuisine .ckp-in{display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
 #cuisine .ckb-page .ckp-in{justify-content:flex-start}
 /* le livre posé sur une tsihy, vu de haut, un peu en diagonale */
@@ -968,6 +968,24 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 /* coin qui se soulève */
 .ckt-fold{position:absolute;right:0;bottom:0;width:0;height:0;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,#f6efe2 0%,#e9dfcd 55%,#cfc2aa 100%);box-shadow:-4px -4px 10px rgba(0,0,0,.25);filter:drop-shadow(-3px -3px 4px rgba(0,0,0,.25))}
 .ckturn{perspective:1800px!important}
+</style>
+<style id="ckfix2">
+/* page précédente visible à gauche */
+#cuisine .ck-end .ckintro2 .cki-fit{padding-left:44px!important;padding-right:16px!important}
+#cuisine .ckintro2 .ckpaper:not(.ckcov)::after{content:"";position:absolute;left:-30px;top:3px;bottom:3px;width:30px;z-index:-1;border-radius:7px 0 0 7px;
+ background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(90,50,20,.28)),linear-gradient(#e6eef6 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#e6eef6 1px,transparent 1px) 0 0/16px 16px,#fbf7ee;
+ box-shadow:0 0 0 9px #9a3222,-2px 12px 0 9px #6e2216,-3px 0 0 #efe5d2,-5px 0 0 #e2d4bc}
+#cuisine .ckintro2 .ckb-page::after{background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(90,50,20,.3)),radial-gradient(circle at 30% 30%,#e6b04a 0 2.5px,transparent 3.5px) 0 0/22px 22px,radial-gradient(circle at 70% 70%,#2f7a55 0 2.5px,transparent 3.5px) 0 0/28px 28px,#f4e3bf!important}
+.ckturn .ckt-f>.ckpaper::after,.ckturn .ckt-under::after{display:none!important}
+/* fiche : moins d'espace avant les ingrédients, étoiles en arc au-dessus du plat */
+#cuisine .ckintro2 .ckpaper:not(.ckb-page) .ckp-in{justify-content:flex-start!important}
+#cuisine .ckp-in .ckp-hero{flex:1 1 auto;align-items:center}
+#cuisine .ckp-in .ckp-meta2{margin-top:2px!important}
+#cuisine .ckp-in .ckp-ing{margin-top:8px!important}
+#cuisine .ckp-art{position:relative;padding-top:18px}
+.ckp-arc{position:absolute!important;top:-4px;left:0;right:0;display:flex!important;justify-content:center;gap:2px;margin:0!important}
+.ckp-arc i{width:22px!important;height:22px!important}
+.ckp-arc i:nth-child(1){transform:translateY(9px) rotate(-18deg)}.ckp-arc i:nth-child(2){transform:translateY(0)}.ckp-arc i:nth-child(3){transform:translateY(9px) rotate(18deg)}
 </style>
 </head>
 <body>
@@ -2470,7 +2488,7 @@ const tourGo=i=>{
 
 const tourStart=()=>{if(tstep>=0)return;$('home').classList.add('touring');$('tour').classList.remove('hidden');$('tskip').classList.remove('hidden');tourGo(0)};
 const tourEnd=()=>{$('tour').classList.remove('at');$('tour').style.top='';tstep=-1;unlit();const dr=document.querySelector('.obj.door');if(dr)dr.classList.remove('open');document.querySelector('.obj.door')?.classList.remove('open');scrollTo({top:0,behavior:'smooth'});$('home').classList.remove('touring');$('tour').classList.add('hidden');$('tskip').classList.add('hidden');document.querySelectorAll('.obj.lit').forEach(o=>o.classList.remove('lit'));const sc=$('scene');if(sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:(sc.scrollWidth-sc.clientWidth)/2,behavior:'smooth'})};
-const renderText=()=>{try{if(DM&&!$('domy').classList.contains('hidden'))setTimeout(dmDraw,0);if(TB&&!$('teboka').classList.contains('hidden'))setTimeout(tbDraw,0);if(FM&&!$('famille').classList.contains('hidden'))setTimeout(fmDraw,0);if(!$('carte').classList.contains('hidden'))setTimeout(ctRedraw,0);if(IZ&&!$('iza').classList.contains('hidden'))setTimeout(izDraw,0)}catch(e){}
+const renderText=()=>{try{if(!$('cuisine').classList.contains('hidden'))setTimeout(ckLang,0);if(DM&&!$('domy').classList.contains('hidden'))setTimeout(dmDraw,0);if(TB&&!$('teboka').classList.contains('hidden'))setTimeout(tbDraw,0);if(FM&&!$('famille').classList.contains('hidden'))setTimeout(fmDraw,0);if(!$('carte').classList.contains('hidden'))setTimeout(ctRedraw,0);if(IZ&&!$('iza').classList.contains('hidden'))setTimeout(izDraw,0)}catch(e){}
  document.documentElement.lang=lang==='mg'?'mg':'fr';
  document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.innerHTML=v});
  $('menu-title').textContent=t('menuTitle')(pname);
@@ -4163,7 +4181,7 @@ const ckServe=()=>{CK.over=1;cancelAnimationFrame(CK.raf);ckHintOff();const T=CK
  sfx(fail?'lose':st>=2?'win':'good');if(fail){const fx=$('ck-fx');fx&&fx.insertAdjacentHTML('beforeend',[0,1,2].map(k=>`<path class="cksm" style="animation-delay:${k*.4}s" d="M${250+k*24} 520q-10-20 0-40t0-40" stroke="#555" stroke-width="8" fill="none" opacity=".6" stroke-linecap="round"/>`).join(''))}
  setTimeout(()=>{if(!CK||CK.dead)return;$('ck-end').innerHTML=`<div class="ckend"><div class="ckend-st">${[0,1,2].map(j=>`<i class="${j<st?'on':''}" style="--j:${j}">${STAR(1)}</i>`).join('')}</div><h3>${esc(fail?(CK.burnt?T.burntT:T.fail):st>=3?T.done:T.mid2)}</h3><p class="ckend-n">${esc(R.n)}</p><div class="ct-eboard"><div class="ct-ebx"><small>${esc(T.sc)}</small><b>${score}</b></div><div class="ct-ebx${rec?' new':''}"><small>${esc(T.best)}</small><b>${Math.max(b,score)}</b></div></div><div class="ckend-f"><b>${esc(T.fact)}</b> ${esc(R.fact[lang]||R.fact.fr)}</div><div class="dmbtns"><button class="dmb go" id="ck-again">${esc(T.again)}</button><button class="dmb" id="ck-menu">${esc(T.menu)}</button></div></div>`;$('ck-end').classList.remove('hidden');if(st>=2)winParty()},2600)};
 /* ---------- partie ---------- */
-const ckNew=()=>{if(CK){CK.dead=1;cancelAnimationFrame(CK.raf);CK.stopLoop&&CK.stopLoop()}$('ck-end').classList.add('hidden');$('cuisine').classList.remove('ckm-on');
+const ckNew=()=>{CKV='game';if(CK){CK.dead=1;cancelAnimationFrame(CK.raf);CK.stopLoop&&CK.stopLoop()}$('ck-end').classList.add('hidden');$('cuisine').classList.remove('ckm-on');
  CK={i:0,q:[],t0:performance.now(),T:240,pot:{meat:[]},py:420,brown:0,sauce:null,burnt:0};CK.potIn=ckPotContent;
  document.querySelectorAll('#ck-st i').forEach(s=>s.classList.remove('on'));ckHud();ckFace('happy');
  const M=()=>{CK.py=510};
@@ -4214,9 +4232,10 @@ const ckTurn=(old,dir)=>{const nw=ckPg();if(!old||!nw)return;const fit=nw.parent
    F.animate([{clipPath:'polygon(0 0,100% 0,100% 100%,100% 100%,0 100%)'},{clipPath:`polygon(0 0,100% 0,100% calc(100% - ${S}px),calc(100% - ${S}px) 100%,0 100%)`}],{duration:650,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});
    fold.animate([{width:'0px',height:'0px'},{width:S+'px',height:S+'px'}],{duration:650,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});
    flip(620)}else flip(0)}catch(e){end()}};
-const ckCover=()=>{requestAnimationFrame(ckTop);const T=CKT[lang],mg=lang==='mg';$('cuisine').classList.add('ckm-on');$('ck-title').textContent=T.title;
- $('ck-end').innerHTML=`<div class="ckintro2 ckbook"><div class="cki-fit ckin"><button class="ckpaper ckcov" id="ck-open"><span class="cv-spine"></span><span class="cv-band"></span><span class="cv-frame"><small>${mg?'Fahandro malagasy':'Recettes malgaches'}</small><b>${mg?'Ny tsiambaratelon\u2019ny vilany':'Les secrets de la marmite'}</b><span class="cv-aye">${aye('happy')}</span><em>${mg?'nataon\u2019i Aye-aye':'par Aye-aye'}</em></span><i class="cv-c c1"></i><i class="cv-c c2"></i><i class="cv-c c3"></i><i class="cv-c c4"></i></button><p class="cv-hint">${mg?'Kitiho mba hanokatra':'Touche pour ouvrir'}</p></div></div>`;$('ck-end').classList.remove('hidden');requestAnimationFrame(ckFit)};
-const ckMenu=(dir)=>{const old=dir?ckSnap():null;requestAnimationFrame(ckTop);const T=CKT[lang],mg=lang==='mg';$('cuisine').classList.add('ckm-on');$('ck-title').textContent=T.title;
+let CKV='';
+const ckCover=(still)=>{CKV='cover';requestAnimationFrame(ckTop);const T=CKT[lang],mg=lang==='mg';$('cuisine').classList.add('ckm-on');$('ck-title').textContent=T.title;
+ $('ck-end').innerHTML=`<div class="ckintro2 ckbook"><div class="cki-fit${still?'':' ckin'}"><button class="ckpaper ckcov" id="ck-open"><span class="cv-spine"></span><span class="cv-band"></span><span class="cv-frame"><small>${mg?'Fahandro malagasy':'Recettes malgaches'}</small><b>${mg?'Ny tsiambaratelon\u2019ny vilany':'Les secrets de la marmite'}</b><span class="cv-aye">${aye('happy')}</span><em>${mg?'nataon\u2019i Aye-aye':'par Aye-aye'}</em></span><i class="cv-c c1"></i><i class="cv-c c2"></i><i class="cv-c c3"></i><i class="cv-c c4"></i></button><p class="cv-hint">${mg?'Kitiho mba hanokatra':'Touche pour ouvrir'}</p></div></div>`;$('ck-end').classList.remove('hidden');requestAnimationFrame(ckFit)};
+const ckMenu=(dir)=>{CKV='menu';const old=dir?ckSnap():null;requestAnimationFrame(ckTop);const T=CKT[lang],mg=lang==='mg';$('cuisine').classList.add('ckm-on');$('ck-title').textContent=T.title;
  const tile=(r,i)=>`<button class="ckb-tile" data-r="${i}"><span class="ckb-ph"><img src="henomby.webp" alt=""></span><b>${esc(r.n)}</b><span class="cki-st ckb-st">${ckStars(ckBestSt())}</span></button>`;
  const lock=n=>`<div class="ckb-tile lock"><span class="ckb-ph"><span class="ckb-lk">${ctLock}</span></span><b>${esc(n)}</b><small>${esc(T.bientot)}</small></div>`;
  $('ck-end').innerHTML=`<div class="ckintro2 ckbook"><div class="cki-fit"><div class="ckpaper ckb-page"><i class="ckribbon"></i><h3>${mg?'Sakafo':'Les plats'}</h3><div class="ckb-grid">${CKR.map(tile).join('')}${CKLOCK.map(lock).join('')}</div><div class="ckb-pg">1</div></div></div></div>`;$('ck-end').classList.remove('hidden');
@@ -4230,11 +4249,13 @@ const ckFit=()=>{const w=document.querySelector('#ck-end .ckintro2'),f=w&&w.quer
  if(!inn){inn=document.createElement('div');inn.className='ckp-in';[...p.childNodes].forEach(n=>{if(!(n.classList&&(n.classList.contains('ckribbon')||n.classList.contains('ckwashi'))))inn.appendChild(n)});p.appendChild(inn)}
  const cs=getComputedStyle(p),av=p.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);inn.style.zoom=1;inn.style.width=aw+'px';inn.style.height='auto';const h=inn.scrollHeight;
  const z=h>av?Math.max(.55,av/h):1;inn.style.zoom=z.toFixed(3);inn.style.height=(av/z)+'px';inn.style.marginLeft=((aw-aw*z)/2/z)+'px'};addEventListener('resize',()=>requestAnimationFrame(ckFit));
-const ckIntro=(flip)=>{requestAnimationFrame(ckTop);const _s=flip?ckSnap():null;const T=CKT[lang],R=CKR[0],st=ckBestSt();$('cuisine').classList.add('ckm-on');
+const ckIntro=(flip)=>{CKV='intro';requestAnimationFrame(ckTop);const _s=flip?ckSnap():null;const T=CKT[lang],R=CKR[0],st=ckBestSt();$('cuisine').classList.add('ckm-on');
  const nm=CKNM;
- $('ck-end').innerHTML=`<div class="ckintro2"><div class="cki-fit"><button class="cki-back" id="ck-menu">‹ ${esc(T.back)}</button><div class="ckpaper"><i class="ckwashi"></i><h3>${esc(R.n)}</h3><div class="ckp-hero"><p>${esc(R.sh[lang]||R.sh.fr)}</p><div class="ckp-art"><img src="henomby.webp" alt="${esc(R.n)}"></div></div><div class="ckp-meta2"><span>${CKI.clk}<b>${esc(R.dur[lang]||R.dur.fr)}</b></span><span><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 14c2.2 0 3.7 1.3 4.2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>${esc(lang==='mg'?'Olona 4':'4 pers.')}</b></span><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.6" fill="currentColor"/><circle cx="4.5" cy="12" r="1.6" fill="currentColor"/><circle cx="4.5" cy="18" r="1.6" fill="currentColor"/></svg><b>${esc(T.steps12)}</b></span><span class="cki-st ckp-stars">${ckStars(st)}</span></div><div class="ckp-ing"><b>${esc(T.ing)}</b><div class="ckp-g">${CKING.map(([k,q])=>`<div class="ckp-i"><svg viewBox="-24 -24 48 48">${ckIngIco[k]()}</svg><small>${esc(nm[k][lang]||nm[k].fr)}</small>${q?`<em>${esc(typeof q==='string'?q:(q[lang]||q.fr))}</em>`:''}</div>`).join('')}</div></div></div><button class="dmb go ckp-go" id="ck-go">${esc(T.go)}</button></div></div>`;$('ck-end').classList.remove('hidden');ckFit();if(_s)ckTurn(_s,1)};
+ $('ck-end').innerHTML=`<div class="ckintro2"><div class="cki-fit"><button class="cki-back" id="ck-menu">‹ ${esc(T.back)}</button><div class="ckpaper"><i class="ckwashi"></i><h3>${esc(R.n)}</h3><div class="ckp-hero"><p>${esc(R.sh[lang]||R.sh.fr)}</p><div class="ckp-art"><span class="cki-st ckp-arc">${ckStars(st)}</span><img src="henomby.webp" alt="${esc(R.n)}"></div></div><div class="ckp-meta2"><span>${CKI.clk}<b>${esc(R.dur[lang]||R.dur.fr)}</b></span><span><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 14c2.2 0 3.7 1.3 4.2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>${esc(lang==='mg'?'Olona 4':'4 pers.')}</b></span><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.6" fill="currentColor"/><circle cx="4.5" cy="12" r="1.6" fill="currentColor"/><circle cx="4.5" cy="18" r="1.6" fill="currentColor"/></svg><b>${esc(T.steps12)}</b></span></div><div class="ckp-ing"><b>${esc(T.ing)}</b><div class="ckp-g">${CKING.map(([k,q])=>`<div class="ckp-i"><svg viewBox="-24 -24 48 48">${ckIngIco[k]()}</svg><small>${esc(nm[k][lang]||nm[k].fr)}</small>${q?`<em>${esc(typeof q==='string'?q:(q[lang]||q.fr))}</em>`:''}</div>`).join('')}</div></div></div><button class="dmb go ckp-go" id="ck-go">${esc(T.go)}</button></div></div>`;$('ck-end').classList.remove('hidden');ckFit();if(_s)ckTurn(_s,1)};
 const ckOpen=()=>{const o=document.querySelector('.obj[data-g=cuisine]');const go=()=>{show('cuisine');$('ck-home').innerHTML=HOUSE_I;$('ck-title').textContent=CKT[lang].title;try{qflags()}catch(e){}$('ck-stage').innerHTML=`<svg id="ck-svg" viewBox="0 96 400 566" preserveAspectRatio="xMidYMid meet">${ckDefs}${ckBg()}</svg>`;$('ck-tip').innerHTML='';ckFace('happy');ckCover()};
  const h=$('home');if(o){const r=o.getBoundingClientRect();h.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;h.classList.add('fmzoom');setTimeout(()=>{h.classList.remove('fmzoom');h.style.transformOrigin='';go()},520);return}go()};
+$('qflags11').addEventListener('click',e=>{const f=e.target.closest('[data-l]');if(f&&f.dataset.l!==lang){lang=f.dataset.l;try{localStorage.setItem('ndao-lang',lang)}catch(x){}qflags();renderText()}});
+const ckLang=()=>{try{qflags();$('ck-title').textContent=CKT[lang].title;if(CKV==='cover')ckCover(1);else if(CKV==='menu')ckMenu();else if(CKV==='intro')ckIntro();else if(CKV==='game'&&CK&&!CK.over&&CK.i<CKN)ckCard(CK.i)}catch(e){}};
 ckBind();document.querySelectorAll('#ck-st i').forEach(i=>i.innerHTML=STAR(1));
 $('cuisine').addEventListener('click',e=>{if(e.target.closest('#ck-go')){$('ck-end').classList.add('hidden');return ckNew()}
  if(e.target.closest('#ck-open')){const o=ckSnap();ckMenu();if(o)o.back='ckt-endp';return ckTurn(o,1)}
