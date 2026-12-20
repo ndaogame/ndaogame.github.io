@@ -1047,6 +1047,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 @keyframes ggwave{from{transform:rotate(-6deg)}to{transform:rotate(16deg)}}
 </style>
 <style id="fmnet">.fmlob{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 12px}.fmlob span{display:inline-flex;align-items:center;gap:6px;background:#f3e6d4;color:#5a3b22;border-radius:99px;padding:4px 10px 4px 4px;font:500 14px/1 Rubik,sans-serif}.fmlob i{width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 15px/1 Caveat,cursive;font-style:normal}.fmlobt{display:block;margin:12px 0 2px;color:#9a7a5a;font:500 12px/1 Rubik,sans-serif}</style>
+<style id="flagw">.flagw{transform-box:fill-box;transform-origin:0 50%;animation:flagw 2.4s ease-in-out infinite}@keyframes flagw{0%,100%{transform:skewY(-3deg) scaleX(1)}50%{transform:skewY(4deg) scaleX(.93)}}@media (prefers-reduced-motion:reduce){.flagw{animation:none}}</style>
 </head>
 <body>
 
@@ -1982,11 +1983,49 @@ const decBaobab=()=>{
  ${Array.from({length:7},()=>`<ellipse cx="${r()*1200|0}" cy="${680+r()*110|0}" rx="${60+r()*90|0}" ry="${8+r()*6|0}" fill="#3e5a2c" opacity=".85"/>`).join('')}`);
 };
 
+/* Plage : pirogue à balancier et drapeau malgache sur le lagon (d'après la photo d'Aina) */
+const decPlage=()=>{
+ const r=rnd(21);
+ const puff=(x,y,s,cls)=>`<g class="${cls}">${[[0,0,70,34],[-60,10,46,26],[60,8,52,28],[-24,-26,44,34],[30,-30,48,38],[90,18,40,20],[-100,20,36,18]].map(([dx,dy,rx,ry])=>`<ellipse cx="${x+dx*s|0}" cy="${y+dy*s|0}" rx="${rx*s|0}" ry="${ry*s|0}" fill="#fff"/>`).join('')}<ellipse cx="${x}" cy="${y+22*s|0}" rx="${150*s|0}" ry="${12*s|0}" fill="#d6e4ef"/></g>`;
+ const caus=Array.from({length:38},()=>{const x=r()*1200,y=540+r()*250,w=30+r()*70;return `<path class="sh" style="animation-delay:-${(r()*3).toFixed(2)}s" d="M${x|0} ${y|0}q${w/4|0} -6 ${w/2|0} 0t${w/2|0} 0" stroke="#f4fffd" stroke-width="${(1.5+r()*2).toFixed(1)}" fill="none" opacity=".7"/>`}).join('');
+ const hull=`<path d="M488 560Q560 548 620 560L604 700Q580 790 552 798Q520 786 500 700Z" fill="#6a4426"/><path d="M500 566Q560 556 608 566L596 690Q578 760 553 770Q528 758 512 690Z" fill="#3e2714"/><path d="M512 580Q560 572 600 580" stroke="#8a5a32" stroke-width="5" fill="none"/>${[600,628,656].map(y=>`<path d="M${506+(y-600)*.05} ${y}H${604-(y-600)*.06}" stroke="#7a5030" stroke-width="7"/>`).join('')}<path d="M552 798L552 770" stroke="#2a1a0c" stroke-width="3"/><path d="M500 700Q520 786 552 798" stroke="#4a2e16" stroke-width="4" fill="none"/>`;
+ const shadow=`<path d="M480 600Q600 600 640 640L620 800H470Z" fill="#2e8f9a" opacity=".25"/>`;
+ const booms=`<path d="M300 612L960 600" stroke="#8a6a48" stroke-width="7" stroke-linecap="round"/><path d="M300 662L1000 654" stroke="#8a6a48" stroke-width="7" stroke-linecap="round"/><path d="M880 588L1060 700" stroke="#4a3018" stroke-width="16" stroke-linecap="round"/><path d="M930 600V620M960 640V660" stroke="#5a3a20" stroke-width="5"/>`;
+ const mast=`<path d="M530 640V330" stroke="#b9a07a" stroke-width="9" stroke-linecap="round"/><path d="M530 340L330 560M530 340L760 560" stroke="#efe6d4" stroke-width="1.6" opacity=".8"/><path d="M450 440Q500 432 620 410" stroke="#e8e0cc" stroke-width="18" stroke-linecap="round"/><path d="M455 446Q505 438 618 418" stroke="#cbbf9f" stroke-width="5" stroke-linecap="round"/>`;
+ const flag=`<g transform="translate(-72 10)"><path d="M580 740L700 150" stroke="#a88a60" stroke-width="9" stroke-linecap="round"/><g class="flagw"><path d="M698 158L812 166L820 300L700 292Z" fill="#fbfbf7"/><path d="M752 162L862 170Q872 236 866 240L758 232Z" fill="#e03a3e"/><path d="M758 232L866 240Q874 300 868 306L762 298Z" fill="#1f9a6a"/><path d="M698 158L862 170L868 306L700 292Z" fill="url(#fgS)" opacity=".5"/></g></g>`;
+ return SV('plage',`<defs><linearGradient id="gP1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5bbd"/><stop offset=".6" stop-color="#3f93dc"/><stop offset="1" stop-color="#9fd3f0"/></linearGradient><linearGradient id="gP2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb4bd"/><stop offset=".25" stop-color="#6fd4cc"/><stop offset="1" stop-color="#c4efe6"/></linearGradient><linearGradient id="fgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".35" stop-color="#000" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+ <rect width="1200" height="800" fill="url(#gP1)"/>${puff(240,420,1.3,'cl')}${puff(980,410,1.5,'cl2')}${puff(640,440,.9,'cl')}${birds(250)}
+ <path d="M0 482L120 470L260 476L420 462L560 472L700 458L860 470L1020 462L1200 474V500H0Z" fill="#3c6a6a"/><path d="M0 490L200 482L420 488L700 480L960 486L1200 482V500H0Z" fill="#2f5a5c"/>
+ <rect y="496" width="1200" height="304" fill="url(#gP2)"/><path d="M0 500H1200" stroke="#e9fbfb" stroke-width="3" opacity=".7"/>${caus}
+ ${shadow}${booms}${hull}${mast}${flag}`);
+};
+/* Rova d'Antananarivo : Manjakamiadana sur sa colline (d'après la photo d'Aina) */
+const decRova=()=>{
+ const r=rnd(31);
+ const tower=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#dcbb7c"/><rect x="${x+w*.6}" y="${y}" width="${w*.4}" height="${h}" fill="#c9a25f"/><rect x="${x-3}" y="${y-8}" width="${w+6}" height="10" fill="#c9a25f"/><path d="M${x-2} ${y-8}Q${x+w/2} ${y-34} ${x+w+2} ${y-8}Z" fill="#8a9aa8"/><circle cx="${x+w/2}" cy="${y-30}" r="3" fill="#8a9aa8"/>${[0,1,2,3].map(k=>`<path d="M${x+w*.3} ${y+18+k*30}v14a${w*.2} ${w*.2} 0 0 1 ${w*.4} 0v-14z" fill="#5a4a3a"/>`).join('')}`;
+ const arc=(x,y)=>`<path d="M${x} ${y+22}v-14a7 7 0 0 1 14 0v14z" fill="#4f4032"/>`;
+ let arcs='';for(let row=0;row<4;row++)for(let k=0;k<7;k++)arcs+=arc(498+k*22,312+row*30);
+ const palace=`<rect x="486" y="296" width="168" height="134" fill="#e2c387"/><rect x="600" y="296" width="54" height="134" fill="#cfa966"/>${arcs}${[0,1,2,3].map(k=>`<path d="M486 ${306+k*30}H654" stroke="#c49b58" stroke-width="2"/>`).join('')}
+  <path d="M478 298L512 236H628L662 298Z" fill="#3e4652"/><path d="M512 236H628L640 258H500Z" fill="#4c5562"/><path d="M570 236V214" stroke="#555" stroke-width="2"/><rect x="571" y="214" width="12" height="8" fill="#fff"/><rect x="577" y="214" width="6" height="4" fill="#e03a3e"/><rect x="577" y="218" width="6" height="4" fill="#1f9a6a"/>
+  ${tower(456,276,34,154)}${tower(650,276,34,154)}`;
+ const church=`<rect x="720" y="330" width="70" height="100" fill="#d6b47a"/><rect x="760" y="330" width="30" height="100" fill="#c29d60"/><path d="M714 330L755 300L796 330Z" fill="#7a6a5a"/><rect x="734" y="262" width="34" height="80" fill="#d6b47a"/><rect x="752" y="262" width="16" height="80" fill="#c29d60"/><path d="M730 262L751 168L772 262Z" fill="#cfa966"/><path d="M751 168L772 262H751Z" fill="#b8904f"/><path d="M751 168V150" stroke="#7a6a5a" stroke-width="3"/><path d="M744 158h14" stroke="#7a6a5a" stroke-width="3"/>${[0,1].map(k=>`<path d="M${744+k*0} ${290}v16a7 7 0 0 1 14 0v-16z" fill="#5a4a3a"/>`).join('')}`;
+ const H=[[0,560],[200,500],[380,450],[480,432],[700,432],[860,450],[1000,480],[1200,520]],hy=x=>interp(H,x);
+ const houses=[];for(let i=0;i<90;i++){const x=r()*1200,top=hy(x),y=top+10+r()*(800-top);if(x>440&&x<800&&y<top+40)continue;houses.push([x,y,26+r()*30,20+r()*20,['#f3e0c4','#ead2ae','#fff4e4','#e9c79a','#f6dcc0'][r()*5|0],['#c0472e','#d4663a','#a83a26','#b8542e'][r()*4|0]])}
+ houses.sort((a,b)=>a[1]-b[1]);
+ const hs=houses.map(([x,y,w,h,c,rf])=>`<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h|0}" fill="${c}"/><path d="M${x-3|0} ${y|0}l${w*.2|0}-${h*.45|0}h${w*.6+6|0}l${w*.2|0} ${h*.45|0}z" fill="${rf}"/><rect x="${x+w*.2|0}" y="${y+h*.35|0}" width="${w*.18|0}" height="${h*.3|0}" fill="#6a5440"/><rect x="${x+w*.6|0}" y="${y+h*.35|0}" width="${w*.18|0}" height="${h*.3|0}" fill="#6a5440"/>`).join('');
+ const trees=Array.from({length:40},()=>{const x=r()*1200,y=hy(x)+20+r()*320;return `<g class="sway" style="animation-delay:-${(r()*4).toFixed(1)}s"><circle cx="${x|0}" cy="${y|0}" r="${14+r()*16|0}" fill="${['#3f7a36','#4f8a3a','#5d9a45','#2f6a2e'][r()*4|0]}"/></g>`}).join('');
+ return SV('rova',`<defs><linearGradient id="gV1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1872d0"/><stop offset="1" stop-color="#7fc0f0"/></linearGradient></defs>
+ <rect width="1200" height="800" fill="url(#gV1)"/>${cloud(200,140,1.6)}${cloud(330,200,1.1,'#fff','cl2')}${cloud(1000,110,1.2,'#fff','cl2')}${birds(190)}
+ <path d="M0 800L${H.map(p=>p.join(' ')).join('L')}L1200 800Z" fill="#6f8f4a"/><path d="M0 800L0 620Q300 560 600 600T1200 600V800Z" fill="#5f8040" opacity=".6"/>
+ <g transform="translate(-44 0)">${church}${palace}<rect x="440" y="428" width="380" height="10" fill="#8a7a5a"/></g>${trees}${hs}`);
+};
 /* ---------- Intro : une journée avec Aye-aye, en 4 étapes (malgache à faire valider) ---------- */
 const INTRO=[
- {decor:decTana,mood:'wave',at:null,
-  mg:'Salama ô! Aye-Aye no anarako. Tonga soa eto amin’ny NDAO! Andao hiara-hianatra bebe kokoa momba an’i Madagasikara!',fr:'Hey, moi c’est Aye-Aye ! Bienvenue sur Ndao!,\nle jeu pour en apprendre plus sur Madagascar !',two:1,cta:'Dia aveo ?'},
- {decor:decBaobab,mood:'joy',at:null,confetti:1,ask:1,cta:'Ndao ary !',
+ {decor:decBaobab,mood:'wave',at:null,
+  mg:'Salama ô! Aye-Aye no anarako. Tonga soa eto amin’ny Ndao!',fr:'Hey, moi c’est Aye-Aye ! Bienvenue sur Ndao !',cta:'Dia aveo ?'},
+ {decor:decPlage,mood:'happy',at:null,
+  mg:'Eto ianao dia sady milalao no mandalina bebe kokoa momba an’i Madagasikara!',fr:'Ici, tu joues tout en apprenant à mieux connaître Madagascar !',cta:'Dia aveo ?'},
+ {decor:decRova,mood:'joy',at:null,confetti:1,ask:1,cta:'Ndao ary !',
   mg:'Fa iza moa ny anaranao?',fr:'Au fait, tu t\'appelles comment ?'}
 ];
 let cur=0,typer=null,typing=null;
