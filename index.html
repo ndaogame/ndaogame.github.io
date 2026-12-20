@@ -2598,7 +2598,7 @@ const drawHouseM=()=>{
   ${at('tsobato',662,850,470,1170,.74)}
   <g transform="translate(206 612) scale(.54)">${marelle()}</g>
   <g class="pl"><g class="obj" data-g="cuisine" role="button" tabindex="0" aria-label="${esc(LBL.cuisine[lang])}"><g><g class="body"><g transform="translate(672 1196) scale(.92)">${fatapera(0,0)}</g></g></g>${tagSvg(672,1098,LBL.cuisine[lang],false)}</g></g>
-  <g transform="translate(94 1292) scale(.86)">${roadSign(0,0)}<g class="obj" data-g="defis" role="button" tabindex="0" aria-label="${esc(LBL.defis[lang])}"><g><g class="body">${coq(-2,-30,1.3)}</g></g>${tagSvg(60,-392,LBL.defis[lang],false)}</g></g>${fComme(196,1300,1.3)}${fComme(560,1300,1.2)}${fComme(748,1244,1.2)}${fComme(380,1262,1)}
+  <g transform="translate(94 1292) scale(.86)">${roadSign(0,0)}<g class="obj" data-g="defis" role="button" tabindex="0" aria-label="${esc(LBL.defis[lang])}"><g><g class="body">${coq(-24,-272,1.2)}</g></g>${tagSvg(60,-392,LBL.defis[lang],false)}</g></g>${fComme(196,1300,1.3)}${fComme(560,1300,1.2)}${fComme(748,1244,1.2)}${fComme(380,1262,1)}
   ${sc([[520,1212,0,40,11,1],[420,1160,3,-80,9,-1],[468,1232,5,-70,13,-1]].map(([x,y,d,di,du,k])=>hen(x,y,d,di,du,k)).join(''),540,1200,1.25)}
  </g><rect class="tshade" x="-3000" y="-3000" width="8000" height="8000" fill="#120804"/><g id="litLayer" transform="translate(50 150)"></g></svg>`;
 };
@@ -2901,7 +2901,7 @@ const drawCarnet=()=>{const st=stLoad(),T=CT[lang],P=stProgress(st),ds=daysSince
  $('carnet-body').innerHTML=`<button class="cclose" id="carnet-x" aria-label="${esc(T.close)}">✕</button>
  <h2 class="chand">${esc(T.title(pname))}</h2>
  <section class="cbox caye"><div class="cayeav">${aye(mood)}</div><div><h3 class="chand">${esc(T.aye)} <span class="chearts">${hearts}</span></h3><p>${esc(T.care[lvl])}</p><p class="cwild">${esc(T.wild)}</p></div></section>
- <section class="cbox"><h3 class="chand">${esc(T.week)} <span class="cmut">${sk?''+esc(T.streak(sk)):''}</span></h3><div class="cweek">${wk}</div></section>
+ 
  <section class="cbox"><h3 class="chand">${esc(T.prog)}</h3><div class="cprog"><div class="cpc"><b>${GP}%</b><small>${lang==='mg'?'lalao rehetra':'tous les jeux'}</small></div><ul class="clist cgl">${gl}</ul></div></section>
  <section class="cbox"><h3 class="chand">${esc(T.stamps)} <span class="cmut">${got.length}/${STAMPS.length}</span></h3>
   <div class="cstamps">${got.map(s=>`<div class="cst ok"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.i}</svg></span><small>${esc(s[lang])}</small></div>`).join('')}${next.map(s=>`<div class="cst"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.i}</svg></span><small>${esc(s[lang])}</small></div>`).join('')}</div></section>`};
@@ -4290,7 +4290,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261221005030';
+const NDAO_BUILD='20261221005328';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
