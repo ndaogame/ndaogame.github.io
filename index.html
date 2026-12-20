@@ -903,6 +903,7 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 .ckt-under{filter:brightness(.97)}
 </style>
 <style id="dmnet">
+.dmn-st{display:block;margin-top:8px;font:500 11px/1.3 Rubik,sans-serif;color:#a08a74;word-break:break-word}
 .dmnet{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(30,15,5,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .dmnet.hidden{display:none}
 .dmn-card{width:100%;max-width:340px;background:#fffdf6;border-radius:22px;padding:18px 18px 16px;box-shadow:0 6px 0 rgba(0,0,0,.15),0 16px 34px rgba(0,0,0,.25);text-align:center;color:#2a1a12}
@@ -3226,10 +3227,11 @@ const DMNT={fr:{wait:'En attente de ton amie…',inv:'Invite une amie',invS:'Env
 const DMN={ch:null,role:null,code:null,sb:null,
  ok:()=>!!(SB_URL&&SB_KEY),
  lib:()=>window.supabase?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)}),
- async open(code,role,onMsg,onReady){await DMN.lib();if(!DMN.sb)DMN.sb=window.supabase.createClient(SB_URL,SB_KEY);DMN.leave(1);DMN.role=role;DMN.code=code;
+ async open(code,role,onMsg,onReady){try{await DMN.lib()}catch(e){DMN.st('LIB_ERROR');throw e}DMN.st('CONNECTING');if(!DMN.sb)DMN.sb=window.supabase.createClient(SB_URL,SB_KEY);DMN.leave(1);DMN.role=role;DMN.code=code;
   const ch=DMN.sb.channel('ndao-'+(DMN.game||'domy')+'-'+code,{config:{broadcast:{self:false},presence:{key:role}}});DMN.ch=ch;
   ch.on('broadcast',{event:'m'},({payload})=>onMsg(payload)).on('presence',{event:'leave'},({key})=>{if(key===role)return;if(DMN.game==='teboka'){if(TB&&TB.online&&TB.online!=='gone'&&!TB.wait)tbNetLeft()}else if(DM&&DM.online&&DM.online!=='gone'&&!DM.wait)dmNetLeft()})
-   .subscribe(st=>{if(st==='SUBSCRIBED'){try{ch.track({n:pname})}catch(e){}onReady&&onReady()}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){toast(DMNT[lang].err)}})},
+   .subscribe((st,err)=>{DMN.st(st,err);if(st==='SUBSCRIBED'){try{ch.track({n:pname})}catch(e){}onReady&&onReady()}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){toast(DMNT[lang].err)}})},
+ st(st,err){const o=document.querySelector('#dm-net .dmn-card');if(!o)return;let e=o.querySelector('.dmn-st');if(!e){e=document.createElement('small');e.className='dmn-st';o.appendChild(e)}e.textContent=(st==='SUBSCRIBED'?'● ':'○ ')+st+(err?' · '+(err.message||err):'')},
  send(p){try{DMN.ch&&DMN.ch.send({type:'broadcast',event:'m',payload:p})}catch(e){}},
  leave(quiet){if(DMN.ch){if(!quiet)DMN.send({a:'bye'});const c=DMN.ch;DMN.ch=null;try{DMN.sb.removeChannel(c)}catch(e){}}}};
 const dmLink=()=>{const base=/netlify\.app$/.test(location.hostname)?location.origin+location.pathname:'https://ndao.netlify.app/';return `${base}?${DMN.game||'domy'}=${DMN.code}&n=${encodeURIComponent(pname||'')}`};
