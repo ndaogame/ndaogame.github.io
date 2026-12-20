@@ -2338,8 +2338,8 @@ const OBJ=[
    <ellipse cx="324" cy="136" rx="22" ry="29" fill="none" stroke="#8a6a3a" stroke-width="1.5"/><ellipse cx="382" cy="136" rx="22" ry="29" fill="none" stroke="#8a6a3a" stroke-width="1.5"/></g>
   ${box('pD',282,198,74,56,'ankizy.jpg','faded',1.6,'#2e1a0e',0)}
   ${box('pN',366,192,50,66,'neny.jpg','faded',-1.4,'#5a3a22',1)}
-  <path d="M424 300h62" stroke="#5a3420" stroke-width="7"/><path d="M430 303l6 11M480 303l-6 11" stroke="#4a2a18" stroke-width="3.5"/>
-  ${box('pZ',434,246,36,52,'zanaka.jpg','bw',-5,'#d9b36a',0)}`}},
+  <path d="M416 300h62" stroke="#5a3420" stroke-width="7"/><path d="M422 303l6 11M472 303l-6 11" stroke="#4a2a18" stroke-width="3.5"/>
+  ${box('pZ',426,246,36,52,'zanaka.jpg','bw',-5,'#d9b36a',0)}`}},
  {g:'carte',tx:605,ty:170,d:()=>{const k=13.6,g=geo(561,109,k),P=COAST.map(g),pin=([lo,la])=>g([lo,la]);const tn=pin([47.52,-18.91]),mo=pin([44.28,-20.28]),di=pin([49.29,-12.28]),to=pin([49.4,-18.15]),tu=pin([43.67,-23.35]),mj=pin([46.32,-15.72]);
   return frame(512,78,186,250,`<rect x="524" y="90" width="162" height="226" fill="url(#seaG)"/><path d="${smooth(P)}" fill="#9fd06a" stroke="#fff7ea" stroke-width="3"/><path d="${smooth(P)}" fill="url(#landG)" opacity=".6"/>
   <path d="M${tn[0]-4} ${tn[1]+8}l4-10 4 10z" fill="#b86a4a"/><rect x="${tn[0]-5}" y="${tn[1]-6}" width="10" height="8" fill="#b86a4a"/><path d="M${tn[0]-6} ${tn[1]-6}l6-5 6 5z" fill="#3b4a6b"/>
@@ -4105,7 +4105,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261221001029';
+const NDAO_BUILD='20261221001152';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
