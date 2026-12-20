@@ -1028,6 +1028,16 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 #cuisine #ck-stage.ck-arrive{animation:ckarrive .6s cubic-bezier(.2,.7,.3,1)}
 @keyframes ckarrive{0%{opacity:0;transform:scale(1.08);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
 </style>
+<style id="ckgarg">
+.ckg .dmi-t{top:7%!important}
+.ckg .dmi-bg{animation:ckgin 3.3s cubic-bezier(.2,.6,.3,1) both!important;transform-origin:50% 52%}
+@keyframes ckgin{0%{transform:scale(1.18);filter:blur(2px)}100%{transform:scale(1.02)}}
+.ckg.out .dmi-bg{animation:none!important;transform:scale(1.7);filter:blur(3px);transition:transform .45s ease-in,filter .45s}
+.ckg .gg-steam path{animation:ggst 1.8s ease-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes ggst{0%{opacity:0;transform:translateY(6px) scaleY(.6)}30%{opacity:.75}100%{opacity:0;transform:translateY(-26px) scaleY(1.1)}}
+.ckg .gg-fire{animation:ggf .35s ease-in-out infinite alternate}@keyframes ggf{to{fill:#f6a03a}}
+.ckg .gg-glow{animation:ggg 2s ease-in-out infinite}@keyframes ggg{50%{opacity:.32}}
+</style>
 </head>
 <body>
 
@@ -4348,7 +4358,73 @@ const ckFit=()=>{const w=document.querySelector('#ck-end .ckintro2'),f=w&&w.quer
 const ckIntro=(flip)=>{CKV='intro';requestAnimationFrame(ckTop);const _s=flip?ckSnap():null;const T=CKT[lang],R=CKR[0],st=ckBestSt();$('cuisine').classList.add('ckm-on');
  const nm=CKNM;
  $('ck-end').innerHTML=`<div class="ckintro2"><div class="cki-fit"><div class="ckleft ckb-page"><div class="ckp-in">${ckMenuPage()}</div></div><button class="cki-back" id="ck-menu">‹ ${esc(T.back)}</button><div class="ckpaper"><i class="ckwashi"></i><h3>${esc(R.n)}</h3><div class="ckp-hero"><p>${esc(R.sh[lang]||R.sh.fr)}</p><div class="ckp-art"><span class="cki-st ckp-arc">${ckStars(st)}</span><img src="henomby.webp" alt="${esc(R.n)}"></div></div><div class="ckp-meta2"><span>${CKI.clk}<b>${esc(R.dur[lang]||R.dur.fr)}</b></span><span><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 14c2.2 0 3.7 1.3 4.2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>${esc(lang==='mg'?'Olona 4':'4 pers.')}</b></span><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.6" fill="currentColor"/><circle cx="4.5" cy="12" r="1.6" fill="currentColor"/><circle cx="4.5" cy="18" r="1.6" fill="currentColor"/></svg><b>${esc(T.steps12)}</b></span></div><div class="ckp-ing"><b>${esc(T.ing)}</b><div class="ckp-g">${CKING.map(([k,q])=>`<div class="ckp-i"><svg viewBox="-24 -24 48 48">${ckIngIco[k]()}</svg><small>${esc(nm[k][lang]||nm[k].fr)}</small>${q?`<em>${esc(typeof q==='string'?q:(q[lang]||q.fr))}</em>`:''}</div>`).join('')}</div></div></div><button class="dmb go ckp-go" id="ck-go">${esc(T.go)}</button></div></div>`;$('ck-end').classList.remove('hidden');ckFit();if(_s)ckTurn(_s,1)};
-const ckOpen=()=>{const o=document.querySelector('.obj[data-g=cuisine]');const go=()=>{show('cuisine');$('ck-home').innerHTML=HOUSE_I;$('ck-title').textContent=CKT[lang].title;try{qflags()}catch(e){}$('ck-stage').innerHTML=`<svg id="ck-svg" viewBox="0 96 400 566" preserveAspectRatio="xMidYMid meet">${ckDefs}${ckBg()}</svg>`;$('ck-tip').innerHTML='';ckFace('happy');ckCover()};
+/* ---------- Transition vers la cuisine : une gargotte de Tana ---------- */
+const AYE_COOK=()=>ayeAt('wave',178,318,124,
+ `<path d="M72 150h56v14q14 8 18 32q-46 18-92 0q4-24 18-32z" fill="#fbfaf5" stroke="#d8d2c4" stroke-width="2"/><path d="M60 192q40 14 80 0" stroke="#d9412b" stroke-width="5" fill="none"/><path d="M64 184q36 12 72 0" stroke="#f2c230" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/><path d="M76 152q-8-10-4-22M124 152q8-10 4-22" stroke="#fbfaf5" stroke-width="5" fill="none"/>`,
+ `<g transform="translate(150 96) rotate(24)"><rect x="-3" y="-4" width="6" height="58" rx="3" fill="#8a5a32"/><ellipse cx="0" cy="58" rx="13" ry="8" fill="#b8bec4" stroke="#7f878d" stroke-width="2"/></g>`,true);
+const decGargotte=()=>{
+ const tin=(x,y,w,h,c1,c2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c1}"/>${Array.from({length:Math.ceil(w/12)},(_,i)=>`<rect x="${x+i*12}" y="${y}" width="6" height="${h}" fill="${c2}" opacity=".55"/>`).join('')}`;
+ const mofo=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="4" rx="11" ry="4" fill="#000" opacity=".12"/><ellipse cx="0" cy="0" rx="11" ry="6.5" fill="#d99a4e"/><ellipse cx="-2" cy="-2" rx="6" ry="3" fill="#f0c27a" opacity=".8"/></g>`;
+ const sambo=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-10 6L0-9L10 6Z" fill="#e3a54e" stroke="#b97a2e" stroke-width="1.5" stroke-linejoin="round"/><path d="M-5 2L0-5L5 2" fill="none" stroke="#f6d28e" stroke-width="1.4"/></g>`;
+ const koba=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#7a4a26"/><rect x="-9" y="-6" width="18" height="4" rx="2" fill="#a8703e"/><circle cx="-3" cy="2" r="1.4" fill="#e8c890"/><circle cx="4" cy="1" r="1.2" fill="#e8c890"/></g>`;
+ const stool=(x)=>`<g transform="translate(${x} 652)"><ellipse cx="0" cy="62" rx="26" ry="6" fill="#000" opacity=".15"/><rect x="-22" y="0" width="44" height="10" rx="4" fill="#b56a3a"/><rect x="-22" y="0" width="44" height="4" rx="3" fill="#d08850"/><path d="M-17 10L-21 62M17 10L21 62M-12 10L-10 62M12 10L10 62" stroke="#8a4e28" stroke-width="5" stroke-linecap="round"/><path d="M-19 38H19" stroke="#8a4e28" stroke-width="4"/></g>`;
+ return `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+ <defs><linearGradient id="ggSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f0"/><stop offset="1" stop-color="#f6e3c4"/></linearGradient>
+ <linearGradient id="ggWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6fb0"/><stop offset=".5" stop-color="#3b82c4"/><stop offset="1" stop-color="#2a63a0"/></linearGradient>
+ <linearGradient id="ggIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a12"/><stop offset="1" stop-color="#4a3020"/></linearGradient>
+ <radialGradient id="ggLamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="800" fill="url(#ggSky)"/>
+ <path d="M0 250Q60 205 120 228T250 214T400 232V330H0Z" fill="#9db58a" opacity=".7"/>
+ ${[[18,214,30,22,'#e6c9a6','#b8452e'],[60,206,24,20,'#f2dcc0','#a8402a'],[300,208,30,24,'#ead2b2','#b8452e'],[346,216,26,20,'#f2dcc0','#9a3a26']].map(([x,y,w,h,c,r])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-3} ${y}L${x+w/2} ${y-10}L${x+w+3} ${y}Z" fill="${r}"/>`).join('')}
+ <rect x="0" y="600" width="400" height="200" fill="#c9a77e"/><rect x="0" y="600" width="400" height="10" fill="#b18c62"/>
+ ${[40,130,250,330].map(x=>`<ellipse cx="${x}" cy="${700+(x%3)*20}" rx="${14+x%9}" ry="3" fill="#a8845a" opacity=".5"/>`).join('')}
+ <!-- la gargotte -->
+ <rect x="28" y="268" width="344" height="340" fill="url(#ggWall)"/>
+ ${[60,100,140,180,220,260,300,340].map(x=>`<path d="M${x} 268V608" stroke="#255a92" stroke-width="2" opacity=".6"/>`).join('')}
+ <path d="M28 268H372" stroke="#1e4f84" stroke-width="3"/>
+ <!-- toit de tôle -->
+ <path d="M8 236L392 236L380 272L20 272Z" fill="#9aa7b0"/>${tin(14,240,372,30,'#8f9ca6','#c3ccd2')}<path d="M8 236H392" stroke="#6f7b84" stroke-width="3"/>
+ <path d="M60 236L100 196H300L340 236Z" fill="#7d8a94"/>${[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(i=>`<path d="M${100+i*10} 196L${60+i*14} 236" stroke="#a9b4bc" stroke-width="3" opacity=".6"/>`).join('')}
+ <!-- enseigne -->
+ <rect x="40" y="276" width="320" height="40" rx="4" fill="#1f5a9a" stroke="#163f6e" stroke-width="3"/>
+ <text x="200" y="305" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="25" letter-spacing="2" fill="#f6c93c" stroke="#7a5a10" stroke-width=".8">GARGOTTE NDAO</text>
+ <g transform="translate(62 296)"><ellipse rx="9" ry="5" fill="#f6c93c"/><path d="M-9 0Q0 9 9 0" fill="#e0a82a"/></g><g transform="translate(338 296)"><ellipse rx="9" ry="5" fill="#f6c93c"/><path d="M-9 0Q0 9 9 0" fill="#e0a82a"/></g>
+ <!-- ouverture et intérieur -->
+ <rect x="46" y="326" width="308" height="168" fill="url(#ggIn)"/>
+ <rect x="46" y="326" width="308" height="168" fill="url(#ggLamp)"/>
+ <path d="M200 326v14" stroke="#1a1008" stroke-width="2"/><circle cx="200" cy="344" r="6" fill="#ffe7a8"/><circle cx="200" cy="344" r="16" fill="#ffe7a8" opacity=".18" class="gg-glow"/>
+ <g opacity=".55"><rect x="266" y="350" width="60" height="6" fill="#6a4a30"/><rect x="272" y="336" width="12" height="14" rx="2" fill="#c3ccd2"/><rect x="290" y="340" width="10" height="10" rx="5" fill="#d9412b"/><rect x="306" y="334" width="12" height="16" rx="2" fill="#f2c230"/></g>
+ <path d="M112 326q6 18 -2 30" stroke="#e9eef2" stroke-width="2" fill="none" opacity=".7"/><path d="M104 352q6-2 12 0l-2 12h-8z" fill="#f4f7f9" opacity=".75"/>
+ ${AYE_COOK()}
+ <!-- vitrine -->
+ <g transform="translate(58 360)"><rect x="0" y="0" width="128" height="130" rx="4" fill="#dfe9ee" opacity=".35" stroke="#f4f7f9" stroke-width="4"/>
+  <rect x="0" y="0" width="128" height="130" rx="4" fill="none" stroke="#c9d3d8" stroke-width="2"/>
+  <path d="M4 62H124M4 104H124" stroke="#f4f7f9" stroke-width="3"/>
+  ${[18,40,62,84,106].map((x,i)=>mofo(x,52-(i%2)*3)).join('')}${[24,46,68,90,110].map(x=>sambo(x,94)).join('')}${[20,44,68,92].map(x=>koba(x,122)).join('')}
+  <path d="M10 6L30 40M86 4L104 30" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/></g>
+ <!-- comptoir carrelé -->
+ <rect x="36" y="490" width="328" height="16" fill="#f3f1ea"/>${Array.from({length:14},(_,i)=>`<rect x="${38+i*23.4}" y="491" width="21" height="14" fill="none" stroke="#c9c2b4" stroke-width="1"/><circle cx="${48.5+i*23.4}" cy="498" r="3" fill="none" stroke="#d58a6a" stroke-width="1"/>`).join('')}
+ <rect x="36" y="506" width="328" height="100" fill="#2a63a0"/>${[60,110,160,210,260,310].map(x=>`<path d="M${x} 506V606" stroke="#1e4f84" stroke-width="2"/>`).join('')}
+ <rect x="36" y="506" width="328" height="6" fill="#1e4f84"/>
+ <!-- bol et tasse sur le comptoir -->
+ <g transform="translate(250 488)"><ellipse cx="0" cy="0" rx="26" ry="6" fill="#c3ccd2"/><path d="M-26 0Q-24 14 0 15Q24 14 26 0Z" fill="#aeb8bf"/></g>
+ <g transform="translate(296 482)"><rect x="-7" y="-10" width="14" height="14" rx="2" fill="#fbfaf5" stroke="#d8d2c4"/><path d="M7-6q6 0 6 4t-6 4" fill="none" stroke="#d8d2c4" stroke-width="2"/></g>
+ <!-- ardoise -->
+ <g transform="translate(318 380) rotate(4)"><rect x="-26" y="-34" width="52" height="68" rx="3" fill="#2e3a2e" stroke="#8a5a32" stroke-width="4"/>
+  <text x="0" y="-14" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="15" fill="#f4f0e6">Mofo gasy</text><text x="0" y="4" text-anchor="middle" font-family="Caveat,cursive" font-size="13" fill="#f4f0e6">Sambos</text><text x="0" y="22" text-anchor="middle" font-family="Caveat,cursive" font-size="13" fill="#f6c93c">Kafe</text></g>
+ <!-- fatapera et marmite dehors -->
+ <g transform="translate(338 560)"><ellipse cx="0" cy="96" rx="40" ry="8" fill="#000" opacity=".18"/><path d="M-26 20L-30 94M26 20L30 94" stroke="#3a3030" stroke-width="5"/><rect x="-30" y="10" width="60" height="22" rx="3" fill="#4a3e3a"/><rect x="-24" y="16" width="48" height="12" fill="#e0602a" class="gg-fire"/>
+  <path d="M-30 4Q0 -6 30 4L26 14H-26Z" fill="#9aa2a8"/><ellipse cx="0" cy="-4" rx="30" ry="8" fill="#c3c8cc" stroke="#8a9196" stroke-width="2"/><ellipse cx="0" cy="-8" rx="10" ry="3" fill="#8a9196"/>
+  <g class="gg-steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M-8 -14q-8-14 0-26t0-26"/><path d="M10 -14q-8-14 0-26t0-26" style="animation-delay:.6s"/></g></g>
+ <!-- tabourets -->
+ ${[90,160,230].map(stool).join('')}
+ <!-- poule de la rue -->
+ <g transform="translate(40 690) scale(.9)"><ellipse cx="0" cy="0" rx="16" ry="12" fill="#a8582a"/><circle cx="13" cy="-10" r="7" fill="#a8582a"/><path d="M18-11l7 2-7 2z" fill="#f2c230"/><path d="M11-17q2-5 5-2" fill="#d9412b"/><path d="M-4 12v8M4 12v8" stroke="#f2c230" stroke-width="2"/></g>
+</svg>`};
+const ckDeal=cb=>{const T=CKT[lang];const d=document.createElement('div');d.className='dmintro ckg';
+ d.innerHTML=`<div class="dmi-bg">${decGargotte()}</div><div class="dmi-t">${esc(T.title)}</div>`;$('cuisine').appendChild(d);
+ let done=0;const fin=()=>{if(done)return;done=1;d.classList.add('out');cb&&cb();setTimeout(()=>d.remove(),450)};setTimeout(fin,3300);d.addEventListener('click',fin)};
+const ckOpen=()=>{const o=document.querySelector('.obj[data-g=cuisine]');const go=()=>{show('cuisine');$('ck-home').innerHTML=HOUSE_I;$('ck-title').textContent=CKT[lang].title;try{qflags()}catch(e){}$('ck-stage').innerHTML=`<svg id="ck-svg" viewBox="0 96 400 566" preserveAspectRatio="xMidYMid meet">${ckDefs}${ckBg()}</svg>`;$('ck-tip').innerHTML='';ckFace('happy');ckDeal(()=>ckCover())};
  const h=$('home');if(o){const r=o.getBoundingClientRect();h.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;h.classList.add('fmzoom');setTimeout(()=>{h.classList.remove('fmzoom');h.style.transformOrigin='';go()},520);return}go()};
 $('qflags11').addEventListener('click',e=>{const f=e.target.closest('[data-l]');if(f&&f.dataset.l!==lang){lang=f.dataset.l;try{localStorage.setItem('ndao-lang',lang)}catch(x){}qflags();renderText()}});
 const ckLang=()=>{try{qflags();$('ck-title').textContent=CKT[lang].title;if(CKV==='cover')ckCover(1);else if(CKV==='menu')ckMenu();else if(CKV==='intro')ckIntro();else if(CKV==='game'&&CK&&!CK.over&&CK.i<CKN)ckCard(CK.i)}catch(e){}};
