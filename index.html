@@ -1050,6 +1050,9 @@ html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
 <style id="flagw">.flagw{transform-box:fill-box;transform-origin:0 50%;animation:flagw 2.4s ease-in-out infinite}@keyframes flagw{0%,100%{transform:skewY(-3deg) scaleX(1)}50%{transform:skewY(4deg) scaleX(.93)}}@media (prefers-reduced-motion:reduce){.flagw{animation:none}}</style>
 <style id="introv9">.decor .cart{animation:cartgo 46s linear infinite}@keyframes cartgo{from{transform:translateX(-200px)}to{transform:translateX(1400px)}}.decor .dust{animation:dustf 6s ease-in-out infinite}@keyframes dustf{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(18px,-16px);opacity:.8}}.decor .bob{transform-box:view-box;transform-origin:640px 640px;animation:bob 4.5s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(3px) rotate(.5deg)}}.decor .tw{animation:tw2 2s ease-in-out infinite}@keyframes tw2{0%,100%{opacity:0}50%{opacity:.95}}.decor .petal{animation:petal 8s linear infinite}@keyframes petal{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(90px,240px) rotate(540deg);opacity:0}}@media (prefers-reduced-motion:reduce){.decor .cart,.decor .dust,.decor .bob,.decor .tw,.decor .petal{animation:none}}</style>
 <style id="perch">#intro .slide.perch{align-items:flex-start}#intro .slide.perch .bw{position:relative;width:min(330px,calc(100% - 40px));max-width:none}#intro .slide.perch .bubble{font-size:16px;padding:11px 15px;border-radius:20px}#intro .slide.perch .bubble input{font-size:22px;padding:6px 10px}#intro .slide.perch.aright .bcta{right:auto;left:0}#intro .slide.perch .bcta{position:absolute;top:calc(100% + 12px);right:0}#intro .slide.perch .bubble::after{top:auto;bottom:-15px;left:var(--tx,30%);transform:translateX(-50%);border-width:16px 12px 0 12px;border-style:solid;border-color:#fff transparent transparent transparent}</style>
+<style id="pillsm">.lang{padding:3px!important}.lang button{min-height:30px!important;min-width:33px!important;padding:5px 7px!important}.lang button svg{width:19px!important;height:13px!important}.lang .sndb{width:27px!important;height:27px!important}
+#home #replay{padding:0 13px!important;font-size:14px!important}
+#fh-home,#dm-home,#tb-home,#fm-home,.ck-home,#ct-home,#iz-home{width:46px!important;height:46px!important}#fh-home svg,#dm-home svg,#tb-home svg,#fm-home svg,.ck-home svg,#ct-home svg,#iz-home svg{width:23px!important;height:23px!important}</style>
 </head>
 <body>
 
@@ -2142,6 +2145,7 @@ const house=go=>{
   <rect y="${H*.14}" width="${W}" height="26" fill="url(#hsh)"/>
   <rect width="${W}" height="${H*.14+2}" fill="url(#hroof)"/>
   ${Array.from({length:Math.ceil(W*H*.14/90)},()=>{const x=r()*W,y=r()*H*.14,l=8+r()*16,a=(r()-.5)*.5;return `<path d="M${x|0} ${y|0}l${(Math.sin(a)*l).toFixed(1)} ${(Math.cos(a)*l).toFixed(1)}" stroke="${r()<.5?'#e8c27c':'#9c6a34'}" stroke-width="${(1+r()*1.6).toFixed(1)}" opacity="${(.35+r()*.5).toFixed(2)}" stroke-linecap="round"/>`}).join('')}
+  <defs><linearGradient id="hsky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1650b4"/><stop offset="1" stop-color="#5a9be0"/></linearGradient></defs><path d="M0 0H${W}V${(H*.05).toFixed(0)}${Array.from({length:Math.ceil(W/24)+1},(_,k)=>`Q${(W-k*24-12).toFixed(0)} ${(H*.05+(k%2?7:-3)).toFixed(0)} ${(W-k*24-24).toFixed(0)} ${(H*.05+2).toFixed(0)}`).join('')}V0Z" fill="url(#hsky2)"/>
   ${Array.from({length:Math.ceil(W/5)+2},(_,k)=>{const x=k*5-4+r()*3,L=10+r()*18+(k%7===0?10:0),a=(r()-.5)*.45;return `<path d="M${x.toFixed(1)} ${H*.14-6}l${(Math.sin(a)*L).toFixed(1)} ${(Math.cos(a)*L).toFixed(1)}" stroke="${['#d9a965','#c38f50','#e6bd78','#a8743c'][k%4]}" stroke-width="${(2+r()*2).toFixed(1)}" stroke-linecap="round"/>`}).join('')}
   <rect y="${gy}" width="${W}" height="${H-gy}" fill="#9a4a30"/><rect y="${gy}" width="${W}" height="8" fill="#7a3a24"/>
   <g transform="translate(${dx+dw+26} ${dy+20})"><path d="M0 0v14" stroke="#3b2a20" stroke-width="3"/><rect x="-9" y="14" width="18" height="24" rx="4" fill="#ffd66e" stroke="#3b2a20" stroke-width="3"/><circle class="glow" cx="0" cy="26" r="22" fill="#ffd66e" opacity=".4"/></g>
@@ -4105,7 +4109,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261221001743';
+const NDAO_BUILD='20261221002052';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
