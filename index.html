@@ -1135,7 +1135,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .house .lf{transform-origin:0 50%}.house .lf::after{right:12px}.house .rt{transform-origin:100% 50%}.house .rt::after{left:12px}
 .house.open .lf{transform:rotateY(-108deg)}.house.open .rt{transform:rotateY(108deg)}
 .house .hay{position:absolute;z-index:2;transition:left .5s ease-in-out,transform .5s ease-in,opacity .5s ease-in}
-.house.zoom{transition:transform .75s cubic-bezier(.6,0,.85,.3),opacity .3s ease .7s;transform:scale(12);opacity:0}
+.house.zoom{transition:transform .75s cubic-bezier(.6,0,.85,.3),opacity .4s ease .3s;transform:scale(12);opacity:0}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-10px;width:10px;height:14px;border-radius:3px;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -2086,13 +2086,13 @@ const house=go=>{
   hay.style.transform=`translate(${W/2-hx}px,${H/2-hy}px) scale(${S2.toFixed(2)})`;void hay.offsetWidth;
   hay.style.willChange='transform';hay.style.transition='transform .55s cubic-bezier(.2,.7,.3,1)';hay.style.transform='';
   T(()=>{hay.style.transition='';hay.style.willChange='';hay.innerHTML=aye('wave')},600);}
- const finish=()=>{if(!Hs.isConnected)return;houseT.forEach(clearTimeout);houseT=[];Hs.remove();renderText();setTimeout(tourStart,250)};
+ const finish=()=>{if(!Hs.isConnected)return;houseT.forEach(clearTimeout);houseT=[];Hs.remove();setTimeout(tourStart,250)};
  Hs.addEventListener('click',finish);
  T(()=>{hay.style.left=(cx-150)+'px';hay.innerHTML=aye('point')},450);
  T(()=>{Hs.classList.add('open');},750);
  T(()=>{hay.innerHTML=aye('joy');hay.style.left=(cx-65)+'px';hay.style.transform='translateY(-30px) scale(.5)';hay.style.opacity='0'},1250);
  T(()=>{Hs.classList.add('zoom');},1550);
- T(finish,2550);
+ T(finish,2300);
 };
 /* Aye-aye salue le joueur par son pseudo dans une petite bulle, puis on part vers le menu */
 const saveName=()=>{
