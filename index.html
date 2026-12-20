@@ -793,6 +793,17 @@ body.duskbg .qbg::after{background:radial-gradient(130% 100% at 50% 40%,transpar
 #cuisine .ckintro2 .ckp-go{position:-webkit-sticky!important;position:sticky!important;left:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:none!important;flex:none;margin:20px auto 16px!important;display:block}
 #cuisine .ckintro2 .ckp-go:active{transform:translateY(4px)!important}
 </style>
+<script>if(/netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nfb')</script>
+<style id="nfbfix">
+html.nfb{--nfb:58px}
+html.nfb #intro .ibar{bottom:var(--nfb)}
+html.nfb .tskip{bottom:calc(14px + var(--nfb) + env(safe-area-inset-bottom))!important}
+html.nfb #domy,html.nfb #teboka,html.nfb #famille,html.nfb #carte,html.nfb #iza{padding-bottom:calc(var(--nfb) + 10px)!important}
+html.nfb #cuisine .ck-tip{padding-bottom:calc(var(--nfb) + 6px)!important}
+html.nfb #cuisine .ckintro2 .ckp-go{bottom:calc(var(--nfb) + 6px)!important}
+html.nfb #home.tall .scene svg.hm{max-height:calc(100svh - 76px - var(--nfb))!important}
+html.nfb .ftoast{bottom:calc(28px + var(--nfb))}
+</style>
 </head>
 <body>
 
