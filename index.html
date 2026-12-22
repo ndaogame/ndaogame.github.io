@@ -3452,13 +3452,14 @@ addEventListener('pagehide',()=>{if((DM&&DM.online&&DM.online!=='gone')||(TB&&TB
 const dmDraw=()=>{dmDraw0();if(DM&&DM.online)dmNetDraw()};
 window.__dmn={DMN,dmHost,dmGuest,dmPlayMe,dmMeDraw,dmSides,get DM(){return DM}};
 /* ---------- Teboka : jeu de points (emprisonner les points de l'autre) ---------- */
-const TBT={mg:{title:'Teboka',rules:['Mifandimby isika : apetraho ny teboka iray eo amin\'ny fihaonan\'ny tsipika.','Fehezo amin\'ny teboka anao ny teboka an\'i Aye-aye mba hamonjana azy ! Izay mahatratra 3 voafonja voalohany no mandresy.'],
+const TBT={mg:{title:'Teboka',goalq:'Voafonja firy no handresy?',rules:['Mifandimby isika : apetraho ny teboka iray eo amin\'ny fihaonan\'ny tsipika.','Fehezo amin\'ny teboka anao ny teboka an\'i Aye-aye mba hamonjana azy ! Izay mahatratra 3 voafonja voalohany no mandresy.'],
   you:'Anjaranao ! Apetraho ny teboka',aye:'Mieritreritra i Aye-aye…',got:'Voafonja !',ayeGot:['Voafonjako ianao !','Hehe, voafonja !','Ahy ity !'],ayeLine:['Ity ary…','Hmm…','Tandremo !'],
-  lvd:['Takelaka 10×10','Takelaka 13×13','15×15, mahay i Aye-aye !'],win:'Nandresy ianao !',lose:'Nandresy i Aye-aye !',draw:'Mitovy isa !',pts:(a,b)=>`${pname||'Ianao'} ${a} – ${b} ${TB&&TB.online?TB.opp:'Aye-aye'}`,me:'Ianao'},
- fr:{title:'Teboka',rules:['Chacun son tour : pose un point sur un croisement du cahier.','Entoure les points d\'Aye-aye avec les tiens pour les emprisonner ! Le premier à 3 prisonniers gagne.'],
+  lvd:['Teboka 10 ny sakany','Teboka 13 ny sakany','Teboka 16 ny sakany, mahay i Aye-aye !'],win:'Nandresy ianao !',lose:'Nandresy i Aye-aye !',draw:'Mitovy isa !',pts:(a,b)=>`${pname||'Ianao'} ${a} – ${b} ${TB&&TB.online?TB.opp:'Aye-aye'}`,me:'Ianao'},
+ fr:{title:'Teboka',goalq:'Combien de prisonniers pour gagner ?',rules:['Chacun son tour : pose un point sur un croisement du cahier.','Entoure les points d\'Aye-aye avec les tiens pour les emprisonner ! Le premier à 3 prisonniers gagne.'],
   you:'À toi ! Pose un point',aye:'Aye-aye réfléchit…',got:'Emprisonné !',ayeGot:['Prisonnier !','Hé hé, attrapé !','Il est à moi !'],ayeLine:['Voilà…','Hmm…','Attention !'],
-  lvd:['Quadrillage 10×10','Quadrillage 13×13','15×15, Aye-aye rusé !'],win:'Tu as gagné !',lose:'Aye-aye a gagné !',draw:'Égalité !',pts:(a,b)=>`${pname||'Toi'} ${a} – ${b} ${TB&&TB.online?TB.opp:'Aye-aye'}`,me:'Toi'}};
-const TBGOAL=3;
+  lvd:['10 points de large','13 points de large','16 points de large, Aye-aye rusé !'],win:'Tu as gagné !',lose:'Aye-aye a gagné !',draw:'Égalité !',pts:(a,b)=>`${pname||'Toi'} ${a} – ${b} ${TB&&TB.online?TB.opp:'Aye-aye'}`,me:'Toi'}};
+let TBGOAL=3,TBGOALN=(()=>{try{return +localStorage.getItem('ndao-tbgoal')||3}catch(e){return 3}})();const TBGOALS=[3,5,7,10],TBCOLS=[10,13,16];
+const tbRows=N=>{let w=0,h=0;const bd=$('tb-board');if(bd&&bd.clientWidth>50&&bd.clientHeight>50){w=bd.clientWidth;h=bd.clientHeight}else{w=innerWidth-28;h=innerHeight-260}if(!(innerHeight>innerWidth))return N;const a=(h*.95)/(w*.9);return Math.max(N,Math.min(N*2,Math.round((N-1)*a)+1))};
 let TB=null,TBLV=(()=>{try{return +(localStorage.getItem('ndao-tblv')??1)}catch(e){return 1}})();
 const decSchool=()=>{const G=[];for(let r=0;r<5;r++)for(let c=0;c<7;c++)G.push([95+c*35,190+r*30]);
  const own={'1,2':'b','1,4':'r','2,3':'r','0,3':'b','2,1':'b','2,5':'b','3,3':'b','1,3':'r'};
@@ -3483,31 +3484,31 @@ const tbDeal=()=>{const d=document.createElement('div');d.className='tbintro';d.
 const tbOpen=()=>{const o=document.querySelector('.obj[data-g=points]');if(o&&!TB_INTRO_BUSY){TB_INTRO_BUSY=1;const r=o.getBoundingClientRect(),h=$('home');h.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;h.classList.add('fmzoom');setTimeout(()=>{h.classList.remove('fmzoom');h.style.transformOrigin='';show('teboka');tbDeal()},520);return}tbOpen2()};
 const tbOpen2=()=>{TB={N:7,intro:1,over:false,sc:[0,0,0],ayeMsg:'',last:null};tbGrid(7);let seen=0;try{seen=localStorage.getItem('ndao-tbrules2')}catch(e){}TB.rstep=0;
  show('teboka');$('tb-home').innerHTML=HOUSE_I;try{qflags()}catch(e){}if(seen)return tbNew();tbDraw()};
-const tbGrid=N=>{TB.N=N;TB.g=[...Array(N)].map(()=>Array(N).fill(0));TB.cap=[...Array(N)].map(()=>Array(N).fill(0));TB.ter=[...Array(N)].map(()=>Array(N).fill(0));TB.regs=[];TB.sc=[0,0,0]};
-const tbNew=lv=>{if(lv!=null){TBLV=lv;try{localStorage.setItem('ndao-tblv',lv)}catch(e){}}tbGrid([10,13,15][TBLV]);TB.intro=0;TB.over=false;TB.last=null;TB.ayeMsg='';TB.turn='me';TB.flash=0;tbDraw()};
+const tbGrid=(N,H)=>{H=H||N;TB.N=N;TB.H=H;TB.g=[...Array(H)].map(()=>Array(N).fill(0));TB.cap=[...Array(H)].map(()=>Array(N).fill(0));TB.ter=[...Array(H)].map(()=>Array(N).fill(0));TB.regs=[];TB.sc=[0,0,0]};
+const tbNew=lv=>{if(lv!=null){TBLV=lv;try{localStorage.setItem('ndao-tblv',lv)}catch(e){}}TBGOAL=TBGOALN;{const n=TBCOLS[TBLV]||13;tbGrid(n,tbRows(n))}TB.intro=0;TB.over=false;TB.last=null;TB.ayeMsg='';TB.turn='me';TB.flash=0;tbDraw()};
 const tbClone=()=>({g:TB.g.map(r=>r.slice()),cap:TB.cap.map(r=>r.slice()),ter:TB.ter.map(r=>r.slice()),sc:TB.sc.slice(),regs:TB.regs.slice()});
 const tbRestore=k=>{TB.g=k.g;TB.cap=k.cap;TB.ter=k.ter;TB.sc=k.sc;TB.regs=k.regs};
 const tbFree=(r,c)=>!TB.g[r][c]&&!TB.ter[r][c];
 /* P encercle les points adverses : on part de chaque point adverse actif, on avance sur tout ce qui n'est pas un point actif de P ; si on n'atteint pas le bord, c'est une prison */
-const tbCapture=P=>{const N=TB.N,O=3-P,seen=TB.g.map(r=>r.map(()=>0));let got=0;
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(TB.g[r][c]!==O||TB.cap[r][c]||seen[r][c])continue;
+const tbCapture=P=>{const N=TB.N,H=TB.H||N,O=3-P,seen=TB.g.map(r=>r.map(()=>0));let got=0;
+ for(let r=0;r<H;r++)for(let c=0;c<N;c++){if(TB.g[r][c]!==O||TB.cap[r][c]||seen[r][c])continue;
   const q=[[r,c]],cells=[];seen[r][c]=1;let edge=false;
-  while(q.length){const [y,x]=q.pop();cells.push([y,x]);if(y===0||x===0||y===N-1||x===N-1)edge=true;
-   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dy,dx])=>{const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=N||xx>=N||seen[yy][xx])return;if(TB.g[yy][xx]===P&&!TB.cap[yy][xx])return;seen[yy][xx]=1;q.push([yy,xx])})}
+  while(q.length){const [y,x]=q.pop();cells.push([y,x]);if(y===0||x===0||y===H-1||x===N-1)edge=true;
+   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dy,dx])=>{const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=H||xx>=N||seen[yy][xx])return;if(TB.g[yy][xx]===P&&!TB.cap[yy][xx])return;seen[yy][xx]=1;q.push([yy,xx])})}
   if(edge)continue;let n=0;cells.forEach(([y,x])=>{if(TB.g[y][x]===O&&!TB.cap[y][x]){TB.cap[y][x]=1;n++}TB.ter[y][x]=P});
   if(n){got+=n;TB.sc[P]+=n;TB.regs.push({p:P,cells,t:Date.now()})}}
  return got};
 const tbPlay=(r,c,P)=>{TB.g[r][c]=P;const a=tbCapture(P);tbCapture(3-P);return a};
-const tbEmpties=()=>{const E=[];for(let r=0;r<TB.N;r++)for(let c=0;c<TB.N;c++)if(tbFree(r,c))E.push([r,c]);return E};
-const tbPick=()=>{const E=tbEmpties(),N=TB.N,rnd=a=>a[Math.random()*a.length|0];if(TBLV===0&&Math.random()<.45)return rnd(E);
- const near=(r,c,P)=>[[1,0],[-1,0],[0,1],[0,-1]].reduce((n,[dy,dx])=>{const y=r+dy,x=c+dx;return n+(y>=0&&x>=0&&y<N&&x<N&&TB.g[y][x]===P&&!TB.cap[y][x]?1:0)},0);
+const tbEmpties=()=>{const E=[];for(let r=0;r<(TB.H||TB.N);r++)for(let c=0;c<TB.N;c++)if(tbFree(r,c))E.push([r,c]);return E};
+const tbPick=()=>{const E=tbEmpties(),N=TB.N,H=TB.H||N,rnd=a=>a[Math.random()*a.length|0];if(TBLV===0&&Math.random()<.45)return rnd(E);
+ const near=(r,c,P)=>[[1,0],[-1,0],[0,1],[0,-1]].reduce((n,[dy,dx])=>{const y=r+dy,x=c+dx;return n+(y>=0&&x>=0&&y<H&&x<N&&TB.g[y][x]===P&&!TB.cap[y][x]?1:0)},0);
  let best=null,bv=-1e9;E.forEach(([r,c])=>{const k=tbClone();let v=Math.random()*3;
   v+=tbPlay(r,c,2)*1000;tbRestore(k);
   if(TBLV>0){const k2=tbClone();v+=tbPlay(r,c,1)*600;tbRestore(k2)}
-  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dy,dx])=>{const y=r+dy,x=c+dx;if(y<0||x<0||y>=N||x>=N||TB.cap[y][x])return;
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dy,dx])=>{const y=r+dy,x=c+dx;if(y<0||x<0||y>=H||x>=N||TB.cap[y][x])return;
    if(TB.g[y][x]===1){const m=near(y,x,2);v+=[6,14,40,0][m]||0}
    if(TB.g[y][x]===2&&TBLV===2){const m=near(y,x,1);v+=[0,6,22,0][m]||0}});
-  const d=Math.abs(r-(N-1)/2)+Math.abs(c-(N-1)/2);v-=d*.6;if(r===0||c===0||r===N-1||c===N-1)v-=4;
+  const d=Math.abs(r-(H-1)/2)+Math.abs(c-(N-1)/2);v-=d*.6;if(r===0||c===0||r===H-1||c===N-1)v-=4;
   if(v>bv){bv=v;best=[r,c]}});return best};
 const tbEnd=()=>{const a=TB.sc[1],b=TB.sc[2];if(a<TBGOAL&&b<TBGOAL&&tbEmpties().length)return false;TB.over=true;TB.endShow=false;const r=a>b?'win':a<b?'lose':'draw';TB.res=r;
  try{const st=stLoad();stDay(st);st.points=st.points||{games:0,wins:0};st.points.games++;if(r==='win')st.points.wins++;st.played.points=(st.played.points||0)+1;stSave(st)}catch(e){}if(r==='win'&&!TB.online)arEarn(arLv(TBLV),'win');
@@ -3516,33 +3517,33 @@ const tbMe=(r,c)=>{if(!TB||TB.over||TB.intro||TB.turn!=='me'||!tbFree(r,c))retur
  if(tbEnd())return;TB.turn='ay';tbDraw();if(TB.online)return tbSend();setTimeout(tbAye,650)};
 const tbAye=()=>{if(TB.over||TB.turn!=='ay'||TB.online)return;const T=TBT[lang],e=tbPick();if(!e)return tbEnd();const got=tbPlay(e[0],e[1],2);TB.last=e.join();TB.lastAt=Date.now();TB.flash=got?2:0;sfx(got?'bad':'tick');
  TB.ayeMsg=got?T.ayeGot[Math.random()*3|0]:(Math.random()<.3?T.ayeLine[Math.random()*3|0]:'');if(tbEnd())return;TB.turn='me';tbDraw()};
-const tbDraw0=()=>{const T=TBT[lang],D=DMT[lang],N=TB.N,G=40,M=16,W=(N-1)*G+2*M,my=TB.turn==='me'&&!TB.over&&!TB.intro;
+const tbDraw0=()=>{const T=TBT[lang],D=DMT[lang],N=TB.N,H=TB.H||N,G=40,M=16,W=(N-1)*G+2*M,HH=(H-1)*G+2*M,my=TB.turn==='me'&&!TB.over&&!TB.intro;
  $('tb-title').textContent=T.title;
  $('tb-aye').innerHTML=`<div class="dmav">${aye(TB.intro?'happy':TB.over?(TB.res==='lose'?'laugh':TB.res==='win'?'wow':'happy'):TB.flash===1?'scared':TB.turn==='ay'?'think':'happy')}</div><div class="dmay"><div class="dmbub${TB.ayeMsg?'':' off'}">${esc(TB.ayeMsg||'')}</div><div class="tbsc"><span class="tbp me">${esc(pname||T.me)} <b>${TB.sc[1]}</b>/${TBGOAL}</span><span class="tbp ay">Aye-aye <b>${TB.sc[2]}</b>/${TBGOAL}</span></div></div><button class="lvchip" id="tb-lv">${esc(D.lv[TBLV])}</button>`;
  const X=c=>M+c*G,Y=r=>M+r*G;let s='';
- for(let i=0;i<N;i++)s+=`<line class="tbg" x1="${X(0)}" y1="${Y(i)}" x2="${X(N-1)}" y2="${Y(i)}"/><line class="tbg" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(N-1)}"/>`;
+ for(let i=0;i<H;i++)s+=`<line class="tbg" x1="${X(0)}" y1="${Y(i)}" x2="${X(N-1)}" y2="${Y(i)}"/>`;for(let i=0;i<N;i++)s+=`<line class="tbg" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(H-1)}"/>`;
  TB.regs.forEach(R=>{const set=new Set(R.cells.map(p=>p.join())),cls=(R.p===1?'me':'ay')+(Date.now()-R.t<500?' new':'');
   s+=R.cells.map(([r,c])=>`<rect class="tbz ${cls}" x="${X(c)-G/2}" y="${Y(r)-G/2}" width="${G}" height="${G}"/>`).join('');
-  const B=new Set();R.cells.forEach(([r,c])=>{for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const y=r+dy,x=c+dx;if(y>=0&&x>=0&&y<N&&x<N&&!set.has(y+','+x)&&TB.g[y][x]===R.p)B.add(y+','+x)}});
+  const B=new Set();R.cells.forEach(([r,c])=>{for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const y=r+dy,x=c+dx;if(y>=0&&x>=0&&y<H&&x<N&&!set.has(y+','+x)&&TB.g[y][x]===R.p)B.add(y+','+x)}});
   const b=[...B].map(k=>k.split(',').map(Number));
   b.forEach(([r1,c1],i)=>b.slice(i+1).forEach(([r2,c2])=>{if(Math.max(Math.abs(r1-r2),Math.abs(c1-c2))!==1)return;
    const mr=(r1+r2)/2,mc=(c1+c2)/2;if(!R.cells.some(([r,c])=>Math.abs(r-mr)<=1&&Math.abs(c-mc)<=1&&(Math.abs(r-mr)+Math.abs(c-mc))<=1))return;
    s+=`<line class="tbw ${cls}" x1="${X(c1)}" y1="${Y(r1)}" x2="${X(c2)}" y2="${Y(r2)}"/>`}))});
- for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=TB.g[r][c];
+ for(let r=0;r<H;r++)for(let c=0;c<N;c++){const v=TB.g[r][c];
   if(v)s+=`<circle class="tbdot ${v===1?'me':'ay'}${TB.cap[r][c]?' cap':''}${TB.last===r+','+c?' last'+(Date.now()-(TB.lastAt||0)<400?' new':''):''}" cx="${X(c)}" cy="${Y(r)}" r="12.5"/>`;
   else if(my&&!TB.ter[r][c])s+=`<circle class="tbhint" cx="${X(c)}" cy="${Y(r)}" r="12.5"/>`}
- $('tb-board').innerHTML=`<div class="tbpage"><svg id="tb-svg" viewBox="0 0 ${W} ${W}" class="${my?'my':''}">${s}</svg></div>`;
+ $('tb-board').innerHTML=`<div class="tbpage"><svg id="tb-svg" viewBox="0 0 ${W} ${HH}" class="${my?'my':''}">${s}</svg></div>`;
  $('tb-status').innerHTML=TB.over||TB.intro?'':`<span class="dmturn ${my?'me':''}">${esc(my?(TB.flash===1?T.got+' '+T.you.split('!')[0]+'!':T.you):T.aye)}</span>`;
  if(TB.intro){
-  $('tb-end').innerHTML=TB.rstep>=0?`<div class="dmres dmrule"><div class="dmrav">${aye(['point','joy'][TB.rstep])}</div><div class="dmrb"><p>${esc(T.rules[TB.rstep])}</p><button class="dmb go" id="tb-rnext">${esc(TB.rstep<T.rules.length-1?D.next:'Ndao ary !')}</button></div></div>`
-   :lvPick(D.lv,TBLV,D.lvq,D.reread,'data-tlv','tb-rules')}
+  $('tb-end').innerHTML=TB.rstep>=0?`<div class="dmres dmrule"><div class="dmrav">${aye(['point','joy'][TB.rstep])}</div><div class="dmrb"><p>${esc(T.rules[TB.rstep].replace(/\b3\b/,TBGOALN))}</p><button class="dmb go" id="tb-rnext">${esc(TB.rstep<T.rules.length-1?D.next:'Ndao ary !')}</button></div></div>`
+   :lvPick(D.lv,TBLV,D.lvq,D.reread,'data-tlv','tb-rules').replace('<div class="lvrow">',`<p class="lvq tbgq">${esc(T.goalq)}</p><div class="lvrow tbgrow">${TBGOALS.map(g=>`<button class="lvb${g===TBGOALN?' cur':''}" data-tgoal="${g}">${g}</button>`).join('')}</div><p class="lvq tbgq">${esc(D.lvq)}</p><div class="lvrow">`).replace(`<p class="lvq">${esc(D.lvq)}</p>`,'')}
  else $('tb-end').innerHTML=TB.over&&TB.endShow!==false?endCard(TB.res==='lose'?'laugh':TB.res==='win'?'wow':'happy',T[TB.res],T.pts(TB.sc[1],TB.sc[2]),D.again,D.home,['tb-again','tb-home2']):'';
  $('tb-end').classList.toggle('hidden',!(TB.over&&TB.endShow!==false)&&!TB.intro);if(TB.over&&TB.endShow===false){const st=$('tb-status');if(st)st.innerHTML=`<span class="dmturn tbbig ${TB.res==='win'?'me':TB.res==='lose'?'ko':''}">${esc(TB.res==='win'?(lang==='mg'?'Voafonjanao !':'Prisonnier !'):TB.res==='lose'?(lang==='mg'?'Voafonja ianao…':'Tu es prisonnier…'):TBT[lang].draw)}</span>`}};
 (()=>{const at=(x,y)=>{const sv=$('tb-svg');if(!sv)return null;const p=sv.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(sv.getScreenCTM().inverse()),G=40,M=16;
-  const c=Math.round((q.x-M)/G),r=Math.round((q.y-M)/G);if(r<0||c<0||r>=TB.N||c>=TB.N)return null;if(Math.hypot(q.x-(M+c*G),q.y-(M+r*G))>G*.6)return null;return [r,c]};
+  const c=Math.round((q.x-M)/G),r=Math.round((q.y-M)/G);if(r<0||c<0||r>=(TB.H||TB.N)||c>=TB.N)return null;if(Math.hypot(q.x-(M+c*G),q.y-(M+r*G))>G*.6)return null;return [r,c]};
  document.addEventListener('click',e=>{if(!TB||$('teboka').classList.contains('hidden'))return;
   if(e.target.closest('#tb-svg')){const p=at(e.clientX,e.clientY);if(p)tbMe(p[0],p[1]);return}
-  const l=e.target.closest('#tb-end [data-tlv]');if(l){sfx('tick');if(TB.online==='host'){TBLV=+l.dataset.tlv;try{localStorage.setItem('ndao-tblv',TBLV)}catch(x){}TB.intro=0;return tbNetNew()}return tbNew(+l.dataset.tlv)}
+  const gl=e.target.closest('#tb-end [data-tgoal]');if(gl){sfx('tick');TBGOALN=+gl.dataset.tgoal;try{localStorage.setItem('ndao-tbgoal',TBGOALN)}catch(x){}return tbDraw()}const l=e.target.closest('#tb-end [data-tlv]');if(l){sfx('tick');if(TB.online==='host'){TBLV=+l.dataset.tlv;try{localStorage.setItem('ndao-tblv',TBLV)}catch(x){}TB.intro=0;return tbNetNew()}return tbNew(+l.dataset.tlv)}
   if(e.target.closest('#tb-rules')){TB.rstep=0;return tbDraw()}
   if(e.target.closest('#tb-rnext')){TB.rstep++;if(TB.rstep>=TBT[lang].rules.length){TB.rstep=-1;try{localStorage.setItem('ndao-tbrules2','1')}catch(e){}}return tbDraw()}
   if(e.target.closest('#tb-again')){if(TB.online==='guest'){TBN.send({a:'again'});toast(DMNT[lang].againAsk);return}if(TB.online==='host')return tbNetNew();return tbNew()}if(e.target.closest('#tb-lv')){TB.intro=1;TB.rstep=-1;return tbDraw()}if(e.target.id==='tb-end'&&TB.intro&&TB.rstep<0){if(TB.turn){TB.intro=0;return tbDraw()}return tbNew()}
@@ -3562,11 +3563,11 @@ const tbHostMsg=p=>{if(!TB||TB.online!=='host')return;
  if(p.a==='bye')return tbNetLeft();
  if(p.a==='again'){if(TB.over)tbNetNew();return}
  if(TB.over||TB.turn!=='ay'||p.a!=='play')return tbSend();
- const r=+p.r,c=+p.c;if(!(r>=0&&c>=0&&r<TB.N&&c<TB.N)||!tbFree(r,c))return tbSend();
+ const r=+p.r,c=+p.c;if(!(r>=0&&c>=0&&r<(TB.H||TB.N)&&c<TB.N)||!tbFree(r,c))return tbSend();
  const got=tbPlay(r,c,2);TB.last=r+','+c;TB.lastAt=Date.now();TB.flash=got?2:0;sfx(got?'bad':'tick');TB.ayeMsg='';if(tbEnd())return;TB.turn='me';tbDraw();tbSend()};
 const tbNetNew=()=>{const opp=TB.opp;TB.intro=0;tbNew();TB.online='host';TB.opp=opp;TB.wait=0;tbDraw();tbSend()};
 const tbSend=()=>{if(!TB||TB.online!=='host')return;const M=a=>a.map(r=>r.map(tbSw));
- TBN.send({a:'st',N:TB.N,g:M(TB.g),cap:TB.cap,ter:M(TB.ter),regs:TB.regs.map(R=>({p:tbSw(R.p),cells:R.cells})),sc:[0,TB.sc[2],TB.sc[1]],turn:TB.turn==='me'?'ay':'me',last:TB.last,flash:tbSw(TB.flash||0),over:TB.over,hname:pname||''})};
+ TBN.send({a:'st',N:TB.N,H:TB.H||TB.N,goal:TBGOAL,g:M(TB.g),cap:TB.cap,ter:M(TB.ter),regs:TB.regs.map(R=>({p:tbSw(R.p),cells:R.cells})),sc:[0,TB.sc[2],TB.sc[1]],turn:TB.turn==='me'?'ay':'me',last:TB.last,flash:tbSw(TB.flash||0),over:TB.over,hname:pname||''})};
 const tbGuest=(code,host)=>{DMN.game='teboka';const T=DMNT[lang];host=(host||T.friend).slice(0,20);
  dmOv(`<div class="dmn-card"><div class="dmn-av">${aye('wave')}</div><h3>${esc(T.join(host,'Teboka'))}</h3><p>${esc(T.joinS)}</p><input id="dmn-name" maxlength="20" placeholder="Pseudo" value="${esc(pname||'')}"><button class="dmn-b go" id="dmn-join">${esc(T.go)}</button></div>`);
  $('dmn-join').onclick=()=>{const v=($('dmn-name').value||'').trim().slice(0,20);if(v){pname=v;try{localStorage.setItem('ndao-name',v)}catch(e){}}
@@ -3577,7 +3578,7 @@ const tbGuest=(code,host)=>{DMN.game='teboka';const T=DMNT[lang];host=(host||T.f
   try{history.replaceState(null,'',location.pathname)}catch(e){}}};
 const tbGuestMsg=p=>{if(!TB||TB.online!=='guest')return;if(p.a==='bye')return tbNetLeft();if(p.a!=='st')return;dmOv('');
  const first=TB.wait,nR=TB.regs.length,fresh=p.regs.length<nR;TB.wait=0;if(p.hname)TB.opp=p.hname.slice(0,20);
- TB.N=p.N;TB.g=p.g;TB.cap=p.cap;TB.ter=p.ter;TB.regs=p.regs.map((R,i)=>({p:R.p,cells:R.cells,t:(!fresh&&i<nR)?0:Date.now()}));TB.sc=p.sc;
+ TB.N=p.N;TB.H=p.H||p.N;if(p.goal)TBGOAL=p.goal;TB.g=p.g;TB.cap=p.cap;TB.ter=p.ter;TB.regs=p.regs.map((R,i)=>({p:R.p,cells:R.cells,t:(!fresh&&i<nR)?0:Date.now()}));TB.sc=p.sc;
  if(p.last!==TB._last){TB.last=p.last;TB.lastAt=Date.now();TB._last=p.last}
  TB.turn=p.turn;TB.flash=p.flash;TB.ayeMsg='';TB.intro=0;
  if(p.over){if(!TB.over)tbEnd();else tbDraw();return}
@@ -4302,7 +4303,7 @@ const DT={
 const dt=k=>DT[lang][k];
 const NDAO_URL='https://ndaogame.github.io/';
 /* Mise à jour : GitHub Pages garde la page en cache 10 min ; si une version plus récente est en ligne, on la charge */
-const NDAO_BUILD='20261221010513';
+const NDAO_BUILD='20261222143149';
 try{const q0=new URLSearchParams(location.search);if(q0.has('v')){q0.delete('v');history.replaceState(null,'',location.pathname+(q0.toString()?'?'+q0:''))}
  if(/(github\.io|netlify\.app)$/.test(location.hostname))fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/NDAO_BUILD='([^']+)'/);if(!m||m[1]===NDAO_BUILD)return;const k='ndao-rl-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q)}).catch(()=>{})}catch(e){}
 const ROUNDS=4,PERQ=3,AYE_SKILL=.6;
